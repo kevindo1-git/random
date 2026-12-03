@@ -5182,6 +5182,7 @@
             launcherX: kin.launcherX,
             launcherY: kin.launcherY,
             angle: kin.theta,
+            holdProgress: Math.max(0, Math.min(1, u)),
             isHoldGlide: true
           };
         }
@@ -6124,10 +6125,21 @@
         }
 
         const pivotTile = state.tiles[Math.min(state.pivotIndex, state.tiles.length - 1)];
+        const orbitPos = (!isEditing && pivotTile) ? computeOrbitingPlanetPosition() : null;
         if (!isEditing && pivotTile) {
-          const camLerp = 1 - Math.exp(-7.5 * dt);
-          state.camX += (pivotTile.x - state.camX) * camLerp;
-          state.camY += (pivotTile.y - state.camY) * camLerp;
+          let targetCamX = pivotTile.x;
+          let targetCamY = pivotTile.y;
+          let camSpeed = 7.5;
+
+          if (orbitPos && orbitPos.isHoldGlide) {
+            targetCamX = orbitPos.launcherX;
+            targetCamY = orbitPos.launcherY;
+            camSpeed = 12.5;
+          }
+
+          const camLerp = 1 - Math.exp(-camSpeed * dt);
+          state.camX += (targetCamX - state.camX) * camLerp;
+          state.camY += (targetCamY - state.camY) * camLerp;
         }
 
         let shakeX = 0;
@@ -6148,8 +6160,7 @@
         drawTrack(world.theme);
 
         // Render Fire & Ice player planets only while playing or playtesting (unrendered in Editor build mode)
-        if (!isEditing) {
-          const orbitPos = computeOrbitingPlanetPosition();
+        if (!isEditing && orbitPos) {
           let firePos;
           let icePos;
           if (orbitPos.isHoldGlide) {
