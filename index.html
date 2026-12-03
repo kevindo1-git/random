@@ -1239,7 +1239,7 @@
     </div>
   </div>
 
-  <!-- Editor Right Inspector Panel (Bookmarks for Speed Change & Twirl + X Delete) -->
+  <!-- Editor Right Inspector Panel (Bookmarks for Speed Change, Twirl, Fade + X Delete) -->
   <aside id="editorRightPanel" class="hidden-ui" aria-label="Tile Modifier Inspector">
     <div class="bookmark-bar">
       <div class="bookmark-tabs" id="editorBookmarkTabs"></div>
@@ -1326,7 +1326,7 @@
       <button type="button" class="ed-tool-btn" id="edPrevTileBtn" title="Select Previous Tile (Left Arrow)">◀</button>
       <span class="ed-tile-counter" id="edSelectedTileLabel">Tile 1 / 1</span>
       <button type="button" class="ed-tool-btn" id="edNextTileBtn" title="Select Next Tile (Right Arrow)">▶</button>
-      <button type="button" class="ed-tool-btn" id="edDeleteTileBtn" title="Delete Selected Tile (Backspace)">⌫ Del</button>
+      <button type="button" class="ed-tool-btn" id="edDeleteTileBtn" title="Delete Selected Tile or Group (Backspace / Delete)">⌫ Del</button>
 
       <div class="ed-sep"></div>
 
@@ -2627,7 +2627,14 @@
             { a: 0 }, { a: 0 }, { a: 0 }, { a: 0 }
           ],
           selectedIndex: 4,
-          activeBookmark: 'speed', // 'speed' | 'twirl'
+          selectionAnchor: 4,
+          selectionEnd: 4,
+          clipboard: null,
+          undoStack: [],
+          lastInputUndoGroup: '',
+          statusToast: '',
+          statusToastUntil: 0,
+          activeBookmark: 'speed', // 'speed' | 'twirl' | 'fade'
           isDragging: false,
           dragStartX: 0,
           dragStartY: 0,
@@ -2637,86 +2644,59 @@
         }
       };
 
-      // Generate ambient parallax starfield
-      function initStars() {
+      // =========================================================================
+      // 5. CORE HELPERS, LEVEL LOADING, SETTINGS & EDITOR STATE
+      // =========================================================================
+      function initStars(count = 95) {
         state.stars = [];
-        for (let i = 0; i < 110; i++) {
+        for (let i = 0; i < count; i++) {
           state.stars.push({
             x: Math.random(),
             y: Math.random(),
-            r: 0.7 + Math.random() * 1.9,
-            depth: 0.12 + Math.random() * 0.45,
+            depth: 0.08 + Math.random() * 0.25,
+            r: 0.8 + Math.random() * 1.9,
             twinklePhase: Math.random() * TWO_PI
           });
         }
       }
       initStars();
 
-      function formatBpmDisplay(bpm) {
-        if (!Number.isFinite(bpm)) return '120';
-        const rounded = Math.round(bpm * 100) / 100;
-        return String(rounded);
+      function getCurrentWorld() {
+        if (state.mode === 'EDITOR') {
+          return {
+            id: 0,
+            code: 'ED',
+            label: 'Custom Editor',
+            name: state.editor.title || 'Custom Level',
+            theme: EDITOR_THEME,
+            levels: []
+          };
+        }
+        return WORLDS[state.worldIdx] || WORLDS[0];
+      }
+
+      function getCurrentLevel() {
+        if (state.mode === 'EDITOR') {
+          return {
+            code: 'ED',
+            title: state.editor.title || 'Custom Level',
+            bpm: state.editor.baseBpm,
+            mechanic: 'Custom Editor Track',
+            steps: state.editor.steps
+          };
+        }
+        const world = getCurrentWorld();
+        return world.levels[state.levelIdx] || world.levels[0];
       }
 
       function getStrictnessBpmCap() {
         return STRICTNESS_BPM_CAPS[state.strictness] || STRICTNESS_BPM_CAPS.NORMAL;
       }
 
-      // =========================================================================
-      // 5. LEVEL LOADING, SETTINGS DRAWER & LEVEL EDITOR LOGIC
-      // =========================================================================
-      function getCurrentWorld() {
-        if (state.mode === 'EDITOR') {
-          return {
-            id: 0,
-            code: 'CUSTOM',
-            label: 'Level Editor',
-            name: state.editor.title || 'Custom Level',
-            theme: EDITOR_THEME
-          };
-        }
-        return WORLDS[state.worldIdx];
-      }
-
-      function getCurrentLevel() {
-        if (state.mode === 'EDITOR') {
-          return {
-            code: 'CUSTOM',
-            title: state.editor.title || 'Custom Level',
-            bpm: state.editor.baseBpm,
-            mechanic: 'Custom User Level',
-            steps: state.editor.steps
-          };
-        }
-        return WORLDS[state.worldIdx].levels[state.levelIdx];
-      }
-
-      function updateSettingsPreviewUI() {
-        const w = WORLDS[state.worldIdx];
-        const l = w.levels[state.levelIdx];
-        worldSlider.value = String(state.worldIdx + 1);
-
-        levelSlider.max = String(w.levels.length);
-        if (state.levelIdx >= w.levels.length) {
-          state.levelIdx = w.levels.length - 1;
-        }
-        levelSlider.value = String(state.levelIdx + 1);
-
-        let ticksHtml = '';
-        for (let k = 1; k <= w.levels.length; k++) {
-          ticksHtml += `<span>${k}</span>`;
-        }
-        levelStepTicks.innerHTML = ticksHtml;
-
-        worldSliderValue.textContent = w.code === 'B'
-          ? 'Bonus Stage'
-          : `World ${w.code} / 7`;
-        worldNamePreview.textContent = w.name;
-
-        levelSliderValue.textContent = `Stage ${l.code}`;
-        levelNamePreview.textContent = l.title;
-        levelBpmPreview.textContent = `${formatBpmDisplay(l.bpm)} BPM`;
-        levelMechanicPreview.textContent = l.mechanic;
+      function formatBpmDisplay(bpm) {
+        if (!Number.isFinite(bpm)) return '120';
+        const rounded = Math.round(bpm * 100) / 100;
+        return String(rounded);
       }
 
       function showBanner(kicker, title, sub, prompt, showStats = false) {
@@ -2726,16 +2706,21 @@
         bannerPrompt.textContent = prompt;
 
         if (showStats) {
-          bannerStats.classList.remove('hidden');
+          const totalHits = state.stats.perfect + state.stats.early + state.stats.late;
+          const accPct = totalHits > 0
+            ? Math.round(((state.stats.perfect + state.stats.early * 0.5 + state.stats.late * 0.5) / totalHits) * 100)
+            : 0;
           bannerStats.innerHTML = `
             <span class="stat-chip" style="color:#ffd166;">Perfect: ${state.stats.perfect}</span>
             <span class="stat-chip" style="color:#4ade80;">Early: ${state.stats.early}</span>
             <span class="stat-chip" style="color:#38bdf8;">Late: ${state.stats.late}</span>
-            <span class="stat-chip" style="color:#fb923c;">Too Early: ${state.stats.tooEarlyCount}</span>
+            <span class="stat-chip" style="color:#ffffff;">Accuracy: ${accPct}%</span>
           `;
+          bannerStats.classList.remove('hidden');
         } else {
           bannerStats.classList.add('hidden');
         }
+
         centerBanner.classList.remove('hidden');
       }
 
@@ -2743,107 +2728,70 @@
         centerBanner.classList.add('hidden');
       }
 
-      function loadLevel(worldIdx, levelIdx, keepSettingsOpen = false) {
-        sound.stopMusic();
-        state.mode = 'PLAY';
-        state.editor.isPlaytesting = false;
-        state.worldIdx = Math.max(0, Math.min(WORLDS.length - 1, worldIdx));
-        const maxLvl = WORLDS[state.worldIdx].levels.length - 1;
-        state.levelIdx = Math.max(0, Math.min(maxLvl, levelIdx));
+      function updateSettingsSlidersUI() {
+        const world = WORLDS[state.worldIdx] || WORLDS[0];
+        const level = world.levels[state.levelIdx] || world.levels[0];
 
-        const world = getCurrentWorld();
-        const level = getCurrentLevel();
+        worldSlider.max = String(WORLDS.length);
+        worldSlider.value = String(state.worldIdx + 1);
+        worldSliderValue.textContent = world.code === 'B'
+          ? 'Bonus Stage'
+          : `World ${world.code} / 7`;
+        worldNamePreview.textContent = world.name;
 
-        state.tiles = compileLevelPath(world, level);
-        state.pivotIndex = 0;
-        state.activePlanet = 'FIRE';
-        state.phase = 'READY';
-        state.fadeEffectActive = false;
-        state.countdownText = '';
-        state.overloadHeat = 0;
-        state.lastEarlyAudioTime = -999;
-        state.particles = [];
-        state.judgements = [];
-        state.fireTrail = [];
-        state.iceTrail = [];
-        state.stats = { perfect: 0, early: 0, late: 0, tooEarlyCount: 0 };
-
-        state.camX = state.tiles[0].x;
-        state.camY = state.tiles[0].y;
-
-        syncEditorModeVisibility();
-
-        hudWorldLabel.textContent = world.code === 'B'
-          ? `BONUS STAGE • ${world.name.toUpperCase()}`
-          : `WORLD ${world.code} • ${world.name.toUpperCase()}`;
-        hudLevelTitle.textContent = `${level.code} ${level.title}`;
-        hudBpm.textContent = `${formatBpmDisplay(level.bpm)} BPM`;
-        hudProgressText.textContent = '0%';
-        hudAccuracy.textContent = 'P:0 E:0 L:0';
-        progressBar.style.width = '0%';
-
-        updateSettingsPreviewUI();
-
-        if (!keepSettingsOpen) {
-          setSettingsOpen(false);
+        levelSlider.max = String(world.levels.length);
+        levelSlider.value = String(state.levelIdx + 1);
+        let ticksHtml = '';
+        for (let i = 1; i <= world.levels.length; i++) {
+          ticksHtml += `<span>${i}</span>`;
         }
+        levelStepTicks.innerHTML = ticksHtml;
 
-        showBanner(
-          world.code === 'B' ? `BONUS • STAGE ${level.code}` : `WORLD ${world.code} • STAGE ${level.code}`,
-          level.title,
-          level.mechanic,
-          'Press ANY KEY (except ESC) to Begin',
-          false
-        );
+        levelSliderValue.textContent = `Stage ${level.code}`;
+        levelNamePreview.textContent = level.title;
+        levelBpmPreview.textContent = `${formatBpmDisplay(level.bpm)} BPM`;
+        levelMechanicPreview.textContent = level.mechanic;
       }
 
       function setSettingsOpen(open) {
-        if (state.mode === 'EDITOR') {
-          state.settingsOpen = false;
-          settingsBox.classList.add('closed');
-          return;
-        }
-        if (state.settingsOpen === open) return;
-        state.settingsOpen = open;
-        settingsToggleBtn.setAttribute('aria-expanded', String(open));
+        const nextOpen = Boolean(open);
+        if (nextOpen === state.settingsOpen) return;
 
-        if (open) {
-          settingsBox.classList.remove('closed');
-          state.pausedFromPhase = state.phase;
-          if (sound.ctx && (state.phase === 'COUNTDOWN' || state.phase === 'PLAYING')) {
-            state.pauseStartedAudioTime = sound.ctx.currentTime;
+        state.settingsOpen = nextOpen;
+        settingsBox.classList.toggle('closed', !nextOpen);
+        settingsToggleBtn.setAttribute('aria-expanded', String(nextOpen));
+
+        if (nextOpen) {
+          if (state.phase === 'COUNTDOWN' || state.phase === 'PLAYING') {
+            state.pausedFromPhase = state.phase;
+            state.pauseStartedAudioTime = sound.ctx ? sound.ctx.currentTime : 0;
             sound.stopMusic();
+            pauseBadge.textContent = 'Paused';
+          } else {
+            state.pausedFromPhase = 'READY';
+            pauseBadge.textContent = 'Menu';
           }
-          pauseBadge.textContent =
-            state.phase === 'COUNTDOWN' || state.phase === 'PLAYING' ? 'Paused' : 'Select';
-        } else {
-          settingsBox.classList.add('closed');
-          if (
-            sound.ctx &&
-            (state.pausedFromPhase === 'COUNTDOWN' || state.pausedFromPhase === 'PLAYING')
-          ) {
-            const pausedDuration = sound.ctx.currentTime - state.pauseStartedAudioTime;
-            state.songStartAudioTime += pausedDuration;
-            for (const tile of state.tiles) {
-              tile.hitTime += pausedDuration;
-            }
-            const world = getCurrentWorld();
-            sound.scheduleBackingTrack(state.tiles, world.theme, state.songStartAudioTime);
+        } else if (
+          (state.pausedFromPhase === 'COUNTDOWN' || state.pausedFromPhase === 'PLAYING') &&
+          sound.ctx
+        ) {
+          const pausedDelta = Math.max(0, sound.ctx.currentTime - state.pauseStartedAudioTime);
+          state.songStartAudioTime += pausedDelta;
+          for (let i = state.pivotIndex; i < state.tiles.length; i++) {
+            state.tiles[i].hitTime += pausedDelta;
           }
+          state.pausedFromPhase = 'READY';
+          sound.scheduleBackingTrack(state.tiles, getCurrentWorld().theme, state.songStartAudioTime);
         }
       }
 
-      // =========================================================================
-      // LEVEL EDITOR FUNCTIONS
-      // =========================================================================
       function syncEditorModeVisibility() {
-        const inEditor = state.mode === 'EDITOR';
-        const isEditing = inEditor && !state.editor.isPlaytesting;
-        const isPlaytesting = inEditor && state.editor.isPlaytesting;
+        const isEditorMode = state.mode === 'EDITOR';
+        const isEditing = isEditorMode && !state.editor.isPlaytesting;
 
-        settingsWrapper.classList.toggle('hidden-ui', inEditor);
-        exitEditorBtn.classList.toggle('hidden-ui', !inEditor);
-        stopPlaytestBtn.classList.toggle('hidden-ui', !isPlaytesting);
+        settingsWrapper.classList.toggle('hidden-ui', isEditorMode);
+        exitEditorBtn.classList.toggle('hidden-ui', !isEditorMode);
+        stopPlaytestBtn.classList.toggle('hidden-ui', !(isEditorMode && state.editor.isPlaytesting));
 
         editorMetaBar.classList.toggle('hidden-ui', !isEditing);
         editorBottomDock.classList.toggle('hidden-ui', !isEditing);
@@ -2859,6 +2807,56 @@
         } else {
           updateEditorInspectorUI();
         }
+      }
+
+      function loadLevel(worldIdx, levelIdx, keepSettingsOpen = false) {
+        sound.stopMusic();
+        state.mode = 'PLAY';
+        state.editor.isPlaytesting = false;
+        state.worldIdx = Math.max(0, Math.min(WORLDS.length - 1, worldIdx));
+        const world = WORLDS[state.worldIdx];
+        state.levelIdx = Math.max(0, Math.min(world.levels.length - 1, levelIdx));
+        const level = world.levels[state.levelIdx];
+
+        state.phase = 'READY';
+        state.pausedFromPhase = 'READY';
+        state.fadeEffectActive = false;
+        state.countdownText = '';
+        state.overloadHeat = 0;
+        state.lastEarlyAudioTime = -999;
+
+        state.tiles = compileLevelPath(world, level);
+        state.pivotIndex = 0;
+        state.activePlanet = 'FIRE';
+        state.particles = [];
+        state.judgements = [];
+        state.fireTrail = [];
+        state.iceTrail = [];
+        state.stats = { perfect: 0, early: 0, late: 0, tooEarlyCount: 0 };
+
+        state.camX = state.tiles[0].x;
+        state.camY = state.tiles[0].y;
+
+        syncEditorModeVisibility();
+        updateSettingsSlidersUI();
+        setSettingsOpen(keepSettingsOpen);
+
+        hudWorldLabel.textContent = world.code === 'B'
+          ? `BONUS STAGE • ${world.name.toUpperCase()}`
+          : `WORLD ${world.code} • ${world.name.toUpperCase()}`;
+        hudLevelTitle.textContent = `${level.code} ${level.title}`;
+        hudBpm.textContent = `${formatBpmDisplay(level.bpm)} BPM`;
+        hudProgressText.textContent = '0%';
+        hudAccuracy.textContent = 'P:0 E:0 L:0';
+        progressBar.style.width = '0%';
+
+        showBanner(
+          world.code === 'B' ? `BONUS • STAGE ${level.code}` : `WORLD ${world.code} • STAGE ${level.code}`,
+          level.title,
+          `${level.mechanic} • ${formatBpmDisplay(level.bpm)} BPM`,
+          'Press ANY KEY (except ESC) to Begin',
+          false
+        );
       }
 
       // Compute world angle (in degrees) from a relative turn angle (in degrees)
@@ -2892,14 +2890,190 @@
         edAngleReadout.textContent = `${cw ? '↻ CW' : '↺ CCW'} • ${Math.round(normSweep * 10) / 10}° (${beats}b)`;
       }
 
+      // Return normalized [minIdx, maxIdx] range for single or Shift+Click multi-tile selection
+      function getEditorSelectionRange() {
+        const maxTile = Math.max(0, state.tiles.length - 1);
+        const a = Math.max(0, Math.min(maxTile, state.editor.selectionAnchor ?? state.editor.selectedIndex));
+        const b = Math.max(0, Math.min(maxTile, state.editor.selectionEnd ?? state.editor.selectedIndex));
+        const minIdx = Math.min(a, b);
+        const maxIdx = Math.max(a, b);
+        return { minIdx, maxIdx, count: maxIdx - minIdx + 1 };
+      }
+
+      function setEditorSingleSelection(idx) {
+        const maxTile = Math.max(0, state.tiles.length - 1);
+        const clamped = Math.max(0, Math.min(maxTile, idx));
+        state.editor.selectedIndex = clamped;
+        state.editor.selectionAnchor = clamped;
+        state.editor.selectionEnd = clamped;
+      }
+
+      function setEditorRangeSelection(anchorIdx, endIdx) {
+        const maxTile = Math.max(0, state.tiles.length - 1);
+        const clampedAnchor = Math.max(0, Math.min(maxTile, anchorIdx));
+        const clampedEnd = Math.max(0, Math.min(maxTile, endIdx));
+        state.editor.selectionAnchor = clampedAnchor;
+        state.editor.selectionEnd = clampedEnd;
+        state.editor.selectedIndex = clampedEnd;
+      }
+
+      function showEditorToast(msg) {
+        state.editor.statusToast = msg;
+        state.editor.statusToastUntil = performance.now() + 1800;
+        hudAccuracy.textContent = msg;
+      }
+
+      function cloneStepData(step) {
+        const copy = { a: ((step.a % 360) + 360) % 360 };
+        if (step.midspin) copy.midspin = true;
+        if (step.twirl) copy.twirl = true;
+        if (typeof step.fade === 'boolean') copy.fade = step.fade;
+        if (typeof step.bpmSet === 'number' && Number.isFinite(step.bpmSet) && step.bpmSet > 0) {
+          copy.bpmSet = step.bpmSet;
+        } else if (typeof step.bpmMult === 'number' && Number.isFinite(step.bpmMult) && step.bpmMult > 0) {
+          copy.bpmMult = step.bpmMult;
+        }
+        return copy;
+      }
+
+      // Push snapshot onto Undo stack before any Level Editor mutation
+      function pushEditorUndoState(groupKey = '') {
+        if (groupKey && state.editor.lastInputUndoGroup === groupKey) {
+          return;
+        }
+        state.editor.lastInputUndoGroup = groupKey;
+        const snapshot = {
+          title: state.editor.title,
+          baseBpm: state.editor.baseBpm,
+          steps: state.editor.steps.map(cloneStepData),
+          selectedIndex: state.editor.selectedIndex,
+          selectionAnchor: state.editor.selectionAnchor,
+          selectionEnd: state.editor.selectionEnd
+        };
+        state.editor.undoStack.push(snapshot);
+        if (state.editor.undoStack.length > 80) {
+          state.editor.undoStack.shift();
+        }
+      }
+
+      function undoEditorAction() {
+        if (!state.editor.undoStack || state.editor.undoStack.length === 0) {
+          showEditorToast('Nothing to undo');
+          return;
+        }
+        const prev = state.editor.undoStack.pop();
+        state.editor.lastInputUndoGroup = '';
+        state.editor.title = prev.title;
+        state.editor.baseBpm = prev.baseBpm;
+        state.editor.steps = prev.steps.length > 0 ? prev.steps.map(cloneStepData) : [{ a: 0 }];
+        state.editor.selectedIndex = prev.selectedIndex;
+        state.editor.selectionAnchor = prev.selectionAnchor;
+        state.editor.selectionEnd = prev.selectionEnd;
+
+        editorTitleInput.value = state.editor.title;
+        editorBaseBpmInput.value = String(state.editor.baseBpm);
+
+        rebuildEditorTrack(true);
+        showEditorToast('Undid last action');
+      }
+
+      function copyEditorSelection() {
+        if (state.editor.steps.length === 0) return;
+        const { minIdx, maxIdx } = getEditorSelectionRange();
+        const stepStart = Math.max(0, minIdx - 1);
+        const stepEnd = Math.min(state.editor.steps.length - 1, maxIdx === 0 ? 0 : maxIdx - 1);
+        if (stepStart > stepEnd) return;
+        state.editor.clipboard = state.editor.steps
+          .slice(stepStart, stepEnd + 1)
+          .map(cloneStepData);
+        const n = state.editor.clipboard.length;
+        showEditorToast(`Copied ${n} ${n === 1 ? 'tile' : 'tiles'}`);
+      }
+
+      function cutEditorSelection() {
+        if (state.editor.steps.length === 0) return;
+        const { minIdx, maxIdx } = getEditorSelectionRange();
+        const stepStart = Math.max(0, minIdx - 1);
+        const stepEnd = Math.min(state.editor.steps.length - 1, maxIdx === 0 ? 0 : maxIdx - 1);
+        if (stepStart > stepEnd) return;
+
+        pushEditorUndoState();
+        const slice = state.editor.steps.slice(stepStart, stepEnd + 1).map(cloneStepData);
+        state.editor.clipboard = slice;
+
+        state.editor.steps.splice(stepStart, slice.length);
+        // Keep at least one valid step so the track never disconnects or empties
+        if (state.editor.steps.length === 0) {
+          state.editor.steps.push({ a: 0 });
+        }
+
+        const anchorAfterCut = Math.max(0, Math.min(state.editor.steps.length, stepStart));
+        setEditorSingleSelection(anchorAfterCut);
+        rebuildEditorTrack(false);
+        showEditorToast(`Cut ${slice.length} ${slice.length === 1 ? 'tile' : 'tiles'}`);
+      }
+
+      function pasteEditorSelection() {
+        if (!state.editor.clipboard || state.editor.clipboard.length === 0) {
+          showEditorToast('Clipboard empty');
+          return;
+        }
+        pushEditorUndoState();
+        const { maxIdx } = getEditorSelectionRange();
+        const insertPos = Math.max(0, Math.min(state.editor.steps.length, maxIdx));
+        const pasted = state.editor.clipboard.map(cloneStepData);
+
+        // Insert right after maxIdx with exact copied world angles so tile[maxIdx] connects directly to pasted[0]
+        state.editor.steps.splice(insertPos, 0, ...pasted);
+
+        const firstPastedTile = insertPos + 1;
+        const lastPastedTile = insertPos + pasted.length;
+        state.editor.selectionAnchor = firstPastedTile;
+        state.editor.selectionEnd = lastPastedTile;
+        state.editor.selectedIndex = lastPastedTile;
+        rebuildEditorTrack(true);
+        showEditorToast(`Pasted ${pasted.length} ${pasted.length === 1 ? 'tile' : 'tiles'}`);
+      }
+
+      function rotateEditorSelection(deltaDeg) {
+        const { minIdx, maxIdx } = getEditorSelectionRange();
+        const stepStart = Math.max(0, minIdx - 1);
+        const stepEnd = Math.min(state.editor.steps.length - 1, maxIdx - 1);
+        if (stepStart > stepEnd) return;
+
+        pushEditorUndoState();
+        for (let i = stepStart; i <= stepEnd; i++) {
+          const step = state.editor.steps[i];
+          step.a = Math.round((((step.a + deltaDeg) % 360 + 360) % 360) * 10000) / 10000;
+        }
+        rebuildEditorTrack(false);
+        const dirLabel = deltaDeg < 0 ? `Rotated ${deltaDeg}° (Left)` : `Rotated +${deltaDeg}° (Right)`;
+        showEditorToast(dirLabel);
+      }
+
+      function mirrorEditorSelection() {
+        const { minIdx, maxIdx } = getEditorSelectionRange();
+        const stepStart = Math.max(0, minIdx - 1);
+        const stepEnd = Math.min(state.editor.steps.length - 1, maxIdx - 1);
+        if (stepStart > stepEnd) return;
+
+        pushEditorUndoState();
+        for (let i = stepStart; i <= stepEnd; i++) {
+          const step = state.editor.steps[i];
+          step.a = Math.round((((180 - step.a) % 360 + 360) % 360) * 10000) / 10000;
+        }
+        rebuildEditorTrack(false);
+        showEditorToast('Mirrored selection');
+      }
+
       function rebuildEditorTrack(centerOnSelected = true) {
         const world = getCurrentWorld();
         const level = getCurrentLevel();
         state.tiles = compileLevelPath(world, level);
-        state.editor.selectedIndex = Math.max(
-          0,
-          Math.min(state.tiles.length - 1, state.editor.selectedIndex)
-        );
+        const maxTileIdx = Math.max(0, state.tiles.length - 1);
+        state.editor.selectedIndex = Math.max(0, Math.min(maxTileIdx, state.editor.selectedIndex));
+        state.editor.selectionAnchor = Math.max(0, Math.min(maxTileIdx, state.editor.selectionAnchor ?? state.editor.selectedIndex));
+        state.editor.selectionEnd = Math.max(0, Math.min(maxTileIdx, state.editor.selectionEnd ?? state.editor.selectedIndex));
 
         const selTile = state.tiles[state.editor.selectedIndex];
         if (centerOnSelected && selTile) {
@@ -2911,19 +3085,24 @@
             : selTile.y;
         }
 
-        const modeHint = state.editor.inputMode === 'ANGLE'
-          ? 'LEVEL EDITOR • RELATIVE ANGLE & MIDSPIN MODE'
-          : 'LEVEL EDITOR • WASD + QEZC (SHIFT: 22.5° • CTRL: 67.5°)';
-        hudWorldLabel.textContent = modeHint;
+        const { minIdx, maxIdx, count } = getEditorSelectionRange();
+        hudWorldLabel.textContent = 'EDITOR • SHIFT+CLICK: SELECT • CTRL+Z UNDO • CTRL+C/X/V • CTRL+,/. • CTRL+L';
         hudLevelTitle.textContent = state.editor.title || 'Custom Level';
         const activeBpm = selTile ? selTile.bpm : state.editor.baseBpm;
         hudBpm.textContent = `${formatBpmDisplay(activeBpm)} BPM`;
         hudProgressText.textContent = `${state.tiles.length} Tiles`;
-        hudAccuracy.textContent = selTile && selTile.midspin
-          ? `Midspin #${state.editor.selectedIndex}`
-          : `Tile #${state.editor.selectedIndex}`;
 
-        edSelectedTileLabel.textContent = selTile && selTile.midspin
+        if (performance.now() > state.editor.statusToastUntil) {
+          hudAccuracy.textContent = count > 1
+            ? `Selected #${minIdx}–#${maxIdx} (${count})`
+            : selTile && selTile.midspin
+            ? `Midspin #${state.editor.selectedIndex}`
+            : `Tile #${state.editor.selectedIndex}`;
+        }
+
+        edSelectedTileLabel.textContent = count > 1
+          ? `Sel ${minIdx + 1}–${maxIdx + 1} (${count})`
+          : selTile && selTile.midspin
           ? `Midspin ${state.editor.selectedIndex + 1} / ${state.tiles.length}`
           : `Tile ${state.editor.selectedIndex + 1} / ${state.tiles.length}`;
         updateAnglePodReadout();
@@ -2943,6 +3122,9 @@
           state.editor.baseBpm = 130;
           state.editor.steps = [{ a: 0 }, { a: 0 }, { a: 0 }, { a: 0 }];
           state.editor.selectedIndex = 4;
+          state.editor.selectionAnchor = 4;
+          state.editor.selectionEnd = 4;
+          state.editor.undoStack = [];
         }
 
         editorTitleInput.value = state.editor.title;
@@ -3071,12 +3253,15 @@
       }
 
       function addEditorDirectionStep(angleDeg, isMidspin = false) {
+        pushEditorUndoState();
         const cleanDeg = Math.round((((angleDeg % 360) + 360) % 360) * 10000) / 10000;
-        const insertPos = Math.max(0, Math.min(state.editor.steps.length, state.editor.selectedIndex));
+        const { maxIdx } = getEditorSelectionRange();
+        const insertPos = Math.max(0, Math.min(state.editor.steps.length, maxIdx));
         const newStep = { a: cleanDeg };
         if (isMidspin) newStep.midspin = true;
         state.editor.steps.splice(insertPos, 0, newStep);
-        state.editor.selectedIndex = insertPos + 1;
+        const newIdx = insertPos + 1;
+        setEditorSingleSelection(newIdx);
         rebuildEditorTrack(true);
       }
 
@@ -3099,15 +3284,35 @@
         }
       }
 
+      // Deletes either a single selected tile OR the entire selected group and collapses selection
       function deleteSelectedEditorTile() {
+        const { minIdx, maxIdx, count } = getEditorSelectionRange();
+        if (count > 1) {
+          const stepStart = Math.max(0, minIdx - 1);
+          const stepEnd = Math.min(state.editor.steps.length - 1, maxIdx - 1);
+          if (stepStart <= stepEnd) {
+            pushEditorUndoState();
+            const removedCount = stepEnd - stepStart + 1;
+            state.editor.steps.splice(stepStart, removedCount);
+            if (state.editor.steps.length === 0) {
+              state.editor.steps.push({ a: 0 });
+            }
+            const nextSel = Math.max(0, Math.min(state.editor.steps.length, stepStart));
+            setEditorSingleSelection(nextSel);
+            rebuildEditorTrack(true);
+            showEditorToast(`Deleted ${removedCount} ${removedCount === 1 ? 'tile' : 'tiles'}`);
+            return;
+          }
+        }
         if (state.editor.steps.length <= 1) return;
+        pushEditorUndoState();
         const idx = state.editor.selectedIndex;
         if (idx === 0) {
           state.editor.steps.splice(0, 1);
-          state.editor.selectedIndex = 0;
+          setEditorSingleSelection(0);
         } else {
           state.editor.steps.splice(idx - 1, 1);
-          state.editor.selectedIndex = Math.max(0, idx - 1);
+          setEditorSingleSelection(Math.max(0, idx - 1));
         }
         rebuildEditorTrack(true);
       }
@@ -3116,10 +3321,11 @@
         let idx = state.editor.selectedIndex;
         if (idx === 0 && state.editor.steps.length > 0) {
           idx = 1;
-          state.editor.selectedIndex = 1;
+          setEditorSingleSelection(1);
         }
         if (idx < 1 || idx > state.editor.steps.length) return;
 
+        pushEditorUndoState();
         const step = state.editor.steps[idx - 1];
         const hasSpeed = typeof step.bpmSet === 'number' || typeof step.bpmMult === 'number';
         if (hasSpeed) {
@@ -3138,10 +3344,11 @@
         let idx = state.editor.selectedIndex;
         if (idx === 0 && state.editor.steps.length > 0) {
           idx = 1;
-          state.editor.selectedIndex = 1;
+          setEditorSingleSelection(1);
         }
         if (idx < 1 || idx > state.editor.steps.length) return;
 
+        pushEditorUndoState();
         const step = state.editor.steps[idx - 1];
         if (step.twirl) {
           delete step.twirl;
@@ -3156,10 +3363,11 @@
         let idx = state.editor.selectedIndex;
         if (idx === 0 && state.editor.steps.length > 0) {
           idx = 1;
-          state.editor.selectedIndex = 1;
+          setEditorSingleSelection(1);
         }
         if (idx < 1 || idx > state.editor.steps.length) return;
 
+        pushEditorUndoState();
         const step = state.editor.steps[idx - 1];
         if (typeof step.fade === 'boolean') {
           delete step.fade;
@@ -3173,6 +3381,7 @@
       function removeActiveBookmarkModifier() {
         const idx = state.editor.selectedIndex;
         if (idx < 1 || idx > state.editor.steps.length) return;
+        pushEditorUndoState();
         const step = state.editor.steps[idx - 1];
         if (state.editor.activeBookmark === 'speed') {
           delete step.bpmSet;
@@ -3231,6 +3440,7 @@
             return cleanStep;
           });
 
+          pushEditorUndoState();
           state.editor.title = typeof parsed.title === 'string' && parsed.title.trim()
             ? parsed.title.trim().slice(0, 32)
             : 'Imported Level';
@@ -3238,8 +3448,7 @@
             ? parsed.bpm
             : 130;
           state.editor.steps = importedSteps;
-          state.editor.selectedIndex = importedSteps.length;
-
+          setEditorSingleSelection(importedSteps.length);
           editorTitleInput.value = state.editor.title;
           editorBaseBpmInput.value = String(state.editor.baseBpm);
           editorCodeModal.classList.add('hidden-ui');
@@ -3382,7 +3591,6 @@
         spawnBurstParticles(pivot.x, pivot.y, '#2de2ff', 24, 1.3);
 
         const pct = Math.round((state.pivotIndex / Math.max(1, state.tiles.length - 1)) * 100);
-        const world = getCurrentWorld();
         const level = getCurrentLevel();
 
         showBanner(
@@ -3625,7 +3833,7 @@
       }
 
       // =========================================================================
-      // 7. INPUT HANDLING (ANY KEY != ESCAPE, EDITOR WASD+QEZC, AUTO PLAYER)
+      // 7. INPUT HANDLING (KEY & POINTER EVENTS, EDITOR SELECTION, UNDO, SHORTCUTS)
       // =========================================================================
       let badgeTimeout = null;
       function flashKeyBadge(keyLabel) {
@@ -3671,61 +3879,121 @@
         if (e.key === 'Control') state.ctrlHeld = true;
 
         // Ignore keyboard shortcuts when typing inside inputs or textareas
-        const tag = document.activeElement ? document.activeElement.tagName : '';
+        const activeEl = document.activeElement;
+        const tag = activeEl ? activeEl.tagName : '';
         if (tag === 'INPUT' || tag === 'TEXTAREA') {
           if (e.key === 'Escape') {
-            document.activeElement.blur();
-            editorCodeModal.classList.add('hidden-ui');
-          }
-          return;
-        }
-
-        // Escape key behavior
-        if (e.key === 'Escape' || e.code === 'Escape') {
-          e.preventDefault();
-          if (!editorCodeModal.classList.contains('hidden-ui')) {
+            activeEl.blur();
             editorCodeModal.classList.add('hidden-ui');
             return;
           }
-          if (state.mode === 'EDITOR') {
-            if (state.editor.isPlaytesting) {
-              stopEditorPlaytest();
-            } else {
-              exitLevelEditor();
-            }
+          // Allow Ctrl+Z / Ctrl+, / Ctrl+. / Ctrl+L / Ctrl+C / Ctrl+X / Ctrl+V (when no text is selected) to control editor
+          const isEditorCtrlAction =
+            state.mode === 'EDITOR' &&
+            !state.editor.isPlaytesting &&
+            (e.ctrlKey || e.metaKey) &&
+            !e.altKey &&
+            editorCodeModal.classList.contains('hidden-ui') &&
+            (
+              e.code === 'KeyZ' ||
+              e.code === 'Comma' ||
+              e.code === 'Period' ||
+              e.code === 'KeyL' ||
+              ((e.code === 'KeyC' || e.code === 'KeyX' || e.code === 'KeyV') &&
+                activeEl.selectionStart === activeEl.selectionEnd)
+            );
+          if (!isEditorCtrlAction) {
             return;
           }
-          setSettingsOpen(!state.settingsOpen);
-          return;
+          activeEl.blur();
         }
 
-        if (e.repeat) return;
-
-        // Level Editor keyboard controls (WASD + QEZC with Shift=22.5° / Ctrl=67.5°)
+        // Level Editor keyboard controls (Undo, Selection Shortcuts, WASD + QEZC)
         if (state.mode === 'EDITOR' && !state.editor.isPlaytesting) {
+          if (e.key === 'Escape') {
+            e.preventDefault();
+            editorCodeModal.classList.add('hidden-ui');
+            return;
+          }
           if (!editorCodeModal.classList.contains('hidden-ui')) return;
 
-          // Tile selection & deletion work in both KEYS and ANGLE editor modes
-          if (e.code === 'ArrowLeft') {
+          const code = e.code;
+          const isShift = e.shiftKey;
+          const isCtrl = e.ctrlKey || e.metaKey;
+
+          // Selection Undo / Copy / Cut / Paste / Rotate / Mirror shortcuts
+          if (isCtrl && !e.altKey) {
+            if (code === 'KeyZ') {
+              e.preventDefault();
+              undoEditorAction();
+              return;
+            }
+            if (code === 'KeyC') {
+              e.preventDefault();
+              copyEditorSelection();
+              return;
+            }
+            if (code === 'KeyX') {
+              e.preventDefault();
+              cutEditorSelection();
+              return;
+            }
+            if (code === 'KeyV') {
+              e.preventDefault();
+              pasteEditorSelection();
+              return;
+            }
+            if (code === 'Comma' || e.key === ',' || e.key === '<') {
+              e.preventDefault();
+              rotateEditorSelection(-15);
+              return;
+            }
+            if (code === 'Period' || e.key === '.' || e.key === '>') {
+              e.preventDefault();
+              rotateEditorSelection(15);
+              return;
+            }
+            if (code === 'KeyL') {
+              e.preventDefault();
+              mirrorEditorSelection();
+              return;
+            }
+          }
+
+          // Tile selection & group/single deletion work in both KEYS and ANGLE editor modes
+          if (code === 'ArrowLeft') {
             e.preventDefault();
-            state.editor.selectedIndex = Math.max(0, state.editor.selectedIndex - 1);
+            const nextIdx = Math.max(0, state.editor.selectedIndex - 1);
+            if (isShift) {
+              setEditorRangeSelection(state.editor.selectionAnchor, nextIdx);
+            } else {
+              setEditorSingleSelection(nextIdx);
+            }
             rebuildEditorTrack(true);
             return;
           }
-          if (e.code === 'ArrowRight') {
+          if (code === 'ArrowRight') {
             e.preventDefault();
-            state.editor.selectedIndex = Math.min(state.tiles.length - 1, state.editor.selectedIndex + 1);
+            if (state.editor.selectedIndex >= state.tiles.length - 1 && !isShift) {
+              return;
+            }
+            const nextIdx = Math.min(state.tiles.length - 1, state.editor.selectedIndex + 1);
+            if (isShift) {
+              setEditorRangeSelection(state.editor.selectionAnchor, nextIdx);
+            } else {
+              setEditorSingleSelection(nextIdx);
+            }
             rebuildEditorTrack(true);
             return;
           }
-          if (e.code === 'Backspace' || e.code === 'Delete') {
+          if (code === 'Backspace' || code === 'Delete') {
             e.preventDefault();
             deleteSelectedEditorTile();
             return;
           }
 
           if (state.editor.inputMode === 'ANGLE') {
-            if (e.key === 'Enter' || e.code === 'NumpadEnter') {
+            if (e.key === 'Enter' || code === 'NumpadEnter') {
               e.preventDefault();
               addEditorRelativeAngleStep(false);
               return;
@@ -3736,10 +4004,6 @@
               return;
             }
           }
-
-          const code = e.code;
-          const isShift = e.shiftKey;
-          const isCtrl = e.ctrlKey || e.metaKey;
 
           // Cardinal directions (W, A, S, D)
           if (code === 'KeyD') { e.preventDefault(); addEditorDirectionStep(0); return; }
@@ -3761,16 +4025,18 @@
           return;
         }
 
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          if (state.mode === 'PLAY') {
+            setSettingsOpen(!state.settingsOpen);
+          }
+          return;
+        }
+
         if (state.settingsOpen) return;
 
-        e.preventDefault();
-        const displayKey =
-          e.key === ' '
-            ? 'SPACE'
-            : e.key.length === 1
-            ? e.key.toUpperCase()
-            : e.key.toUpperCase();
-        handleGameplayAction(displayKey);
+        const keyLabel = e.code === 'Space' ? 'SPACE' : e.key.toUpperCase();
+        handleGameplayAction(keyLabel);
       });
 
       window.addEventListener('keyup', (e) => {
@@ -3783,6 +4049,10 @@
         if (state.settingsOpen) return;
 
         if (state.mode === 'EDITOR' && !state.editor.isPlaytesting) {
+          if (!editorCodeModal.classList.contains('hidden-ui')) return;
+          if (document.activeElement && document.activeElement.tagName === 'INPUT') {
+            document.activeElement.blur();
+          }
           state.editor.isDragging = true;
           state.editor.dragMoved = false;
           state.editor.dragStartX = e.clientX;
@@ -3818,27 +4088,46 @@
             const worldX = (e.clientX - rect.left - rect.width / 2) / state.camZoom + state.camX;
             const worldY = (e.clientY - rect.top - rect.height / 2) / state.camZoom + state.camY;
 
-            // Find all tiles/midspins near click (checking midspin pentagon 1 tile away)
+            // Find all tiles/midspins near click (checking both midspin pentagon head 1 tile away and stem midpoint)
             const candidates = [];
             for (let i = 0; i < state.tiles.length; i++) {
               const t = state.tiles[i];
-              const cx = t.midspin ? t.x + Math.cos(t.stepAngleRad) * TILE_SPACING : t.x;
-              const cy = t.midspin ? t.y + Math.sin(t.stepAngleRad) * TILE_SPACING : t.y;
-              const d = Math.hypot(worldX - cx, worldY - cy);
-              if (d < 42) {
+              let d;
+              if (t.midspin) {
+                const headX = t.x + Math.cos(t.stepAngleRad) * TILE_SPACING;
+                const headY = t.y + Math.sin(t.stepAngleRad) * TILE_SPACING;
+                const stemX = t.x + Math.cos(t.stepAngleRad) * (TILE_SPACING * 0.5);
+                const stemY = t.y + Math.sin(t.stepAngleRad) * (TILE_SPACING * 0.5);
+                d = Math.min(Math.hypot(worldX - headX, worldY - headY), Math.hypot(worldX - stemX, worldY - stemY));
+              } else {
+                d = Math.hypot(worldX - t.x, worldY - t.y);
+              }
+              if (d < 44) {
                 candidates.push({ idx: i, dist: d });
               }
             }
             if (candidates.length > 0) {
               candidates.sort((a, b) => a.dist - b.dist);
               const best = candidates[0];
-              // If clicking the exact same spot with co-located tiles, cycle through them
-              const coLocated = candidates.filter((c) => Math.abs(c.dist - best.dist) < 8);
-              const curPos = coLocated.findIndex((c) => c.idx === state.editor.selectedIndex);
-              const chosen = curPos !== -1 && coLocated.length > 1
-                ? coLocated[(curPos + 1) % coLocated.length].idx
-                : best.idx;
-              state.editor.selectedIndex = chosen;
+              const endTileIdx = state.tiles.length - 1;
+              if (e.shiftKey) {
+                const anchor = state.editor.selectionAnchor ?? state.editor.selectedIndex;
+                setEditorRangeSelection(anchor, best.idx);
+              } else if (
+                state.editor.selectedIndex === endTileIdx &&
+                candidates.some((c) => c.idx === endTileIdx && c.dist < 42)
+              ) {
+                // Keep selection on the end tile instead of pushing selection into an earlier overlapping tile
+                setEditorSingleSelection(endTileIdx);
+              } else {
+                // If clicking the exact same spot with co-located tiles, cycle through them
+                const coLocated = candidates.filter((c) => Math.abs(c.dist - best.dist) < 8);
+                const curPos = coLocated.findIndex((c) => c.idx === state.editor.selectedIndex);
+                const chosen = curPos !== -1 && coLocated.length > 1
+                  ? coLocated[(curPos + 1) % coLocated.length].idx
+                  : best.idx;
+                setEditorSingleSelection(chosen);
+              }
               rebuildEditorTrack(false);
             }
           }
@@ -3940,28 +4229,48 @@
         lagFreeToggleBtn.blur();
       });
 
-      // Editor UI Listeners
+      edPrevTileBtn.addEventListener('click', (e) => {
+        const nextIdx = Math.max(0, state.editor.selectedIndex - 1);
+        if (e.shiftKey) {
+          setEditorRangeSelection(state.editor.selectionAnchor, nextIdx);
+        } else {
+          setEditorSingleSelection(nextIdx);
+        }
+        rebuildEditorTrack(true);
+      });
+
+      edNextTileBtn.addEventListener('click', (e) => {
+        if (state.editor.selectedIndex >= state.tiles.length - 1 && !e.shiftKey) {
+          return;
+        }
+        const nextIdx = Math.min(state.tiles.length - 1, state.editor.selectedIndex + 1);
+        if (e.shiftKey) {
+          setEditorRangeSelection(state.editor.selectionAnchor, nextIdx);
+        } else {
+          setEditorSingleSelection(nextIdx);
+        }
+        rebuildEditorTrack(true);
+      });
+
       editorTitleInput.addEventListener('input', () => {
+        pushEditorUndoState('title_edit');
         state.editor.title = editorTitleInput.value.trim() || 'Custom Level';
         hudLevelTitle.textContent = state.editor.title;
+      });
+      editorTitleInput.addEventListener('blur', () => {
+        state.editor.lastInputUndoGroup = '';
       });
 
       editorBaseBpmInput.addEventListener('input', () => {
         const val = parseFloat(editorBaseBpmInput.value);
         if (Number.isFinite(val) && val > 0) {
+          pushEditorUndoState('base_bpm_edit');
           state.editor.baseBpm = val;
           rebuildEditorTrack(false);
         }
       });
-
-      edPrevTileBtn.addEventListener('click', () => {
-        state.editor.selectedIndex = Math.max(0, state.editor.selectedIndex - 1);
-        rebuildEditorTrack(true);
-      });
-
-      edNextTileBtn.addEventListener('click', () => {
-        state.editor.selectedIndex = Math.min(state.tiles.length - 1, state.editor.selectedIndex + 1);
-        rebuildEditorTrack(true);
+      editorBaseBpmInput.addEventListener('blur', () => {
+        state.editor.lastInputUndoGroup = '';
       });
 
       edDeleteTileBtn.addEventListener('click', () => {
@@ -4037,6 +4346,7 @@
       tabFadeOn.addEventListener('click', () => {
         const idx = state.editor.selectedIndex;
         if (idx < 1 || idx > state.editor.steps.length) return;
+        pushEditorUndoState();
         state.editor.steps[idx - 1].fade = true;
         rebuildEditorTrack(false);
       });
@@ -4044,6 +4354,7 @@
       tabFadeOff.addEventListener('click', () => {
         const idx = state.editor.selectedIndex;
         if (idx < 1 || idx > state.editor.steps.length) return;
+        pushEditorUndoState();
         state.editor.steps[idx - 1].fade = false;
         rebuildEditorTrack(false);
       });
@@ -4054,6 +4365,7 @@
         if (idx < 1 || idx > state.editor.steps.length) return;
         const step = state.editor.steps[idx - 1];
         if (typeof step.bpmSet !== 'number') {
+          pushEditorUndoState();
           const parsed = parseFloat(inputSetBpm.value);
           const inBpm = state.tiles[idx] ? state.tiles[idx].bpm : state.editor.baseBpm;
           step.bpmSet = (Number.isFinite(parsed) && parsed > 0)
@@ -4069,6 +4381,7 @@
         if (idx < 1 || idx > state.editor.steps.length) return;
         const step = state.editor.steps[idx - 1];
         if (typeof step.bpmMult !== 'number') {
+          pushEditorUndoState();
           const parsed = parseFloat(inputMultiplier.value);
           step.bpmMult = (Number.isFinite(parsed) && parsed > 0) ? parsed : 1.5;
           delete step.bpmSet;
@@ -4081,11 +4394,15 @@
         if (idx < 1 || idx > state.editor.steps.length) return;
         const val = parseFloat(inputSetBpm.value);
         if (Number.isFinite(val) && val > 0) {
+          pushEditorUndoState(`set_bpm_${idx}`);
           const step = state.editor.steps[idx - 1];
           step.bpmSet = val;
           delete step.bpmMult;
           rebuildEditorTrack(false);
         }
+      });
+      inputSetBpm.addEventListener('blur', () => {
+        state.editor.lastInputUndoGroup = '';
       });
 
       inputMultiplier.addEventListener('input', () => {
@@ -4093,11 +4410,15 @@
         if (idx < 1 || idx > state.editor.steps.length) return;
         const val = parseFloat(inputMultiplier.value);
         if (Number.isFinite(val) && val > 0) {
+          pushEditorUndoState(`mult_bpm_${idx}`);
           const step = state.editor.steps[idx - 1];
           step.bpmMult = val;
           delete step.bpmSet;
           rebuildEditorTrack(false);
         }
+      });
+      inputMultiplier.addEventListener('blur', () => {
+        state.editor.lastInputUndoGroup = '';
       });
 
       // Export / Import Code Modal listeners
@@ -4292,14 +4613,22 @@
             ctx.translate(baseX, baseY + offsetY);
             ctx.scale(glyphScale, glyphScale);
             const isFadeOn = tile.fadeState === true;
-            const barColor = isFadeOn ? '#a5b4fc' : '#86efac';
-            // Three layered horizontal mist/fade bars with progressive opacity
-            const barAlphas = isFadeOn ? [0.35, 0.68, 1.0] : [1.0, 1.0, 1.0];
-            const barYs = [-4.5, 0, 4.5];
-            ctx.fillStyle = barColor;
-            for (let b = 0; b < 3; b++) {
-              ctx.globalAlpha *= barAlphas[b];
-              ctx.fillRect(-7, barYs[b] - 1.2, 14, 2.4);
+            ctx.strokeStyle = isFadeOn ? '#a5b4fc' : '#86efac';
+            ctx.fillStyle = isFadeOn ? 'rgba(165, 180, 252, 0.25)' : 'rgba(134, 239, 172, 0.25)';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, 8, 5, 0, 0, TWO_PI);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = isFadeOn ? '#a5b4fc' : '#86efac';
+            ctx.beginPath();
+            ctx.arc(0, 0, 2.6, 0, TWO_PI);
+            ctx.fill();
+            if (!isFadeOn) {
+              ctx.beginPath();
+              ctx.moveTo(-7, 6);
+              ctx.lineTo(7, -6);
+              ctx.stroke();
             }
             ctx.restore();
           }
@@ -4307,12 +4636,14 @@
       }
 
       // Draw a Midspin tile 1 tile away: half of an angled tile connected to an angled right-pentagon tip
-      function drawMidspinTileUnit(i, theme, isUpcomingTarget, alpha = 1, isEditorSelected = false) {
+      function drawMidspinTileUnit(i, theme, isUpcomingTarget, alpha = 1, selectionState = 0) {
         const tile = state.tiles[i];
         const halfW = 17;
-        const neckStartX = TILE_SPACING * 0.45; // Connects seamlessly from the pivot tile's outer half-tile edge
+        const neckStartX = 12;                  // Anchored inside the pivot tile's core so rotated midspins never detach visually
         const headBaseX = TILE_SPACING - 14;    // Half-tile neck meets pentagon shoulders
         const headTipX = TILE_SPACING + 16;     // Pentagon tip centered 1 full tile (TILE_SPACING) away
+        const isPrimarySelected = selectionState === 2;
+        const isRangeSelected = selectionState === 1;
 
         ctx.save();
         ctx.globalAlpha = alpha;
@@ -4336,8 +4667,10 @@
 
         // Outer border
         traceConnectedMidspin(2);
-        ctx.fillStyle = isEditorSelected
+        ctx.fillStyle = isPrimarySelected
           ? '#ffffff'
+          : isRangeSelected
+          ? '#7ce8ff'
           : isUpcomingTarget
           ? theme.tileActive
           : '#38bdf8';
@@ -4345,15 +4678,17 @@
 
         // Inner fill
         traceConnectedMidspin(0);
-        ctx.fillStyle = isEditorSelected
+        ctx.fillStyle = isPrimarySelected
           ? '#3b5bdb'
+          : isRangeSelected
+          ? '#244b8a'
           : isUpcomingTarget
           ? '#5c4918'
           : '#163a5f';
         ctx.fill();
 
         // Subtle seam dividing the connected half-tile stem from the midspin pentagon head
-        ctx.strokeStyle = isEditorSelected
+        ctx.strokeStyle = isPrimarySelected
           ? 'rgba(255, 255, 255, 0.45)'
           : 'rgba(56, 189, 248, 0.35)';
         ctx.lineWidth = 1.5;
@@ -4380,13 +4715,115 @@
         ctx.restore();
       }
 
+      // Detect whether tile i is a 180° full turn (e.g., D then A)
+      function isFullTurnTile(i) {
+        const tile = state.tiles[i];
+        if (!tile || tile.midspin || i === 0) return false;
+        let next = null;
+        for (let n = i + 1; n < state.tiles.length; n++) {
+          if (!state.tiles[n].midspin) {
+            next = state.tiles[n];
+            break;
+          }
+        }
+        if (!next) return false;
+        const turnDelta = normalizeAngle(next.stepAngleRad - tile.stepAngleRad);
+        return Math.abs(turnDelta - Math.PI) < 0.05;
+      }
+
+      // Draw a 180° full-turn tile (e.g., D then A) as a semi-circle piece with a protruding track stem
+      function drawFullTurnSemiCircleUnit(i, theme, isUpcomingTarget, alpha = 1, selectionState = 0) {
+        const tile = state.tiles[i];
+        const halfW = 17;
+        const stemStartX = -TILE_SPACING * 0.5; // Protruding track stem connecting back to the adjacent track midpoint
+        const isPrimarySelected = selectionState === 2;
+        const isRangeSelected = selectionState === 1;
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(tile.x, tile.y);
+        ctx.rotate(tile.stepAngleRad);
+
+        // Unified silhouette: protruding rectangular track stem + semi-circle turnaround cap
+        const traceSemiCircleTile = (expand) => {
+          const hw = halfW + expand;
+          ctx.beginPath();
+          ctx.moveTo(stemStartX, -hw);
+          ctx.lineTo(0, -hw);
+          ctx.arc(0, 0, hw, -Math.PI / 2, Math.PI / 2, false);
+          ctx.lineTo(stemStartX, hw);
+          ctx.closePath();
+        };
+
+        // Outer border
+        traceSemiCircleTile(2);
+        ctx.fillStyle = isPrimarySelected
+          ? '#ffffff'
+          : isRangeSelected
+          ? '#7ce8ff'
+          : isUpcomingTarget
+          ? theme.tileActive
+          : theme.tileEdge;
+        ctx.fill();
+
+        // Inner fill
+        traceSemiCircleTile(0);
+        ctx.fillStyle = isPrimarySelected
+          ? '#3b5bdb'
+          : isRangeSelected
+          ? '#244b8a'
+          : isUpcomingTarget
+          ? '#5c4918'
+          : theme.tileFill;
+        ctx.fill();
+
+        // Subtle inner U-turn arc accent inside the semi-circle cap
+        ctx.strokeStyle = isPrimarySelected
+          ? 'rgba(255, 209, 102, 0.85)'
+          : isUpcomingTarget
+          ? '#ffd166'
+          : 'rgba(255, 255, 255, 0.28)';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(0, 0, 8.5, -Math.PI * 0.45, Math.PI * 0.45, false);
+        ctx.stroke();
+
+        if (isPrimarySelected) {
+          ctx.fillStyle = '#ffd166';
+          ctx.beginPath();
+          ctx.arc(0, 0, 4.5, 0, TWO_PI);
+          ctx.fill();
+        } else if (isRangeSelected) {
+          ctx.fillStyle = '#7ce8ff';
+          ctx.beginPath();
+          ctx.arc(0, 0, 3.8, 0, TWO_PI);
+          ctx.fill();
+        }
+
+        ctx.restore();
+
+        // Draw any attached modifier glyph upright
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        drawTileGlyph(tile);
+        ctx.restore();
+      }
+
       // Draw a single continuous bent path tile centered at tile i
-      function drawBentTileUnit(i, theme, isUpcomingTarget, alpha = 1, isEditorSelected = false) {
+      // selectionState: 0 = unselected, 1 = in multi-tile range selection, 2 = primary active tile
+      function drawBentTileUnit(i, theme, isUpcomingTarget, alpha = 1, selectionState = 0) {
         const tile = state.tiles[i];
         if (tile.midspin) {
-          drawMidspinTileUnit(i, theme, isUpcomingTarget, alpha, isEditorSelected);
+          drawMidspinTileUnit(i, theme, isUpcomingTarget, alpha, selectionState);
           return;
         }
+        if (isFullTurnTile(i)) {
+          drawFullTurnSemiCircleUnit(i, theme, isUpcomingTarget, alpha, selectionState);
+          return;
+        }
+
+        const isPrimarySelected = selectionState === 2;
+        const isRangeSelected = selectionState === 1;
 
         // Find nearest non-midspin spatial neighbors so the underlying track stays unbroken
         let prev = null;
@@ -4419,8 +4856,10 @@
         ctx.lineJoin = 'miter';
         ctx.miterLimit = 4;
 
-        ctx.strokeStyle = isEditorSelected
+        ctx.strokeStyle = isPrimarySelected
           ? '#ffffff'
+          : isRangeSelected
+          ? '#7ce8ff'
           : isUpcomingTarget
           ? theme.tileActive
           : theme.tileEdge;
@@ -4431,8 +4870,10 @@
         ctx.lineTo(outX, outY);
         ctx.stroke();
 
-        ctx.strokeStyle = isEditorSelected
+        ctx.strokeStyle = isPrimarySelected
           ? '#3b5bdb'
+          : isRangeSelected
+          ? '#244b8a'
           : isUpcomingTarget
           ? '#5c4918'
           : theme.tileFill;
@@ -4443,10 +4884,15 @@
         ctx.lineTo(outX, outY);
         ctx.stroke();
 
-        if (isEditorSelected) {
+        if (isPrimarySelected) {
           ctx.fillStyle = '#ffd166';
           ctx.beginPath();
           ctx.arc(tile.x, tile.y, 6, 0, TWO_PI);
+          ctx.fill();
+        } else if (isRangeSelected) {
+          ctx.fillStyle = '#7ce8ff';
+          ctx.beginPath();
+          ctx.arc(tile.x, tile.y, 4.5, 0, TWO_PI);
           ctx.fill();
         } else if (tile.isGoal) {
           ctx.fillStyle = '#ffd166';
@@ -4553,15 +4999,27 @@
       function drawTrack(theme) {
         const isEditing = state.mode === 'EDITOR' && !state.editor.isPlaytesting;
         if (isEditing) {
-          // Draw base bent tiles first, then midspin pentagons on top so they remain clearly clickable
+          const { minIdx, maxIdx } = getEditorSelectionRange();
+          const getSelState = (idx) => {
+            if (idx === state.editor.selectedIndex) return 2;
+            if (idx >= minIdx && idx <= maxIdx) return 1;
+            return 0;
+          };
+
+          // Draw base bent tiles first, then full-turn semi-circles & midspin pentagons on top so they remain clearly clickable
           for (let i = 0; i < state.tiles.length; i++) {
-            if (!state.tiles[i].midspin) {
-              drawBentTileUnit(i, theme, false, 0.96, i === state.editor.selectedIndex);
+            if (!state.tiles[i].midspin && !isFullTurnTile(i)) {
+              drawBentTileUnit(i, theme, false, 0.96, getSelState(i));
+            }
+          }
+          for (let i = 0; i < state.tiles.length; i++) {
+            if (isFullTurnTile(i)) {
+              drawBentTileUnit(i, theme, false, 0.98, getSelState(i));
             }
           }
           for (let i = 0; i < state.tiles.length; i++) {
             if (state.tiles[i].midspin) {
-              drawBentTileUnit(i, theme, false, 0.98, i === state.editor.selectedIndex);
+              drawBentTileUnit(i, theme, false, 0.98, getSelState(i));
             }
           }
           drawEditorDirectionGuides(state.tiles[state.editor.selectedIndex]);
@@ -4587,11 +5045,11 @@
               alpha = Math.max(0.14, 1 - (i - (state.pivotIndex + 2)) * 0.18);
             }
           }
-          drawBentTileUnit(i, theme, false, alpha, false);
+          drawBentTileUnit(i, theme, false, alpha, 0);
         }
 
         if (nextTargetIdx >= startIdx && nextTargetIdx <= endIdx) {
-          drawBentTileUnit(nextTargetIdx, theme, true, 1, false);
+          drawBentTileUnit(nextTargetIdx, theme, true, 1, 0);
         }
       }
 
