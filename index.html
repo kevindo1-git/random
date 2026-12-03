@@ -642,19 +642,19 @@
     /* Stop Playtest floating pill (shown only while playtesting inside Editor) */
     #stopPlaytestBtn {
       position: fixed;
-      bottom: 18px;
-      left: 22px;
+      bottom: 26px;
+      left: 88px;
       z-index: 45;
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
+      gap: 6px;
+      padding: 8px 14px;
       border-radius: 999px;
       border: 1px solid rgba(255, 209, 102, 0.5);
       background: var(--panel-bg);
       color: var(--accent-gold);
       font-family: 'Outfit', sans-serif;
-      font-size: 0.86rem;
+      font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
       backdrop-filter: blur(14px);
@@ -665,6 +665,44 @@
     #stopPlaytestBtn:hover {
       transform: translateY(-1px);
       background: rgba(32, 28, 18, 0.92);
+    }
+
+    /* Bottom-Left Circular Remote Play/Pause Button for Level Editor */
+    #edPlaytestBtn {
+      position: fixed;
+      bottom: 18px;
+      left: 22px;
+      z-index: 46;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.38);
+      background: linear-gradient(135deg, rgba(255, 77, 45, 0.92), rgba(45, 226, 255, 0.92));
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 22px rgba(45, 226, 255, 0.35);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.55);
+      padding: 0;
+    }
+
+    #edPlaytestBtn:hover {
+      transform: scale(1.07);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7), 0 0 28px rgba(255, 209, 102, 0.5);
+    }
+
+    #edPlaytestBtn:active {
+      transform: scale(0.96);
+    }
+
+    #edPlaytestBtn.is-paused-remote {
+      background: linear-gradient(135deg, rgba(255, 180, 45, 0.94), rgba(255, 95, 55, 0.94));
+      border-color: rgba(255, 230, 140, 0.65);
     }
 
     /* Top-Left Editor Meta Bar (Title & Base BPM) */
@@ -1168,11 +1206,11 @@
       <div class="control-group">
         <div class="control-label-row">
           <span class="control-title">World Selector</span>
-          <span class="control-value" id="worldSliderValue">World 1 / 7</span>
+          <span class="control-value" id="worldSliderValue">World 1 / 8</span>
         </div>
-        <input type="range" id="worldSlider" class="adofai-slider fire-slider" min="1" max="8" step="1" value="1" />
+        <input type="range" id="worldSlider" class="adofai-slider fire-slider" min="1" max="9" step="1" value="1" />
         <div class="step-ticks" id="worldStepTicks">
-          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>B</span><span>6</span><span>7</span>
+          <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>B</span><span>6</span><span>7</span><span>8</span>
         </div>
         <div class="control-subdesc">
           <span id="worldNamePreview">A Dance of Fire and Ice</span>
@@ -1300,7 +1338,35 @@
         <span id="fadePreviewBadge" style="font-weight:700; color:#a5b4fc;">🌫 Fade Active</span>
       </div>
     </div>
+
+    <!-- Neo Cosmos Hold Inspector (Extra Full Rotations & Visual Travel Distance %) -->
+    <div id="holdInspectorBody" class="hidden-ui">
+      <div class="inspector-field">
+        <label for="inputHoldRotations">
+          <span>Extra Full Rotations</span>
+          <span style="color: var(--accent-ice);">0 = 1b straight</span>
+        </label>
+        <input type="number" id="inputHoldRotations" class="inspector-number-input" step="1" min="0" value="0" />
+      </div>
+      <div class="inspector-field" style="margin-top: 8px;">
+        <label for="inputHoldTravelPct">
+          <span>Travel Distance (%)</span>
+          <span style="color: var(--accent-gold);">Visual only</span>
+        </label>
+        <input type="number" id="inputHoldTravelPct" class="inspector-number-input" step="5" min="0" value="100" />
+      </div>
+      <div style="font-size: 0.78rem; color: #dce4f7; line-height: 1.4; margin-top: 8px;">
+        Hold on <strong>Launch</strong>, release on <strong>Land</strong>. Straight 0-rot hold = 1 beat (2 tiles); angled holds match non-hold beats.
+      </div>
+      <div class="speed-preview-pill">
+        <span>Hold Pair:</span>
+        <span id="holdPreviewBadge" style="font-weight:700; color:#38bdf8;">🚀 0 Rot • 2 Tiles</span>
+      </div>
+    </div>
   </aside>
+
+  <!-- Bottom-Left Circular Remote Play/Pause Button (Editor Mode) -->
+  <button type="button" id="edPlaytestBtn" class="hidden-ui" title="Play / Pause Level (Space)">▶</button>
 
   <!-- Editor Bottom Dock (Stacks Angle/Midspin Pod cleanly above Bottom Toolbar with zero overlap) -->
   <div id="editorBottomDock" class="hidden-ui">
@@ -1337,11 +1403,11 @@
       <button type="button" class="ed-tool-btn" id="edToolSpeedBtn" title="Toggle Speed Change on Selected Tile">🐇/🐌 Speed</button>
       <button type="button" class="ed-tool-btn" id="edToolTwirlBtn" title="Toggle Twirl on Selected Tile">🌀 Twirl</button>
       <button type="button" class="ed-tool-btn" id="edToolFadeBtn" title="Toggle Fade Trigger on Selected Tile">🌫 Fade</button>
+      <button type="button" class="ed-tool-btn" id="edToolHoldBtn" title="Toggle Neo Cosmos Hold (Launch + Land Tiles)">🚀 Hold</button>
 
       <div class="ed-sep"></div>
 
       <button type="button" class="ed-tool-btn" id="edExportBtn" title="Export or Import Level Code">⇄ Code</button>
-      <button type="button" class="ed-tool-btn play-btn" id="edPlaytestBtn" title="Playtest Custom Level">▶ Play</button>
     </div>
   </div>
 
@@ -2067,6 +2133,74 @@
               ]
             }
           ]
+        },
+        {
+          id: 9,
+          code: '8',
+          label: 'World 8',
+          name: 'Neo Cosmos',
+          theme: {
+            bgTop: '#060a1f',
+            bgBottom: '#131d47',
+            tileFill: '#1d2d6b',
+            tileEdge: '#38bdf8',
+            tileActive: '#ffd166',
+            starColor: 'rgba(170, 230, 255, 0.72)',
+            scale: [293.66, 349.23, 392.00, 440.00, 523.25, 587.33], // Cosmic D minor / F major pentatonic
+            bassRoot: 73.42
+          },
+          levels: [
+            {
+              code: '8-1',
+              title: 'Hold Ignition',
+              bpm: 118,
+              mechanic: 'Introduces Neo Cosmos Holds • Hold on Launch, follow the white path, release on Land',
+              steps: [
+                { a: 0 }, { a: 0 },
+                { a: 0, hold: true, holdRotations: 0, holdTravelPct: 100 }, { a: 0 },
+                { a: 0 }, { a: 0 },
+                { a: 0, hold: true, holdRotations: 1, holdTravelPct: 100 }, { a: 0 },
+                { a: 0 }, { a: 270 },
+                { a: 0, hold: true, holdRotations: 0, holdTravelPct: 100 }, { a: 0 },
+                { a: 90 }, { a: 0 },
+                { a: 0, hold: true, holdRotations: 1, holdTravelPct: 100 }, { a: 0 },
+                { a: 0 }, { a: 0 }
+              ]
+            },
+            {
+              code: '8-2',
+              title: 'Midspin Vortex',
+              bpm: 124,
+              mechanic: 'Introduces Midspins • Tap mid-orbit on angled pentagons without swapping pivot',
+              steps: [
+                { a: 0 }, { a: 0 },
+                { a: 270, midspin: true }, { a: 0 },
+                { a: 0 }, { a: 0 },
+                { a: 90, midspin: true }, { a: 0 },
+                { a: 0 }, { a: 315, midspin: true }, { a: 45 },
+                { a: 0 }, { a: 270, midspin: true }, { a: 315, midspin: true }, { a: 0 },
+                { a: 0 }, { a: 0 }
+              ]
+            },
+            {
+              code: '8-3',
+              title: 'Cosmic Fusion',
+              bpm: 128,
+              mechanic: 'Neo Cosmos Finale • Combines Holds, Midspins, Twirls & Tempo Shifts',
+              steps: [
+                { a: 0 }, { a: 0 },
+                { a: 0, hold: true, holdRotations: 0, holdTravelPct: 100 }, { a: 0 },
+                { a: 270, midspin: true }, { a: 0 },
+                { a: 0, hold: true, holdRotations: 1, holdTravelPct: 100 }, { a: 0, twirl: true },
+                { a: 90, midspin: true }, { a: 0 },
+                { a: 315 }, { a: 45, hold: true, holdRotations: 0, holdTravelPct: 100 }, { a: 0 },
+                { a: 270, midspin: true }, { a: 0, bpmSet: 148 },
+                { a: 0, hold: true, holdRotations: 1, holdTravelPct: 100 }, { a: 0, twirl: true },
+                { a: 90, midspin: true }, { a: 0 },
+                { a: 0 }, { a: 0 }
+              ]
+            }
+          ]
         }
       ];
 
@@ -2178,6 +2312,34 @@
             modGain.connect(this.masterGain);
             modOsc.start(now);
             modOsc.stop(now + 0.17);
+          }
+
+          if (modifier && modifier.holdLaunch) {
+            const holdOsc = this.ctx.createOscillator();
+            const holdGain = this.ctx.createGain();
+            holdOsc.type = 'sine';
+            holdOsc.frequency.setValueAtTime(noteFreq * 0.5, now);
+            holdOsc.frequency.exponentialRampToValueAtTime(noteFreq * 1.5, now + 0.22);
+            holdGain.gain.setValueAtTime(0.14, now);
+            holdGain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+            holdOsc.connect(holdGain);
+            holdGain.connect(this.masterGain);
+            holdOsc.start(now);
+            holdOsc.stop(now + 0.26);
+          }
+
+          if (modifier && modifier.holdLand) {
+            const landOsc = this.ctx.createOscillator();
+            const landGain = this.ctx.createGain();
+            landOsc.type = 'triangle';
+            landOsc.frequency.setValueAtTime(noteFreq * 1.5, now);
+            landOsc.frequency.exponentialRampToValueAtTime(noteFreq * 2.0, now + 0.12);
+            landGain.gain.setValueAtTime(0.15, now);
+            landGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+            landOsc.connect(landGain);
+            landGain.connect(this.masterGain);
+            landOsc.start(now);
+            landOsc.stop(now + 0.16);
           }
         }
 
@@ -2345,6 +2507,15 @@
           speedDir: 0,
           hasFade: false,
           fadeState: null,
+          isHoldLaunch: false,
+          isHoldLand: false,
+          holdRotations: 0,
+          holdTravelPct: 100,
+          holdStartAngle: Math.PI,
+          holdTargetAngle: 0,
+          holdSweepRad: Math.PI,
+          holdPartnerIndex: -1,
+          holdAngleRad: 0,
           isGoal: level.steps.length === 0,
           hitJudgement: null
         });
@@ -2353,11 +2524,23 @@
           const step = level.steps[i];
           const prevTile = tiles[i];
           const stepAngleRad = normalizeAngle((step.a * Math.PI) / 180);
-          const isMidspin = Boolean(step.midspin);
+          const isMidspin = Boolean(step.midspin) && !prevTile.isHoldLaunch;
+
+          // Neo Cosmos Hold: prevTile is the Hold Launch tile and this tile (i+1) is the actual Hold Land tile
+          const isHoldLand = Boolean(prevTile.isHoldLaunch);
+          const holdRotations = isHoldLand ? Math.max(0, Number(prevTile.holdRotations) || 0) : 0;
+          const holdTravelPct = isHoldLand
+            ? (typeof prevTile.holdTravelPct === 'number' && Number.isFinite(prevTile.holdTravelPct)
+              ? Math.max(0, prevTile.holdTravelPct)
+              : 100)
+            : 100;
+          // At 100% travel distance: 2 tiles at 0 extra rotations, +2 tiles per extra full rotation (visual only)
+          const visualHoldTiles = (2 + 2 * holdRotations) * (holdTravelPct / 100);
+          const stepDist = isHoldLand ? TILE_SPACING * visualHoldTiles : TILE_SPACING;
 
           // Midspins occur in-place at the previous tile's coordinates with zero spatial displacement
-          const x = isMidspin ? prevTile.x : prevTile.x + Math.cos(stepAngleRad) * TILE_SPACING;
-          const y = isMidspin ? prevTile.y : prevTile.y + Math.sin(stepAngleRad) * TILE_SPACING;
+          const x = isMidspin ? prevTile.x : prevTile.x + Math.cos(stepAngleRad) * stepDist;
+          const y = isMidspin ? prevTile.y : prevTile.y + Math.sin(stepAngleRad) * stepDist;
 
           // After a midspin, the pivot does NOT swap—the orbiting planet continues from prevTile.stepAngleRad
           const startAngle =
@@ -2368,18 +2551,29 @@
               : normalizeAngle(prevTile.stepAngleRad + Math.PI);
           const targetAngle = stepAngleRad;
 
-          let sweepRad = currentCw
+          let baseSweepRad = currentCw
             ? normalizeAngle(targetAngle - startAngle)
             : normalizeAngle(startAngle - targetAngle);
 
-          if (sweepRad < 1e-4) {
-            sweepRad = TWO_PI;
+          if (baseSweepRad < 1e-4) {
+            baseSweepRad = TWO_PI;
           }
 
+          // Extra full rotations add full 2π revolutions & time; travel distance % is purely visual
+          const sweepRad = isHoldLand ? baseSweepRad + holdRotations * TWO_PI : baseSweepRad;
           const beatsForStep = sweepRad / Math.PI;
           const safeBpm = Math.max(1e-6, currentBpm);
           const durationSec = beatsForStep * (60 / safeBpm);
           cumulativeTime += durationSec;
+
+          // A step with hold:true makes this tile a Hold Launch tile (paired with the next tile as Hold Land)
+          const canLaunchHold = Boolean(step.hold) && !isMidspin && !isHoldLand && i + 1 < level.steps.length;
+          const stepHoldRotations = canLaunchHold ? Math.max(0, Number(step.holdRotations) || 0) : holdRotations;
+          const stepHoldTravelPct = canLaunchHold
+            ? (typeof step.holdTravelPct === 'number' && Number.isFinite(step.holdTravelPct)
+              ? Math.max(0, step.holdTravelPct)
+              : 100)
+            : holdTravelPct;
 
           const tile = {
             index: i + 1,
@@ -2404,9 +2598,26 @@
             speedDir: 0,
             hasFade: typeof step.fade === 'boolean',
             fadeState: typeof step.fade === 'boolean' ? step.fade : null,
+            isHoldLaunch: canLaunchHold,
+            isHoldLand,
+            holdRotations: stepHoldRotations,
+            holdTravelPct: stepHoldTravelPct,
+            holdStartAngle: startAngle,
+            holdTargetAngle: targetAngle,
+            holdSweepRad: sweepRad,
+            holdPartnerIndex: isHoldLand ? i : -1,
+            holdAngleRad: isHoldLand ? stepAngleRad : 0,
             isGoal: i === level.steps.length - 1,
             hitJudgement: null
           };
+
+          if (isHoldLand) {
+            prevTile.holdPartnerIndex = i + 1;
+            prevTile.holdAngleRad = stepAngleRad;
+            prevTile.holdStartAngle = startAngle;
+            prevTile.holdTargetAngle = targetAngle;
+            prevTile.holdSweepRad = sweepRad;
+          }
 
           // Apply Twirl and compute resulting angle for the outgoing turn
           if (step.twirl) {
@@ -2524,6 +2735,10 @@
       const tabFadeOff = document.getElementById('tabFadeOff');
       const fadeDescText = document.getElementById('fadeDescText');
       const fadePreviewBadge = document.getElementById('fadePreviewBadge');
+      const holdInspectorBody = document.getElementById('holdInspectorBody');
+      const inputHoldRotations = document.getElementById('inputHoldRotations');
+      const inputHoldTravelPct = document.getElementById('inputHoldTravelPct');
+      const holdPreviewBadge = document.getElementById('holdPreviewBadge');
       const editorBottomDock = document.getElementById('editorBottomDock');
       const editorBottomToolbar = document.getElementById('editorBottomToolbar');
       const edPrevTileBtn = document.getElementById('edPrevTileBtn');
@@ -2540,6 +2755,7 @@
       const edToolSpeedBtn = document.getElementById('edToolSpeedBtn');
       const edToolTwirlBtn = document.getElementById('edToolTwirlBtn');
       const edToolFadeBtn = document.getElementById('edToolFadeBtn');
+      const edToolHoldBtn = document.getElementById('edToolHoldBtn');
       const edExportBtn = document.getElementById('edExportBtn');
       const edPlaytestBtn = document.getElementById('edPlaytestBtn');
 
@@ -2585,6 +2801,9 @@
         tiles: [],
         pivotIndex: 0,
         activePlanet: 'FIRE',
+        isHolding: false,
+        holdLaunchTileIndex: -1,
+        heldKeys: new Set(),
         songStartAudioTime: 0,
         countdownText: '',
 
@@ -2620,6 +2839,8 @@
 
         editor: {
           isPlaytesting: false,
+          playtestPaused: false,
+          playtestPauseAudioTime: 0,
           inputMode: 'KEYS', // 'KEYS' (QWEASDZXC) | 'ANGLE' (Relative Angle Textbox + Midspin)
           title: 'Custom Level',
           baseBpm: 130,
@@ -2634,7 +2855,7 @@
           lastInputUndoGroup: '',
           statusToast: '',
           statusToastUntil: 0,
-          activeBookmark: 'speed', // 'speed' | 'twirl' | 'fade'
+          activeBookmark: 'speed', // 'speed' | 'twirl' | 'fade' | 'hold'
           isDragging: false,
           dragStartX: 0,
           dragStartY: 0,
@@ -2762,27 +2983,43 @@
         settingsToggleBtn.setAttribute('aria-expanded', String(nextOpen));
 
         if (nextOpen) {
+          state.pausedFromPhase = state.phase;
           if (state.phase === 'COUNTDOWN' || state.phase === 'PLAYING') {
-            state.pausedFromPhase = state.phase;
             state.pauseStartedAudioTime = sound.ctx ? sound.ctx.currentTime : 0;
+            state.isHolding = false;
+            state.heldKeys.clear();
             sound.stopMusic();
-            pauseBadge.textContent = 'Paused';
-          } else {
-            state.pausedFromPhase = 'READY';
-            pauseBadge.textContent = 'Menu';
           }
-        } else if (
-          (state.pausedFromPhase === 'COUNTDOWN' || state.pausedFromPhase === 'PLAYING') &&
-          sound.ctx
-        ) {
-          const pausedDelta = Math.max(0, sound.ctx.currentTime - state.pauseStartedAudioTime);
-          state.songStartAudioTime += pausedDelta;
-          for (let i = state.pivotIndex; i < state.tiles.length; i++) {
-            state.tiles[i].hitTime += pausedDelta;
+          pauseBadge.textContent = (state.phase === 'COUNTDOWN' || state.phase === 'PLAYING') ? 'Paused' : 'Menu';
+          updateSettingsSlidersUI();
+        } else {
+          if (state.pausedFromPhase === 'COUNTDOWN' || state.pausedFromPhase === 'PLAYING') {
+            if (sound.ctx) {
+              const pausedDelta = Math.max(0, sound.ctx.currentTime - state.pauseStartedAudioTime);
+              state.songStartAudioTime += pausedDelta;
+              for (let i = state.pivotIndex; i < state.tiles.length; i++) {
+                state.tiles[i].hitTime += pausedDelta;
+              }
+              sound.scheduleBackingTrack(state.tiles, getCurrentWorld().theme, state.songStartAudioTime);
+            }
           }
-          state.pausedFromPhase = 'READY';
-          sound.scheduleBackingTrack(state.tiles, getCurrentWorld().theme, state.songStartAudioTime);
         }
+      }
+
+      function updateEditorPlayRemoteUI() {
+        const isPlaytesting = state.mode === 'EDITOR' && state.editor.isPlaytesting;
+        const isActivelyRunning =
+          isPlaytesting &&
+          !state.editor.playtestPaused &&
+          (state.phase === 'COUNTDOWN' || state.phase === 'PLAYING');
+
+        edPlaytestBtn.textContent = isActivelyRunning ? '⏸' : '▶';
+        edPlaytestBtn.classList.toggle('is-paused-remote', isActivelyRunning);
+        edPlaytestBtn.title = isActivelyRunning
+          ? 'Pause Playtest (Remote)'
+          : isPlaytesting && state.editor.playtestPaused
+          ? 'Resume Playtest (Space)'
+          : 'Start Playtest (Space)';
       }
 
       function syncEditorModeVisibility() {
@@ -2791,6 +3028,7 @@
 
         settingsWrapper.classList.toggle('hidden-ui', isEditorMode);
         exitEditorBtn.classList.toggle('hidden-ui', !isEditorMode);
+        edPlaytestBtn.classList.toggle('hidden-ui', !isEditorMode);
         stopPlaytestBtn.classList.toggle('hidden-ui', !(isEditorMode && state.editor.isPlaytesting));
 
         editorMetaBar.classList.toggle('hidden-ui', !isEditing);
@@ -2800,6 +3038,8 @@
         bottomBar.classList.toggle('hidden-ui', isEditing);
         strictnessSelector.classList.toggle('hidden-ui', isEditing);
         autoPlayBtn.classList.toggle('hidden-ui', isEditing);
+
+        updateEditorPlayRemoteUI();
 
         if (!isEditing) {
           editorRightPanel.classList.add('hidden-ui');
@@ -2813,6 +3053,7 @@
         sound.stopMusic();
         state.mode = 'PLAY';
         state.editor.isPlaytesting = false;
+        state.editor.playtestPaused = false;
         state.worldIdx = Math.max(0, Math.min(WORLDS.length - 1, worldIdx));
         const world = WORLDS[state.worldIdx];
         state.levelIdx = Math.max(0, Math.min(world.levels.length - 1, levelIdx));
@@ -2821,6 +3062,9 @@
         state.phase = 'READY';
         state.pausedFromPhase = 'READY';
         state.fadeEffectActive = false;
+        state.isHolding = false;
+        state.holdLaunchTileIndex = -1;
+        state.heldKeys.clear();
         state.countdownText = '';
         state.overloadHeat = 0;
         state.lastEarlyAudioTime = -999;
@@ -2927,6 +3171,13 @@
         const copy = { a: ((step.a % 360) + 360) % 360 };
         if (step.midspin) copy.midspin = true;
         if (step.twirl) copy.twirl = true;
+        if (step.hold) {
+          copy.hold = true;
+          copy.holdRotations = Math.max(0, Number(step.holdRotations) || 0);
+          copy.holdTravelPct = typeof step.holdTravelPct === 'number' && Number.isFinite(step.holdTravelPct)
+            ? Math.max(0, step.holdTravelPct)
+            : 100;
+        }
         if (typeof step.fade === 'boolean') copy.fade = step.fade;
         if (typeof step.bpmSet === 'number' && Number.isFinite(step.bpmSet) && step.bpmSet > 0) {
           copy.bpmSet = step.bpmSet;
@@ -3157,12 +3408,20 @@
         );
         const hasTwirl = Boolean(step && step.twirl);
         const hasFade = Boolean(step && typeof step.fade === 'boolean');
+        const isHoldTile = Boolean(tileInfo && (tileInfo.isHoldLaunch || tileInfo.isHoldLand));
+        const launchStepIdx = tileInfo && tileInfo.isHoldLand
+          ? tileInfo.holdPartnerIndex - 1
+          : idx - 1;
+        const launchStep = launchStepIdx >= 0 && launchStepIdx < state.editor.steps.length
+          ? state.editor.steps[launchStepIdx]
+          : null;
 
         edToolSpeedBtn.classList.toggle('active-mod', hasSpeed);
         edToolTwirlBtn.classList.toggle('active-mod', hasTwirl);
         edToolFadeBtn.classList.toggle('active-mod', hasFade);
+        edToolHoldBtn.classList.toggle('active-mod', isHoldTile);
 
-        if (!hasSpeed && !hasTwirl && !hasFade) {
+        if (!hasSpeed && !hasTwirl && !hasFade && !isHoldTile) {
           editorRightPanel.classList.add('hidden-ui');
           return;
         }
@@ -3174,11 +3433,12 @@
         if (hasSpeed) availableBookmarks.push('speed');
         if (hasTwirl) availableBookmarks.push('twirl');
         if (hasFade) availableBookmarks.push('fade');
+        if (isHoldTile) availableBookmarks.push('hold');
         if (!availableBookmarks.includes(state.editor.activeBookmark)) {
           state.editor.activeBookmark = availableBookmarks[0];
         }
 
-        // Render separate bookmarks for Speed Change, Twirl, and Fade
+        // Render separate bookmarks for Speed Change, Twirl, Fade, and Hold
         let tabsHtml = '';
         if (hasSpeed) {
           const isRabbit = tileInfo ? tileInfo.isRabbit : true;
@@ -3193,6 +3453,10 @@
           const activeCls = state.editor.activeBookmark === 'fade' ? 'active' : '';
           tabsHtml += `<button type="button" class="bookmark-tab ${activeCls}" data-bm="fade">🌫 Fade</button>`;
         }
+        if (isHoldTile) {
+          const activeCls = state.editor.activeBookmark === 'hold' ? 'active' : '';
+          tabsHtml += `<button type="button" class="bookmark-tab ${activeCls}" data-bm="hold">🚀 Hold</button>`;
+        }
         editorBookmarkTabs.innerHTML = tabsHtml;
 
         editorBookmarkTabs.querySelectorAll('.bookmark-tab').forEach((btn) => {
@@ -3205,9 +3469,11 @@
         const showSpeedBody = state.editor.activeBookmark === 'speed' && hasSpeed;
         const showTwirlBody = state.editor.activeBookmark === 'twirl' && hasTwirl;
         const showFadeBody = state.editor.activeBookmark === 'fade' && hasFade;
+        const showHoldBody = state.editor.activeBookmark === 'hold' && isHoldTile;
         speedInspectorBody.classList.toggle('hidden-ui', !showSpeedBody);
         twirlInspectorBody.classList.toggle('hidden-ui', !showTwirlBody);
         fadeInspectorBody.classList.toggle('hidden-ui', !showFadeBody);
+        holdInspectorBody.classList.toggle('hidden-ui', !showHoldBody);
 
         if (showSpeedBody) {
           const isSetMode = typeof step.bpmSet === 'number';
@@ -3249,6 +3515,20 @@
             : 'Disables tile fading when hit: loads and displays the full level path.';
           fadePreviewBadge.textContent = isFadeOn ? '🌫 Fade ON' : '👁 Fade OFF';
           fadePreviewBadge.style.color = isFadeOn ? '#a5b4fc' : '#86efac';
+        } else if (showHoldBody && launchStep) {
+          const rots = Math.max(0, Number(launchStep.holdRotations) || 0);
+          const travelPct = typeof launchStep.holdTravelPct === 'number' && Number.isFinite(launchStep.holdTravelPct)
+            ? Math.max(0, launchStep.holdTravelPct)
+            : 100;
+          if (document.activeElement !== inputHoldRotations) {
+            inputHoldRotations.value = String(rots);
+          }
+          if (document.activeElement !== inputHoldTravelPct) {
+            inputHoldTravelPct.value = String(travelPct);
+          }
+          const visualTiles = Math.round(((2 + 2 * rots) * (travelPct / 100)) * 100) / 100;
+          const roleText = tileInfo.isHoldLand ? 'Land' : 'Launch';
+          holdPreviewBadge.textContent = `🚀 ${rots} Rot • ${visualTiles}t (${roleText})`;
         }
       }
 
@@ -3378,11 +3658,55 @@
         rebuildEditorTrack(false);
       }
 
+      // Toggle Neo Cosmos Hold (pairs actual Launch tile + actual Land tile)
+      function toggleHoldModifierOnSelectedTile() {
+        let idx = state.editor.selectedIndex;
+        if (idx === 0 && state.editor.steps.length > 0) {
+          idx = 1;
+          setEditorSingleSelection(1);
+        }
+        if (idx < 1 || idx > state.editor.steps.length) return;
+
+        const tileInfo = state.tiles[idx];
+        pushEditorUndoState();
+
+        // If clicking Hold on an existing Hold Land tile, remove hold from its paired Launch tile
+        if (tileInfo && tileInfo.isHoldLand && tileInfo.holdPartnerIndex >= 1) {
+          const launchStep = state.editor.steps[tileInfo.holdPartnerIndex - 1];
+          if (launchStep) {
+            delete launchStep.hold;
+            delete launchStep.holdRotations;
+            delete launchStep.holdTravelPct;
+          }
+          rebuildEditorTrack(false);
+          return;
+        }
+
+        const step = state.editor.steps[idx - 1];
+        if (step.hold) {
+          delete step.hold;
+          delete step.holdRotations;
+          delete step.holdTravelPct;
+        } else {
+          delete step.midspin; // Holds use Launch + Land tiles rather than in-place midspins
+          step.hold = true;
+          step.holdRotations = 0;
+          step.holdTravelPct = 100;
+          // Neo Cosmos Holds require both an actual Launch tile and an actual Land tile
+          if (idx === state.editor.steps.length) {
+            state.editor.steps.push({ a: step.a });
+          }
+          state.editor.activeBookmark = 'hold';
+        }
+        rebuildEditorTrack(false);
+      }
+
       function removeActiveBookmarkModifier() {
         const idx = state.editor.selectedIndex;
         if (idx < 1 || idx > state.editor.steps.length) return;
         pushEditorUndoState();
         const step = state.editor.steps[idx - 1];
+        const tileInfo = state.tiles[idx];
         if (state.editor.activeBookmark === 'speed') {
           delete step.bpmSet;
           delete step.bpmMult;
@@ -3390,6 +3714,19 @@
           delete step.twirl;
         } else if (state.editor.activeBookmark === 'fade') {
           delete step.fade;
+        } else if (state.editor.activeBookmark === 'hold') {
+          if (tileInfo && tileInfo.isHoldLand && tileInfo.holdPartnerIndex >= 1) {
+            const launchStep = state.editor.steps[tileInfo.holdPartnerIndex - 1];
+            if (launchStep) {
+              delete launchStep.hold;
+              delete launchStep.holdRotations;
+              delete launchStep.holdTravelPct;
+            }
+          } else {
+            delete step.hold;
+            delete step.holdRotations;
+            delete step.holdTravelPct;
+          }
         }
         rebuildEditorTrack(false);
       }
@@ -3403,6 +3740,13 @@
             const out = { a: s.a };
             if (s.midspin) out.midspin = true;
             if (s.twirl) out.twirl = true;
+            if (s.hold) {
+              out.hold = true;
+              out.holdRotations = Math.max(0, Number(s.holdRotations) || 0);
+              out.holdTravelPct = typeof s.holdTravelPct === 'number' && Number.isFinite(s.holdTravelPct)
+                ? Math.max(0, s.holdTravelPct)
+                : 100;
+            }
             if (typeof s.fade === 'boolean') out.fade = s.fade;
             if (typeof s.bpmSet === 'number' && Number.isFinite(s.bpmSet) && s.bpmSet > 0) {
               out.bpmSet = s.bpmSet;
@@ -3431,6 +3775,19 @@
             const cleanStep = { a: ((st.a % 360) + 360) % 360 };
             if (st.midspin) cleanStep.midspin = true;
             if (st.twirl) cleanStep.twirl = true;
+            if (st.hold) {
+              cleanStep.hold = true;
+              if (typeof st.holdRotations === 'number' && Number.isFinite(st.holdRotations) && st.holdRotations >= 0) {
+                cleanStep.holdRotations = st.holdRotations;
+              } else if (typeof st.holdBeats === 'number' && Number.isFinite(st.holdBeats)) {
+                cleanStep.holdRotations = Math.max(0, Math.round((st.holdBeats - 1) / 2));
+              } else {
+                cleanStep.holdRotations = 0;
+              }
+              cleanStep.holdTravelPct = typeof st.holdTravelPct === 'number' && Number.isFinite(st.holdTravelPct) && st.holdTravelPct >= 0
+                ? st.holdTravelPct
+                : 100;
+            }
             if (typeof st.fade === 'boolean') cleanStep.fade = st.fade;
             if (typeof st.bpmSet === 'number' && Number.isFinite(st.bpmSet) && st.bpmSet > 0) {
               cleanStep.bpmSet = st.bpmSet;
@@ -3471,6 +3828,7 @@
         sound.stopMusic();
         state.mode = 'EDITOR';
         state.editor.isPlaytesting = true;
+        state.editor.playtestPaused = false;
 
         const world = getCurrentWorld();
         const level = getCurrentLevel();
@@ -3479,6 +3837,9 @@
         state.activePlanet = 'FIRE';
         state.phase = 'READY';
         state.fadeEffectActive = false;
+        state.isHolding = false;
+        state.holdLaunchTileIndex = -1;
+        state.heldKeys.clear();
         state.countdownText = '';
         state.overloadHeat = 0;
         state.lastEarlyAudioTime = -999;
@@ -3504,14 +3865,74 @@
           'CUSTOM LEVEL PLAYTEST',
           level.title,
           `${state.editor.steps.length} Tiles • Starting at ${formatBpmDisplay(level.bpm)} BPM`,
-          'Press ANY KEY (except ESC) to Begin',
+          'Press ANY KEY (or SPACE / ▶) to Begin',
           false
         );
+      }
+
+      function toggleEditorPlaytestPause() {
+        if (state.mode !== 'EDITOR' || !state.editor.isPlaytesting) return;
+        if (state.phase !== 'COUNTDOWN' && state.phase !== 'PLAYING') return;
+
+        if (!state.editor.playtestPaused) {
+          state.editor.playtestPaused = true;
+          state.editor.playtestPauseAudioTime = sound.ctx ? sound.ctx.currentTime : 0;
+          state.isHolding = false;
+          state.heldKeys.clear();
+          sound.stopMusic();
+          showBanner(
+            'CUSTOM LEVEL • PAUSED',
+            state.editor.title || 'Custom Level',
+            'Playtest paused.',
+            'Press SPACE or ▶ to Resume',
+            false
+          );
+        } else {
+          state.editor.playtestPaused = false;
+          if (sound.ctx) {
+            const pausedDelta = Math.max(0, sound.ctx.currentTime - state.editor.playtestPauseAudioTime);
+            state.songStartAudioTime += pausedDelta;
+            for (let i = state.pivotIndex; i < state.tiles.length; i++) {
+              state.tiles[i].hitTime += pausedDelta;
+            }
+            sound.scheduleBackingTrack(state.tiles, getCurrentWorld().theme, state.songStartAudioTime);
+          }
+          hideBanner();
+        }
+        updateEditorPlayRemoteUI();
+      }
+
+      function handleEditorRemoteButton() {
+        if (state.mode !== 'EDITOR') return;
+        if (!state.editor.isPlaytesting) {
+          startEditorPlaytest();
+          beginStage();
+          updateEditorPlayRemoteUI();
+          return;
+        }
+        if (state.phase === 'READY') {
+          beginStage();
+          updateEditorPlayRemoteUI();
+          return;
+        }
+        if (state.phase === 'COUNTDOWN' || state.phase === 'PLAYING') {
+          toggleEditorPlaytestPause();
+          return;
+        }
+        if (state.phase === 'FAIL' || state.phase === 'CLEAR') {
+          startEditorPlaytest();
+          beginStage();
+          updateEditorPlayRemoteUI();
+        }
       }
 
       function stopEditorPlaytest() {
         sound.stopMusic();
         state.editor.isPlaytesting = false;
+        state.editor.playtestPaused = false;
+        state.isHolding = false;
+        state.holdLaunchTileIndex = -1;
+        state.heldKeys.clear();
         state.phase = 'READY';
         hideBanner();
         syncEditorModeVisibility();
@@ -3530,6 +3951,9 @@
         state.pivotIndex = 0;
         state.activePlanet = 'FIRE';
         state.fadeEffectActive = false;
+        state.isHolding = false;
+        state.holdLaunchTileIndex = -1;
+        state.heldKeys.clear();
         state.overloadHeat = 0;
         state.lastEarlyAudioTime = -999;
         state.stats = { perfect: 0, early: 0, late: 0, tooEarlyCount: 0 };
@@ -3549,6 +3973,7 @@
         state.phase = 'COUNTDOWN';
         hideBanner();
         sound.scheduleBackingTrack(state.tiles, world.theme, state.songStartAudioTime);
+        updateEditorPlayRemoteUI();
       }
 
       function spawnBurstParticles(x, y, color, count = 16, speedScale = 1) {
@@ -3581,14 +4006,14 @@
       function triggerFail(reason) {
         if (state.phase === 'FAIL' || state.phase === 'CLEAR') return;
         state.phase = 'FAIL';
+        state.isHolding = false;
+        state.holdLaunchTileIndex = -1;
+        state.heldKeys.clear();
         state.failReason = reason;
         state.shakeTime = 0.36;
         state.shakeIntensity = 13;
         sound.playFail();
-
-        const pivot = state.tiles[state.pivotIndex];
-        spawnBurstParticles(pivot.x, pivot.y, '#ff4d2d', 24, 1.3);
-        spawnBurstParticles(pivot.x, pivot.y, '#2de2ff', 24, 1.3);
+        updateEditorPlayRemoteUI();
 
         const pct = Math.round((state.pivotIndex / Math.max(1, state.tiles.length - 1)) * 100);
         const level = getCurrentLevel();
@@ -3606,11 +4031,11 @@
 
       function triggerClear() {
         state.phase = 'CLEAR';
+        state.isHolding = false;
+        state.holdLaunchTileIndex = -1;
+        state.heldKeys.clear();
         sound.playClear();
-        const lastTile = state.tiles[state.tiles.length - 1];
-        spawnBurstParticles(lastTile.x, lastTile.y, '#ffd166', 34, 1.45);
-        spawnBurstParticles(lastTile.x, lastTile.y, '#2de2ff', 24, 1.2);
-        spawnBurstParticles(lastTile.x, lastTile.y, '#ff4d2d', 24, 1.2);
+        updateEditorPlayRemoteUI();
 
         const world = getCurrentWorld();
         const level = getCurrentLevel();
@@ -3660,6 +4085,7 @@
       }
 
       function evaluateBeatPress() {
+        if (state.isHolding) return; // Already holding down across a Neo Cosmos hold beam
         const nextIdx = state.pivotIndex + 1;
         if (nextIdx >= state.tiles.length) return;
 
@@ -3751,15 +4177,31 @@
         state.pivotIndex = nextIdx;
         state.activePlanet = state.activePlanet === 'FIRE' ? 'ICE' : 'FIRE';
 
+        // If landing on a Neo Cosmos Hold Launch tile, engage hold state until released on the Land tile
+        if (targetTile.isHoldLaunch) {
+          state.isHolding = true;
+          state.holdLaunchTileIndex = nextIdx;
+        }
+
         const world = getCurrentWorld();
         sound.playHit(nextIdx, world.theme.scale, accType, {
           twirl: targetTile.twirl,
-          speedDir: targetTile.speedDir
+          speedDir: targetTile.speedDir,
+          holdLaunch: targetTile.isHoldLaunch
         });
 
-        const impactColor = state.activePlanet === 'FIRE' ? '#ff3b30' : '#2b95ff';
+        const impactColor = targetTile.isHoldLaunch
+          ? '#38bdf8'
+          : state.activePlanet === 'FIRE'
+          ? '#ff3b30'
+          : '#2b95ff';
         spawnBurstParticles(targetTile.x, targetTile.y, impactColor, 14, 0.95);
-        addJudgementPopup(targetTile.x, targetTile.y, label, color);
+        addJudgementPopup(
+          targetTile.x,
+          targetTile.y,
+          targetTile.isHoldLaunch ? `Hold! (${label})` : label,
+          targetTile.isHoldLaunch ? '#7ce8ff' : color
+        );
 
         const nextBpm =
           nextIdx + 1 < state.tiles.length ? state.tiles[nextIdx + 1].bpm : targetTile.bpm;
@@ -3774,10 +4216,114 @@
         }
       }
 
+      // Evaluate key/pointer release at the end of a Neo Cosmos Hold (on the Hold Land tile)
+      function evaluateHoldRelease() {
+        if (!state.isHolding) return;
+        const landIdx = state.pivotIndex + 1;
+        if (landIdx >= state.tiles.length) {
+          state.isHolding = false;
+          state.holdLaunchTileIndex = -1;
+          return;
+        }
+
+        const landTile = state.tiles[landIdx];
+        const offsetSec = state.audioOffsetMs / 1000;
+        const currentAudioTime = sound.ctx.currentTime - offsetSec;
+        const deltaSec = currentAudioTime - landTile.hitTime;
+
+        const effectiveBpm = Math.min(Math.max(1e-6, landTile.bpm), getStrictnessBpmCap());
+        const omega = (Math.PI * effectiveBpm) / 60;
+        const signedAngleDeg = (deltaSec * omega * 180) / Math.PI;
+        const absAngleDeg = Math.abs(signedAngleDeg);
+
+        const PERFECT_DEG = 30;
+        const GOOD_DEG = 45;
+        const LOOSE_DEG = 60;
+
+        if (signedAngleDeg < -LOOSE_DEG) {
+          triggerFail('Released Too Early!');
+          return;
+        }
+
+        if (signedAngleDeg > LOOSE_DEG) {
+          triggerFail('Held Too Late!');
+          return;
+        }
+
+        state.isHolding = false;
+        state.holdLaunchTileIndex = -1;
+        state.overloadHeat = Math.max(0, state.overloadHeat - 0.45);
+
+        let label = 'Perfect!';
+        let color = '#ffd166';
+        let accType = 'PERFECT';
+
+        if (absAngleDeg <= PERFECT_DEG) {
+          label = 'Perfect!';
+          color = '#ffd166';
+          accType = 'PERFECT';
+          state.stats.perfect++;
+        } else if (absAngleDeg <= GOOD_DEG) {
+          if (signedAngleDeg < 0) {
+            label = 'Early!';
+            color = '#4ade80';
+            accType = 'EARLY';
+            state.stats.early++;
+          } else {
+            label = 'Late!';
+            color = '#38bdf8';
+            accType = 'LATE';
+            state.stats.late++;
+          }
+        } else {
+          if (signedAngleDeg < 0) {
+            label = 'Very Early!';
+            color = '#a3e635';
+            accType = 'EARLY';
+            state.stats.early++;
+          } else {
+            label = 'Very Late!';
+            color = '#60a5fa';
+            accType = 'LATE';
+            state.stats.late++;
+          }
+        }
+
+        landTile.hitJudgement = accType;
+        if (landTile.hasFade) {
+          state.fadeEffectActive = Boolean(landTile.fadeState);
+        }
+        state.pivotIndex = landIdx;
+        state.activePlanet = state.activePlanet === 'FIRE' ? 'ICE' : 'FIRE';
+
+        const world = getCurrentWorld();
+        sound.playHit(landIdx, world.theme.scale, accType, {
+          twirl: landTile.twirl,
+          speedDir: landTile.speedDir,
+          holdLand: true
+        });
+
+        const impactColor = state.activePlanet === 'FIRE' ? '#ff3b30' : '#2b95ff';
+        spawnBurstParticles(landTile.x, landTile.y, impactColor, 16, 1.0);
+        addJudgementPopup(landTile.x, landTile.y, label, color);
+
+        const nextBpm =
+          landIdx + 1 < state.tiles.length ? state.tiles[landIdx + 1].bpm : landTile.bpm;
+        hudBpm.textContent = `${formatBpmDisplay(nextBpm)} BPM`;
+        const pct = Math.round((state.pivotIndex / (state.tiles.length - 1)) * 100);
+        hudProgressText.textContent = `${pct}%`;
+        progressBar.style.width = `${pct}%`;
+        hudAccuracy.textContent = `P:${state.stats.perfect} E:${state.stats.early} L:${state.stats.late}`;
+
+        if (landTile.isGoal) {
+          triggerClear();
+        }
+      }
+
       let lastAutoSfxAudioTime = -999;
       let lastAutoFxPerfTime = -999;
 
-      // Exact path-traced Perfect hit for Auto Player (never fails at any BPM)
+      // Exact path-traced Perfect hit for Auto Player (never fails at any BPM, supports Holds & Midspins)
       function executeAutoPerfectHit(nextIdx) {
         if (nextIdx >= state.tiles.length) return;
         const targetTile = state.tiles[nextIdx];
@@ -3790,6 +4336,14 @@
         state.stats.perfect++;
         state.pivotIndex = nextIdx;
         state.activePlanet = state.activePlanet === 'FIRE' ? 'ICE' : 'FIRE';
+
+        if (targetTile.isHoldLaunch) {
+          state.isHolding = true;
+          state.holdLaunchTileIndex = nextIdx;
+        } else if (targetTile.isHoldLand) {
+          state.isHolding = false;
+          state.holdLaunchTileIndex = -1;
+        }
 
         // Trace the exact path vertex into the active planet's trail so high-speed paths stay continuous
         if (state.activePlanet === 'FIRE') {
@@ -3807,16 +4361,27 @@
           const world = getCurrentWorld();
           sound.playHit(nextIdx, world.theme.scale, 'PERFECT', {
             twirl: targetTile.twirl,
-            speedDir: targetTile.speedDir
+            speedDir: targetTile.speedDir,
+            holdLaunch: targetTile.isHoldLaunch,
+            holdLand: targetTile.isHoldLand
           });
         }
 
         const perfNow = performance.now();
         if (perfNow - lastAutoFxPerfTime >= 24 || targetTile.isGoal) {
           lastAutoFxPerfTime = perfNow;
-          const impactColor = state.activePlanet === 'FIRE' ? '#ff3b30' : '#2b95ff';
+          const impactColor = targetTile.isHoldLaunch
+            ? '#38bdf8'
+            : state.activePlanet === 'FIRE'
+            ? '#ff3b30'
+            : '#2b95ff';
           spawnBurstParticles(targetTile.x, targetTile.y, impactColor, 12, 0.9);
-          addJudgementPopup(targetTile.x, targetTile.y, 'Perfect!', '#ffd166');
+          addJudgementPopup(
+            targetTile.x,
+            targetTile.y,
+            targetTile.isHoldLaunch ? 'Hold!' : 'Perfect!',
+            targetTile.isHoldLaunch ? '#7ce8ff' : '#ffd166'
+          );
         }
 
         const nextBpm =
@@ -3845,8 +4410,14 @@
         }, 140);
       }
 
-      function handleGameplayAction(keyLabel) {
+      function handleGameplayAction(keyLabel, inputId = 'KEY') {
         if (state.settingsOpen) return;
+        if (state.mode === 'EDITOR' && state.editor.isPlaytesting && state.editor.playtestPaused) {
+          if (keyLabel === 'SPACE') {
+            toggleEditorPlaytestPause();
+          }
+          return;
+        }
 
         flashKeyBadge(keyLabel);
 
@@ -3870,7 +4441,17 @@
         }
 
         if (state.phase === 'COUNTDOWN' || state.phase === 'PLAYING') {
+          state.heldKeys.add(inputId);
           evaluateBeatPress();
+        }
+      }
+
+      function handleGameplayRelease(inputId = 'KEY') {
+        state.heldKeys.delete(inputId);
+        if (state.settingsOpen) return;
+        if (state.mode === 'EDITOR' && state.editor.isPlaytesting && state.editor.playtestPaused) return;
+        if ((state.phase === 'COUNTDOWN' || state.phase === 'PLAYING') && state.isHolding && state.heldKeys.size === 0) {
+          evaluateHoldRelease();
         }
       }
 
@@ -3908,7 +4489,7 @@
           activeEl.blur();
         }
 
-        // Level Editor keyboard controls (Undo, Selection Shortcuts, WASD + QEZC)
+        // Level Editor keyboard controls (Space Remote, Undo, Selection Shortcuts, WASD + QEZC)
         if (state.mode === 'EDITOR' && !state.editor.isPlaytesting) {
           if (e.key === 'Escape') {
             e.preventDefault();
@@ -3920,6 +4501,13 @@
           const code = e.code;
           const isShift = e.shiftKey;
           const isCtrl = e.ctrlKey || e.metaKey;
+
+          // Space triggers the bottom-left circular Play/Pause remote when not focused on a text box
+          if (code === 'Space' && !isCtrl && !e.altKey) {
+            e.preventDefault();
+            handleEditorRemoteButton();
+            return;
+          }
 
           // Selection Undo / Copy / Cut / Paste / Rotate / Mirror shortcuts
           if (isCtrl && !e.altKey) {
@@ -4020,6 +4608,9 @@
           return;
         }
 
+        // Ignore auto-repeat keydown events during rhythm gameplay (important for Neo Cosmos Holds!)
+        if (e.repeat) return;
+
         // Ignore bare modifier keys in Play mode
         if (e.key === 'Shift' || e.key === 'Control' || e.key === 'Alt' || e.key === 'Meta') {
           return;
@@ -4029,22 +4620,34 @@
           e.preventDefault();
           if (state.mode === 'PLAY') {
             setSettingsOpen(!state.settingsOpen);
+          } else if (state.mode === 'EDITOR' && state.editor.isPlaytesting) {
+            toggleEditorPlaytestPause();
           }
           return;
         }
 
         if (state.settingsOpen) return;
 
+        if (e.code === 'Space') {
+          e.preventDefault();
+        }
         const keyLabel = e.code === 'Space' ? 'SPACE' : e.key.toUpperCase();
-        handleGameplayAction(keyLabel);
+        handleGameplayAction(keyLabel, e.code || e.key);
       });
 
       window.addEventListener('keyup', (e) => {
         if (e.key === 'Shift') state.shiftHeld = false;
         if (e.key === 'Control') state.ctrlHeld = false;
+        handleGameplayRelease(e.code || e.key);
       });
 
-      // Canvas pointer interaction (Play tap OR Editor tile selection & camera pan)
+      window.addEventListener('blur', () => {
+        state.shiftHeld = false;
+        state.ctrlHeld = false;
+        state.heldKeys.clear();
+      });
+
+      // Canvas pointer interaction (Play tap/hold OR Editor tile selection & camera pan)
       canvas.addEventListener('pointerdown', (e) => {
         if (state.settingsOpen) return;
 
@@ -4062,7 +4665,7 @@
           return;
         }
 
-        handleGameplayAction('TAP');
+        handleGameplayAction('TAP', 'POINTER');
       });
 
       window.addEventListener('pointermove', (e) => {
@@ -4131,7 +4734,10 @@
               rebuildEditorTrack(false);
             }
           }
+          return;
         }
+
+        handleGameplayRelease('POINTER');
       });
 
       // Strictness Selector Buttons (Lenient: 220 BPM, Normal: 310 BPM, Strict: 500 BPM)
@@ -4339,54 +4945,90 @@
         toggleFadeModifierOnSelectedTile();
       });
 
+      edToolHoldBtn.addEventListener('click', () => {
+        toggleHoldModifierOnSelectedTile();
+      });
+
       deleteBookmarkBtn.addEventListener('click', () => {
         removeActiveBookmarkModifier();
       });
 
-      tabFadeOn.addEventListener('click', () => {
+      inputHoldRotations.addEventListener('input', () => {
         const idx = state.editor.selectedIndex;
-        if (idx < 1 || idx > state.editor.steps.length) return;
-        pushEditorUndoState();
-        state.editor.steps[idx - 1].fade = true;
-        rebuildEditorTrack(false);
+        const tileInfo = state.tiles[idx];
+        const launchStepIdx = tileInfo && tileInfo.isHoldLand
+          ? tileInfo.holdPartnerIndex - 1
+          : idx - 1;
+        if (launchStepIdx < 0 || launchStepIdx >= state.editor.steps.length) return;
+        const val = parseFloat(inputHoldRotations.value);
+        if (Number.isFinite(val) && val >= 0) {
+          pushEditorUndoState(`hold_rot_${launchStepIdx}`);
+          state.editor.steps[launchStepIdx].hold = true;
+          state.editor.steps[launchStepIdx].holdRotations = val;
+          rebuildEditorTrack(false);
+        }
+      });
+      inputHoldRotations.addEventListener('blur', () => {
+        state.editor.lastInputUndoGroup = '';
       });
 
-      tabFadeOff.addEventListener('click', () => {
+      inputHoldTravelPct.addEventListener('input', () => {
         const idx = state.editor.selectedIndex;
-        if (idx < 1 || idx > state.editor.steps.length) return;
-        pushEditorUndoState();
-        state.editor.steps[idx - 1].fade = false;
-        rebuildEditorTrack(false);
+        const tileInfo = state.tiles[idx];
+        const launchStepIdx = tileInfo && tileInfo.isHoldLand
+          ? tileInfo.holdPartnerIndex - 1
+          : idx - 1;
+        if (launchStepIdx < 0 || launchStepIdx >= state.editor.steps.length) return;
+        const val = parseFloat(inputHoldTravelPct.value);
+        if (Number.isFinite(val) && val >= 0) {
+          pushEditorUndoState(`hold_travel_${launchStepIdx}`);
+          state.editor.steps[launchStepIdx].hold = true;
+          state.editor.steps[launchStepIdx].holdTravelPct = val;
+          rebuildEditorTrack(false);
+        }
+      });
+      inputHoldTravelPct.addEventListener('blur', () => {
+        state.editor.lastInputUndoGroup = '';
       });
 
-      // Exclusive Speed Change Tabs: Set BPM vs Multiplier
+      inputMultiplier.addEventListener('input', () => {
+        const idx = state.editor.selectedIndex;
+        if (idx < 1 || idx > state.editor.steps.length) return;
+        const val = parseFloat(inputMultiplier.value);
+        if (Number.isFinite(val) && val > 0) {
+          pushEditorUndoState(`mult_bpm_${idx}`);
+          const step = state.editor.steps[idx - 1];
+          step.bpmMult = val;
+          delete step.bpmSet;
+          rebuildEditorTrack(false);
+        }
+      });
+      inputMultiplier.addEventListener('blur', () => {
+        state.editor.lastInputUndoGroup = '';
+      });
+
       tabSetBpm.addEventListener('click', () => {
         const idx = state.editor.selectedIndex;
         if (idx < 1 || idx > state.editor.steps.length) return;
+        pushEditorUndoState();
         const step = state.editor.steps[idx - 1];
-        if (typeof step.bpmSet !== 'number') {
-          pushEditorUndoState();
-          const parsed = parseFloat(inputSetBpm.value);
-          const inBpm = state.tiles[idx] ? state.tiles[idx].bpm : state.editor.baseBpm;
-          step.bpmSet = (Number.isFinite(parsed) && parsed > 0)
-            ? parsed
-            : Math.round((inBpm * (step.bpmMult || 1.5)) * 1000) / 1000;
-          delete step.bpmMult;
-          rebuildEditorTrack(false);
-        }
+        const inBpm = state.tiles[idx] ? state.tiles[idx].bpm : state.editor.baseBpm;
+        const currentOutBpm = typeof step.bpmMult === 'number' ? inBpm * step.bpmMult : inBpm;
+        step.bpmSet = Math.round(currentOutBpm * 1000) / 1000;
+        delete step.bpmMult;
+        rebuildEditorTrack(false);
       });
 
       tabMultiplier.addEventListener('click', () => {
         const idx = state.editor.selectedIndex;
         if (idx < 1 || idx > state.editor.steps.length) return;
+        pushEditorUndoState();
         const step = state.editor.steps[idx - 1];
-        if (typeof step.bpmMult !== 'number') {
-          pushEditorUndoState();
-          const parsed = parseFloat(inputMultiplier.value);
-          step.bpmMult = (Number.isFinite(parsed) && parsed > 0) ? parsed : 1.5;
-          delete step.bpmSet;
-          rebuildEditorTrack(false);
-        }
+        const inBpm = Math.max(1e-6, state.tiles[idx] ? state.tiles[idx].bpm : state.editor.baseBpm);
+        const currentOutBpm = typeof step.bpmSet === 'number' ? step.bpmSet : inBpm;
+        step.bpmMult = Math.round((currentOutBpm / inBpm) * 10000) / 10000;
+        delete step.bpmSet;
+        rebuildEditorTrack(false);
       });
 
       inputSetBpm.addEventListener('input', () => {
@@ -4405,20 +5047,20 @@
         state.editor.lastInputUndoGroup = '';
       });
 
-      inputMultiplier.addEventListener('input', () => {
+      tabFadeOn.addEventListener('click', () => {
         const idx = state.editor.selectedIndex;
         if (idx < 1 || idx > state.editor.steps.length) return;
-        const val = parseFloat(inputMultiplier.value);
-        if (Number.isFinite(val) && val > 0) {
-          pushEditorUndoState(`mult_bpm_${idx}`);
-          const step = state.editor.steps[idx - 1];
-          step.bpmMult = val;
-          delete step.bpmSet;
-          rebuildEditorTrack(false);
-        }
+        pushEditorUndoState();
+        state.editor.steps[idx - 1].fade = true;
+        rebuildEditorTrack(false);
       });
-      inputMultiplier.addEventListener('blur', () => {
-        state.editor.lastInputUndoGroup = '';
+
+      tabFadeOff.addEventListener('click', () => {
+        const idx = state.editor.selectedIndex;
+        if (idx < 1 || idx > state.editor.steps.length) return;
+        pushEditorUndoState();
+        state.editor.steps[idx - 1].fade = false;
+        rebuildEditorTrack(false);
       });
 
       // Export / Import Code Modal listeners
@@ -4452,8 +5094,10 @@
         parseAndLoadImportedCode(levelCodeTextarea.value, true);
       });
 
-      edPlaytestBtn.addEventListener('click', () => {
-        startEditorPlaytest();
+      edPlaytestBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        handleEditorRemoteButton();
+        edPlaytestBtn.blur();
       });
 
       // =========================================================================
@@ -4471,6 +5115,41 @@
       window.addEventListener('resize', resizeCanvas);
       resizeCanvas();
 
+      // Exact coupled kinematics for Neo Cosmos Holds:
+      // The launcher planet glides from Launch to Land while the non-launcher planet orbits along the white path
+      // and lands right on the Land tile at u = 1.
+      // Exact coupled kinematics for Holds:
+      // The launcher planet glides linearly from launchTile to (landTile - TILE_SPACING * uTarget) along the track,
+      // while the non-launcher planet orbits around it at full TILE_SPACING radius along the white path
+      // and lands right on the Land tile at u = 1.
+      function computeHoldKinematics(launchTile, landTile, u) {
+        const startAngle = launchTile.holdStartAngle;
+        const targetAngle = launchTile.holdTargetAngle;
+        const sweepRad = launchTile.holdSweepRad;
+        const cw = launchTile.cw;
+
+        const uTargetX = Math.cos(targetAngle);
+        const uTargetY = Math.sin(targetAngle);
+
+        const endLauncherX = landTile.x - TILE_SPACING * uTargetX;
+        const endLauncherY = landTile.y - TILE_SPACING * uTargetY;
+
+        const launcherX = launchTile.x + (endLauncherX - launchTile.x) * u;
+        const launcherY = launchTile.y + (endLauncherY - launchTile.y) * u;
+
+        const theta = cw ? startAngle + sweepRad * u : startAngle - sweepRad * u;
+        const nonLauncherX = launcherX + TILE_SPACING * Math.cos(theta);
+        const nonLauncherY = launcherY + TILE_SPACING * Math.sin(theta);
+
+        return {
+          nonLauncherX,
+          nonLauncherY,
+          launcherX,
+          launcherY,
+          theta
+        };
+      }
+
       function computeOrbitingPlanetPosition() {
         const pivotTile = state.tiles[state.pivotIndex];
         if (state.pivotIndex + 1 >= state.tiles.length) {
@@ -4483,6 +5162,30 @@
         }
 
         const nextTile = state.tiles[state.pivotIndex + 1];
+
+        // While holding across a Neo Cosmos Hold, trace the exact coupled trajectory to the Land tile
+        if (state.isHolding && pivotTile.isHoldLaunch && nextTile.isHoldLand && sound.ctx) {
+          const isEditorPaused = state.mode === 'EDITOR' && state.editor.isPlaytesting && state.editor.playtestPaused;
+          const effectiveNow = isEditorPaused
+            ? state.editor.playtestPauseAudioTime
+            : state.settingsOpen
+            ? state.pauseStartedAudioTime
+            : sound.ctx.currentTime;
+          const currentAudioTime = effectiveNow - state.audioOffsetMs / 1000;
+          const totalHoldDur = Math.max(1e-5, nextTile.hitTime - pivotTile.hitTime);
+          const rawProgress = (currentAudioTime - pivotTile.hitTime) / totalHoldDur;
+          const u = Math.max(0, Math.min(1.15, state.autoPlay ? Math.min(1, rawProgress) : rawProgress));
+          const kin = computeHoldKinematics(pivotTile, nextTile, u);
+          return {
+            x: kin.nonLauncherX,
+            y: kin.nonLauncherY,
+            launcherX: kin.launcherX,
+            launcherY: kin.launcherY,
+            angle: kin.theta,
+            isHoldGlide: true
+          };
+        }
+
         if (state.phase === 'READY' || !sound.ctx) {
           const restAngle = nextTile.startAngle;
           return {
@@ -4493,7 +5196,10 @@
         }
 
         const omega = (Math.PI * Math.max(1e-6, nextTile.bpm)) / 60;
-        const effectiveNow = (state.settingsOpen && (state.pausedFromPhase === 'COUNTDOWN' || state.pausedFromPhase === 'PLAYING'))
+        const isEditorPaused = state.mode === 'EDITOR' && state.editor.isPlaytesting && state.editor.playtestPaused;
+        const effectiveNow = isEditorPaused
+          ? state.editor.playtestPauseAudioTime
+          : (state.settingsOpen && (state.pausedFromPhase === 'COUNTDOWN' || state.pausedFromPhase === 'PLAYING'))
           ? state.pauseStartedAudioTime
           : sound.ctx.currentTime;
         const currentAudioTime = effectiveNow - state.audioOffsetMs / 1000;
@@ -4809,10 +5515,227 @@
         ctx.restore();
       }
 
+      // Render the path that the planet that did NOT hit the launcher takes as a crisp white line
+      function drawHoldWhitePath(launchTile, landTile, isActiveHold, alpha = 1) {
+        if (!launchTile || !landTile) return;
+        const rots = Math.max(0, Number(launchTile.holdRotations) || 0);
+        const samples = Math.max(40, Math.round(52 * (1 + rots)));
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        // Subtle direct guide line between Launch and Land centers for spatial clarity
+        const dist = Math.hypot(landTile.x - launchTile.x, landTile.y - launchTile.y);
+        if (dist > 4) {
+          ctx.strokeStyle = isActiveHold ? 'rgba(255, 255, 255, 0.32)' : 'rgba(255, 255, 255, 0.16)';
+          ctx.lineWidth = 1.4;
+          ctx.setLineDash([4, 6]);
+          ctx.beginPath();
+          ctx.moveTo(launchTile.x, launchTile.y);
+          ctx.lineTo(landTile.x, landTile.y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+        }
+
+        // Sample the exact trajectory of the non-launcher planet from u = 0 to u = 1
+        const pts = [];
+        for (let s = 0; s <= samples; s++) {
+          const u = s / samples;
+          const kin = computeHoldKinematics(launchTile, landTile, u);
+          pts.push({ x: kin.nonLauncherX, y: kin.nonLauncherY });
+        }
+
+        // Soft outer glow behind the white path line
+        ctx.strokeStyle = isActiveHold ? 'rgba(255, 255, 255, 0.34)' : 'rgba(255, 255, 255, 0.18)';
+        ctx.lineWidth = isActiveHold ? 7 : 5.5;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        for (let i = 0; i < pts.length; i++) {
+          if (i === 0) ctx.moveTo(pts[i].x, pts[i].y);
+          else ctx.lineTo(pts[i].x, pts[i].y);
+        }
+        ctx.stroke();
+
+        // Crisp solid white path line
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = isActiveHold ? 3.4 : 2.6;
+        ctx.beginPath();
+        for (let i = 0; i < pts.length; i++) {
+          if (i === 0) ctx.moveTo(pts[i].x, pts[i].y);
+          else ctx.lineTo(pts[i].x, pts[i].y);
+        }
+        ctx.stroke();
+
+        // Start anchor ring where the non-launcher planet begins its hold path
+        if (pts.length > 0) {
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(pts[0].x, pts[0].y, 4.2, 0, TWO_PI);
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+
+      // Draw a Neo Cosmos Hold Launch tile or Hold Land tile (both are real tiles in the path)
+      function drawHoldEndpointTileUnit(i, theme, isUpcomingTarget, alpha = 1, selectionState = 0) {
+        const tile = state.tiles[i];
+        const isLaunch = tile.isHoldLaunch;
+        const partner = tile.holdPartnerIndex >= 0 ? state.tiles[tile.holdPartnerIndex] : null;
+        const holdDir = isLaunch
+          ? (partner ? Math.atan2(partner.y - tile.y, partner.x - tile.x) : tile.stepAngleRad)
+          : tile.holdAngleRad;
+
+        const isPrimarySelected = selectionState === 2;
+        const isRangeSelected = selectionState === 1;
+        const halfW = 17;
+
+        // Find spatial neighbors on the non-hold side so the tile connects seamlessly to the rest of the track
+        let prev = null;
+        if (isLaunch) {
+          for (let p = i - 1; p >= 0; p--) {
+            if (!state.tiles[p].midspin) {
+              prev = state.tiles[p];
+              break;
+            }
+          }
+        }
+        let next = null;
+        if (!isLaunch) {
+          for (let n = i + 1; n < state.tiles.length; n++) {
+            if (!state.tiles[n].midspin) {
+              next = state.tiles[n];
+              break;
+            }
+          }
+        }
+
+        // Draw the solid track half connecting this endpoint to the adjacent regular track
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.lineCap = 'butt';
+        ctx.lineJoin = 'miter';
+
+        if (isLaunch) {
+          const inX = prev ? (prev.x + tile.x) * 0.5 : tile.x - Math.cos(tile.stepAngleRad) * (TILE_SPACING * 0.45);
+          const inY = prev ? (prev.y + tile.y) * 0.5 : tile.y - Math.sin(tile.stepAngleRad) * (TILE_SPACING * 0.45);
+          ctx.strokeStyle = isPrimarySelected ? '#ffffff' : isRangeSelected ? '#7ce8ff' : isUpcomingTarget ? theme.tileActive : theme.tileEdge;
+          ctx.lineWidth = halfW * 2 + 4;
+          ctx.beginPath();
+          ctx.moveTo(inX, inY);
+          ctx.lineTo(tile.x, tile.y);
+          ctx.stroke();
+
+          ctx.strokeStyle = isPrimarySelected ? '#3b5bdb' : isRangeSelected ? '#244b8a' : isUpcomingTarget ? '#5c4918' : theme.tileFill;
+          ctx.lineWidth = halfW * 2;
+          ctx.beginPath();
+          ctx.moveTo(inX, inY);
+          ctx.lineTo(tile.x, tile.y);
+          ctx.stroke();
+        } else if (next) {
+          const outX = (tile.x + next.x) * 0.5;
+          const outY = (tile.y + next.y) * 0.5;
+          ctx.strokeStyle = isPrimarySelected ? '#ffffff' : isRangeSelected ? '#7ce8ff' : isUpcomingTarget ? theme.tileActive : theme.tileEdge;
+          ctx.lineWidth = halfW * 2 + 4;
+          ctx.beginPath();
+          ctx.moveTo(tile.x, tile.y);
+          ctx.lineTo(outX, outY);
+          ctx.stroke();
+
+          ctx.strokeStyle = isPrimarySelected ? '#3b5bdb' : isRangeSelected ? '#244b8a' : isUpcomingTarget ? '#5c4918' : theme.tileFill;
+          ctx.lineWidth = halfW * 2;
+          ctx.beginPath();
+          ctx.moveTo(tile.x, tile.y);
+          ctx.lineTo(outX, outY);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // Draw Neo Cosmos Launcher Cap (on Launch tile) or Catcher Cradle (on Land tile)
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.translate(tile.x, tile.y);
+        ctx.rotate(isLaunch ? holdDir : holdDir + Math.PI);
+
+        const traceCap = (expand) => {
+          const hw = halfW + expand;
+          ctx.beginPath();
+          ctx.moveTo(-14 - expand, -hw);
+          ctx.lineTo(10 + expand, -hw);
+          ctx.lineTo(19 + expand, -hw * 0.55);
+          ctx.lineTo(19 + expand, hw * 0.55);
+          ctx.lineTo(10 + expand, hw);
+          ctx.lineTo(-14 - expand, hw);
+          ctx.closePath();
+        };
+
+        traceCap(2);
+        ctx.fillStyle = isPrimarySelected
+          ? '#ffffff'
+          : isRangeSelected
+          ? '#7ce8ff'
+          : isUpcomingTarget
+          ? '#ffd166'
+          : isLaunch
+          ? '#38bdf8'
+          : '#818cf8';
+        ctx.fill();
+
+        traceCap(0);
+        ctx.fillStyle = isPrimarySelected
+          ? '#2b4acb'
+          : isUpcomingTarget
+          ? '#5c4918'
+          : isLaunch
+          ? '#0f2f54'
+          : '#1e1b4b';
+        ctx.fill();
+
+        // Launcher forward chevron vs Land catcher inward bracket
+        ctx.strokeStyle = isUpcomingTarget ? '#ffd166' : isLaunch ? '#7ce8ff' : '#c7d2fe';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        if (isLaunch) {
+          ctx.moveTo(-2, -8);
+          ctx.lineTo(8, 0);
+          ctx.lineTo(-2, 8);
+        } else {
+          ctx.moveTo(8, -8);
+          ctx.lineTo(-2, 0);
+          ctx.lineTo(8, 8);
+        }
+        ctx.stroke();
+
+        ctx.restore();
+
+        // Goal / selection center dot & upright modifier glyphs
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        if (isPrimarySelected) {
+          ctx.fillStyle = '#ffd166';
+          ctx.beginPath();
+          ctx.arc(tile.x, tile.y, 5, 0, TWO_PI);
+          ctx.fill();
+        } else if (tile.isGoal) {
+          ctx.strokeStyle = '#ffd166';
+          ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          ctx.arc(tile.x, tile.y, 13, 0, TWO_PI);
+          ctx.stroke();
+        }
+        drawTileGlyph(tile);
+        ctx.restore();
+      }
+
       // Draw a single continuous bent path tile centered at tile i
       // selectionState: 0 = unselected, 1 = in multi-tile range selection, 2 = primary active tile
       function drawBentTileUnit(i, theme, isUpcomingTarget, alpha = 1, selectionState = 0) {
         const tile = state.tiles[i];
+        if (tile.isHoldLaunch || tile.isHoldLand) {
+          drawHoldEndpointTileUnit(i, theme, isUpcomingTarget, alpha, selectionState);
+          return;
+        }
         if (tile.midspin) {
           drawMidspinTileUnit(i, theme, isUpcomingTarget, alpha, selectionState);
           return;
@@ -5006,6 +5929,15 @@
             return 0;
           };
 
+          // Draw Neo Cosmos Hold white trajectory paths underneath tiles first
+          for (let i = 0; i < state.tiles.length; i++) {
+            const t = state.tiles[i];
+            if (t.isHoldLaunch && t.holdPartnerIndex >= 0) {
+              const isBeamSelected = getSelState(i) > 0 || getSelState(t.holdPartnerIndex) > 0;
+              drawHoldWhitePath(t, state.tiles[t.holdPartnerIndex], isBeamSelected, 0.96);
+            }
+          }
+
           // Draw base bent tiles first, then full-turn semi-circles & midspin pentagons on top so they remain clearly clickable
           for (let i = 0; i < state.tiles.length; i++) {
             if (!state.tiles[i].midspin && !isFullTurnTile(i)) {
@@ -5032,6 +5964,15 @@
           ? Math.min(state.tiles.length - 1, state.pivotIndex + 7)
           : state.tiles.length - 1;
         const nextTargetIdx = state.pivotIndex + 1;
+
+        // Draw Neo Cosmos Hold white trajectory paths in visible range
+        for (let i = Math.max(0, startIdx - 1); i <= endIdx; i++) {
+          const t = state.tiles[i];
+          if (t && t.isHoldLaunch && t.holdPartnerIndex >= 0) {
+            const isActiveHold = state.isHolding && state.pivotIndex === i;
+            drawHoldWhitePath(t, state.tiles[t.holdPartnerIndex], isActiveHold, 1);
+          }
+        }
 
         for (let i = endIdx; i >= startIdx; i--) {
           if (i === nextTargetIdx) continue;
@@ -5138,7 +6079,7 @@
           state.overloadHeat = Math.max(0, state.overloadHeat - state.overloadDecayPerSec * dt);
         }
 
-        if (!isEditing && !state.settingsOpen && sound.ctx && (state.phase === 'COUNTDOWN' || state.phase === 'PLAYING')) {
+        if (!isEditing && !state.settingsOpen && !(state.mode === 'EDITOR' && state.editor.isPlaytesting && state.editor.playtestPaused) && sound.ctx && (state.phase === 'COUNTDOWN' || state.phase === 'PLAYING')) {
           const currentAudioTime = sound.ctx.currentTime - state.audioOffsetMs / 1000;
 
           if (state.phase === 'COUNTDOWN') {
@@ -5209,16 +6150,31 @@
         // Render Fire & Ice player planets only while playing or playtesting (unrendered in Editor build mode)
         if (!isEditing) {
           const orbitPos = computeOrbitingPlanetPosition();
-          const firePos =
-            state.activePlanet === 'FIRE'
-              ? { x: pivotTile.x, y: pivotTile.y }
-              : { x: orbitPos.x, y: orbitPos.y };
-          const icePos =
-            state.activePlanet === 'ICE'
-              ? { x: pivotTile.x, y: pivotTile.y }
-              : { x: orbitPos.x, y: orbitPos.y };
+          let firePos;
+          let icePos;
+          if (orbitPos.isHoldGlide) {
+            // During a Neo Cosmos Hold, the launcher planet glides Launch -> Land while the non-launcher planet follows the white path
+            firePos =
+              state.activePlanet === 'FIRE'
+                ? { x: orbitPos.launcherX, y: orbitPos.launcherY }
+                : { x: orbitPos.x, y: orbitPos.y };
+            icePos =
+              state.activePlanet === 'ICE'
+                ? { x: orbitPos.launcherX, y: orbitPos.launcherY }
+                : { x: orbitPos.x, y: orbitPos.y };
+          } else {
+            firePos =
+              state.activePlanet === 'FIRE'
+                ? { x: pivotTile.x, y: pivotTile.y }
+                : { x: orbitPos.x, y: orbitPos.y };
+            icePos =
+              state.activePlanet === 'ICE'
+                ? { x: pivotTile.x, y: pivotTile.y }
+                : { x: orbitPos.x, y: orbitPos.y };
+          }
 
-          if (!state.settingsOpen && (state.phase === 'COUNTDOWN' || state.phase === 'PLAYING')) {
+          const isPlaytestPaused = state.mode === 'EDITOR' && state.editor.isPlaytesting && state.editor.playtestPaused;
+          if (!state.settingsOpen && !isPlaytestPaused && (state.phase === 'COUNTDOWN' || state.phase === 'PLAYING')) {
             state.fireTrail.push({ x: firePos.x, y: firePos.y });
             state.iceTrail.push({ x: icePos.x, y: icePos.y });
             if (state.fireTrail.length > 22) state.fireTrail.shift();
@@ -5247,13 +6203,23 @@
           }
 
           if (state.phase === 'COUNTDOWN' || state.phase === 'PLAYING' || state.phase === 'READY') {
-            ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
-            ctx.lineWidth = 1.5;
-            ctx.setLineDash([4, 6]);
-            ctx.beginPath();
-            ctx.arc(pivotTile.x, pivotTile.y, TILE_SPACING, 0, TWO_PI);
-            ctx.stroke();
-            ctx.setLineDash([]);
+            if (orbitPos.isHoldGlide) {
+              // Subtle connecting rod line between the two planets during a Hold
+              ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+              ctx.lineWidth = 1.5;
+              ctx.beginPath();
+              ctx.moveTo(firePos.x, firePos.y);
+              ctx.lineTo(icePos.x, icePos.y);
+              ctx.stroke();
+            } else {
+              ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+              ctx.lineWidth = 1.5;
+              ctx.setLineDash([4, 6]);
+              ctx.beginPath();
+              ctx.arc(pivotTile.x, pivotTile.y, TILE_SPACING, 0, TWO_PI);
+              ctx.stroke();
+              ctx.setLineDash([]);
+            }
           }
 
           drawPlanet(firePos.x, firePos.y, 'FIRE');
@@ -5263,7 +6229,8 @@
         drawParticlesAndJudgements(dt);
         ctx.restore();
 
-        if (!isEditing && state.phase === 'COUNTDOWN' && state.countdownText && !state.settingsOpen) {
+        const isPlaytestPaused = state.mode === 'EDITOR' && state.editor.isPlaytesting && state.editor.playtestPaused;
+        if (!isEditing && state.phase === 'COUNTDOWN' && state.countdownText && !state.settingsOpen && !isPlaytestPaused) {
           ctx.save();
           ctx.font = '800 58px "Cinzel", serif';
           ctx.textAlign = 'center';
