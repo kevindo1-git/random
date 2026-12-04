@@ -740,6 +740,225 @@
       text-align: center;
     }
 
+    /* Left-Side Persistent Editor Panel (Start BPM, Offset ms, Custom Audio, Keymap) */
+    #editorLeftPanel {
+      position: fixed;
+      top: 108px;
+      left: 22px;
+      width: min(320px, calc(100vw - 36px));
+      max-height: calc(100vh - 210px);
+      overflow-y: auto;
+      z-index: 38;
+      background: var(--panel-bg);
+      border: 1px solid var(--panel-border);
+      border-radius: 18px;
+      padding: 15px 17px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    #editorLeftPanel::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    #editorLeftPanel::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.18);
+      border-radius: 999px;
+    }
+
+    .left-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .left-panel-header h3 {
+      font-family: 'Cinzel', serif;
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+    }
+
+    .left-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .left-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .left-field label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .left-panel-input {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(8, 11, 24, 0.85);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.84rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .left-panel-input.text-mode {
+      font-family: 'Outfit', sans-serif;
+    }
+
+    .left-panel-input:focus {
+      border-color: var(--accent-ice);
+    }
+
+    .audio-card {
+      padding: 9px 11px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .audio-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .audio-track-name {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.73rem;
+      color: #a5f3fc;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 195px;
+    }
+
+    .audio-btn-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-ed-btn {
+      flex: 1;
+      padding: 6px 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f4f7ff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease;
+      text-align: center;
+    }
+
+    .mini-ed-btn:hover {
+      background: rgba(45, 226, 255, 0.2);
+      border-color: rgba(45, 226, 255, 0.5);
+    }
+
+    .mini-ed-btn.playing-preview {
+      background: rgba(255, 209, 102, 0.22);
+      border-color: rgba(255, 209, 102, 0.65);
+      color: var(--accent-gold);
+    }
+
+    /* Directional Keymap Reference Table inside Editor Display Menu */
+    .keymap-card {
+      padding: 8px 9px;
+      border-radius: 12px;
+      background: rgba(6, 9, 20, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .keymap-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .keymap-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.67rem;
+      line-height: 1.3;
+    }
+
+    .keymap-table th {
+      text-align: left;
+      color: var(--text-muted);
+      font-weight: 600;
+      padding: 3px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .keymap-table td {
+      padding: 4px 4px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      color: #dce4f7;
+      vertical-align: top;
+    }
+
+    .keymap-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .k-badge {
+      display: inline-block;
+      padding: 0 4px;
+      border-radius: 4px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 0.68rem;
+      background: rgba(45, 226, 255, 0.18);
+      color: #7ce8ff;
+      border: 1px solid rgba(45, 226, 255, 0.35);
+    }
+
+    .k-badge.steep {
+      background: rgba(255, 209, 102, 0.18);
+      color: #ffd166;
+      border-color: rgba(255, 209, 102, 0.4);
+    }
+
+    .k-badge.shallow {
+      background: rgba(167, 139, 250, 0.2);
+      color: #c4b5fd;
+      border-color: rgba(167, 139, 250, 0.4);
+    }
+
+    .keymap-row-active td {
+      background: rgba(255, 209, 102, 0.08);
+    }
+
     /* Right Inspector Panel with Bookmarks & X Delete Button */
     #editorRightPanel {
       position: fixed;
@@ -1169,15 +1388,124 @@
     <div class="progress-wrap" id="hudProgressWrap">
       <div id="progressBar"></div>
     </div>
-    <!-- Editor-Only Level Title & Starting BPM Controls -->
-    <div id="editorMetaBar" class="hidden-ui">
-      <input type="text" id="editorTitleInput" class="editor-inline-input" value="Custom Level" maxlength="32" placeholder="Level Title" title="Custom Level Title" />
-      <label style="font-size:0.75rem; color:#9aa7c7; display:inline-flex; align-items:center; gap:5px;">
-        Start BPM:
-        <input type="number" id="editorBaseBpmInput" class="editor-inline-input bpm-num" value="130" step="any" />
-      </label>
-    </div>
   </div>
+
+  <!-- Left-Side Persistent Editor Options Panel (Start BPM, Offset ms, MP3/OGG Audio, Keymap) -->
+  <aside id="editorLeftPanel" class="hidden-ui" aria-label="Editor Level & Audio Settings">
+    <div class="left-panel-header">
+      <h3>Track & Audio Settings</h3>
+      <span class="pause-pill" style="font-size:0.65rem;">.GEMINI</span>
+    </div>
+
+    <div class="left-field">
+      <label for="editorTitleInput"><span>Level Title</span></label>
+      <input type="text" id="editorTitleInput" class="left-panel-input text-mode" value="Custom Level" maxlength="36" placeholder="Custom Level" />
+    </div>
+
+    <div class="left-grid-2">
+      <div class="left-field">
+        <label for="editorBaseBpmInput"><span>Start BPM</span></label>
+        <input type="number" id="editorBaseBpmInput" class="left-panel-input" value="130" step="any" />
+      </div>
+      <div class="left-field">
+        <label for="editorSongOffsetInput"><span>Offset (ms)</span></label>
+        <input type="number" id="editorSongOffsetInput" class="left-panel-input" value="0" step="any" title="Audio start offset in milliseconds relative to Tile 0" />
+      </div>
+    </div>
+
+    <div class="audio-card">
+      <div class="audio-card-top">
+        <span class="audio-track-name" id="edAudioNameLabel" title="No custom audio loaded">🎵 No MP3 / OGG loaded</span>
+        <button type="button" class="bookmark-delete-x hidden-ui" id="edClearAudioBtn" title="Remove custom audio" style="width:22px; height:22px; font-size:0.72rem;">✕</button>
+      </div>
+      <div style="font-family:'JetBrains Mono',monospace; font-size:0.68rem; color:var(--text-muted);" id="edAudioMetaLabel">
+        Upload .mp3 or .ogg • Converted to compact text for .gemini
+      </div>
+      <div class="audio-btn-row">
+        <button type="button" class="mini-ed-btn" id="edUploadAudioBtn">📂 Add MP3 / OGG</button>
+        <button type="button" class="mini-ed-btn hidden-ui" id="edPreviewAudioBtn">▶ Hear Converted</button>
+      </div>
+      <input type="file" id="edAudioFileInput" accept=".mp3,.ogg,audio/mpeg,audio/ogg" class="hidden-ui" />
+    </div>
+
+    <!-- Planet Hit Sound Switcher (Kick / None / Custom) & Hit Audio Input Box -->
+    <div class="audio-card" id="edHitSoundCard">
+      <div class="audio-card-top">
+        <span style="font-size:0.74rem; font-weight:700; color:#dce4f7;">🥁 Planet Hit Sound</span>
+        <button type="button" class="bookmark-delete-x hidden-ui" id="edClearHitAudioBtn" title="Remove custom hit audio" style="width:22px; height:22px; font-size:0.72rem;">✕</button>
+      </div>
+
+      <div class="speed-mode-tabs" style="margin-bottom: 2px;">
+        <button type="button" class="speed-mode-tab active" id="edHitModeKickBtn">Kick</button>
+        <button type="button" class="speed-mode-tab hidden-ui" id="edHitModeCustomBtn">Custom</button>
+        <button type="button" class="speed-mode-tab" id="edHitModeNoneBtn">None</button>
+      </div>
+
+      <div class="left-field">
+        <label for="edHitAudioInputBox">
+          <span>Hit Audio Input</span>
+          <span style="color:var(--accent-ice); font-size:0.66rem;">.mp3 / .ogg / .wav</span>
+        </label>
+        <div class="audio-btn-row">
+          <input
+            type="text"
+            id="edHitAudioInputBox"
+            class="left-panel-input text-mode"
+            readonly
+            placeholder="Click or drop hit audio..."
+            title="Click to select a custom hit sound file (.mp3, .ogg, .wav)"
+            style="cursor:pointer; font-size:0.76rem; padding:6px 9px;"
+          />
+          <button type="button" class="mini-ed-btn" id="edTestHitSoundBtn" style="flex:0 0 auto; padding:6px 9px;" title="Preview current planet hit sound">▶</button>
+        </div>
+        <input type="file" id="edHitAudioFileInput" accept=".mp3,.ogg,.wav,audio/*" class="hidden-ui" />
+      </div>
+    </div>
+
+    <!-- Diagonal Direction Keymap Display Menu -->
+    <div class="keymap-card">
+      <div class="keymap-header">
+        <span>Diagonal Tracks</span>
+        <span id="edShiftModeTag" style="font-family:'JetBrains Mono',monospace; font-size:0.66rem; color:var(--accent-ice);">Hold L-Shift: 60° / 30°</span>
+      </div>
+      <table class="keymap-table">
+        <thead>
+          <tr>
+            <th>Quadrant</th>
+            <th>Default (45°)</th>
+            <th>L-Shift (Steep 60°)</th>
+            <th>L-Shift (Shallow 30°)</th>
+          </tr>
+        </thead>
+        <tbody id="edKeymapTableBody">
+          <tr>
+            <td><strong>Top-Left</strong></td>
+            <td><span class="k-badge">Q</span> 45° up-left</td>
+            <td><span class="k-badge steep">T</span> 60° (near W)</td>
+            <td><span class="k-badge shallow">H</span> 30° (near A)</td>
+          </tr>
+          <tr>
+            <td><strong>Top-Right</strong></td>
+            <td><span class="k-badge">E</span> 45° up-right</td>
+            <td><span class="k-badge steep">Y</span> 60° (near W)</td>
+            <td><span class="k-badge shallow">J</span> 30° (near D)</td>
+          </tr>
+          <tr>
+            <td><strong>Bottom-Right</strong></td>
+            <td><span class="k-badge">C</span> 45° dn-right</td>
+            <td><span class="k-badge steep">B</span> 60° (near S)</td>
+            <td><span class="k-badge shallow">M</span> 30° (near D)</td>
+          </tr>
+          <tr>
+            <td><strong>Bottom-Left</strong></td>
+            <td><span class="k-badge">Z</span> 45° dn-left</td>
+            <td><span class="k-badge steep">V</span> 60° (near S)</td>
+            <td><span class="k-badge shallow">N</span> 30° (near A)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </aside>
 
   <!-- Top-Right Exit Editor Button (visible in Editor Mode where Settings used to be) -->
   <button id="exitEditorBtn" class="hidden-ui" type="button" title="Exit Level Editor and return to Main Levels">
@@ -1407,23 +1735,29 @@
 
       <div class="ed-sep"></div>
 
-      <button type="button" class="ed-tool-btn" id="edExportBtn" title="Export or Import Level Code">⇄ Code</button>
+      <button type="button" class="ed-tool-btn" id="edExportBtn" title="Export or Import .gemini Level File">💾 .gemini</button>
     </div>
   </div>
 
-  <!-- Export / Import Code Modal -->
-  <div id="editorCodeModal" class="hidden-ui" role="dialog" aria-label="Export or Import Level Code">
+  <!-- Export / Import .gemini File Modal -->
+  <div id="editorCodeModal" class="hidden-ui" role="dialog" aria-label="Export or Import .gemini File">
     <div class="code-modal-card">
       <div class="code-modal-header">
-        <h3>Export / Import Level Code</h3>
+        <h3>Export / Import .gemini File</h3>
         <button type="button" class="bookmark-delete-x" id="closeCodeModalBtn" title="Close">✕</button>
       </div>
-      <textarea id="levelCodeTextarea" spellcheck="false" placeholder="Paste exported level code here to import..."></textarea>
+      <div style="font-size:0.82rem; color:#dce4f7; line-height:1.45; margin-bottom:10px;">
+        Save your chart and converted audio track into a dedicated <strong style="color:#7ce8ff;">.gemini</strong> file, or load an existing <strong style="color:#ffd166;">.gemini</strong> file to edit or play.
+      </div>
+      <div id="geminiSummaryBox" style="padding:10px 12px; border-radius:12px; background:rgba(6,9,20,0.9); border:1px solid rgba(255,255,255,0.14); font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:#a5f3fc; line-height:1.5;">
+        Title: Custom Level • Tiles: 4 • Audio: None
+      </div>
+      <input type="file" id="geminiFileInput" accept=".gemini,application/json" class="hidden-ui" />
       <div id="codeModalStatus"></div>
       <div class="code-modal-actions">
-        <button type="button" class="action-btn" id="copyLevelCodeBtn">📋 Copy Export Code</button>
-        <button type="button" class="action-btn" id="importEditBtn">📥 Import to Editor</button>
-        <button type="button" class="action-btn primary" id="importPlayBtn">▶ Import & Play</button>
+        <button type="button" class="action-btn" id="downloadGeminiBtn">⬇ Export .gemini File</button>
+        <button type="button" class="action-btn" id="importEditBtn">📂 Import .gemini to Editor</button>
+        <button type="button" class="action-btn primary" id="importPlayBtn">▶ Import .gemini & Play</button>
       </div>
     </div>
   </div>
@@ -1466,10 +1800,8 @@
       'use strict';
 
       // =========================================================================
-      // 1. WORLD & LEVEL DATA (WORLDS 1–5, BONUS, WORLDS 6–7)
+      // 1. WORLDS & LEVELS DATA (WORLDS 1-8 + BONUS STAGE B-1)
       // =========================================================================
-      // Path step angles in degrees (0 = Right, 45 = Down-Right, 90 = Down,
-      // 135 = Down-Left, 180 = Left, 225 = Up-Left, 270 = Up, 315 = Up-Right)
       const WORLDS = [
         {
           id: 1,
@@ -1477,13 +1809,13 @@
           label: 'World 1',
           name: 'A Dance of Fire and Ice',
           theme: {
-            bgTop: '#160912',
-            bgBottom: '#331524',
-            tileFill: '#4d2036',
-            tileEdge: '#e06377',
+            bgTop: '#090c1c',
+            bgBottom: '#181d3d',
+            tileFill: '#242c54',
+            tileEdge: '#4cc9f0',
             tileActive: '#ffd166',
-            starColor: 'rgba(255, 200, 175, 0.55)',
-            scale: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25], // C major pentatonic
+            starColor: 'rgba(180, 215, 255, 0.55)',
+            scale: [261.63, 293.66, 329.63, 392.00, 440.00, 523.25],
             bassRoot: 65.41
           },
           levels: [
@@ -1491,68 +1823,71 @@
               code: '1-1',
               title: 'First Steps',
               bpm: 115,
-              mechanic: 'Steady 180° straight pulse (1 beat per step)',
+              mechanic: 'Steady 180° straight beats',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 0 }, { a: 0 }, { a: 0 }, { a: 0 }, { a: 0 }, { a: 0 },
-                { a: 0 }, { a: 0 }, { a: 0 }, { a: 0 }, { a: 0 }, { a: 0 }, { a: 0 }, { a: 0 }
+                { a: 0 }, { a: 0 }, { a: 0 }, { a: 0 },
+                { a: 0 }, { a: 0 }, { a: 0 }, { a: 0 },
+                { a: 0 }, { a: 0 }, { a: 0 }, { a: 0 }
               ]
             },
             {
               code: '1-2',
-              title: 'Right Angles',
+              title: 'Right Angle Turns',
               bpm: 120,
-              mechanic: '90° inner turns (0.5 beat) & 270° outer turns (1.5 beats)',
+              mechanic: 'Introduces 90° cardinal turns',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 90 }, { a: 90 }, { a: 0 }, { a: 0 }, { a: 270 }, { a: 270 },
-                { a: 0 }, { a: 0 }, { a: 90 }, { a: 0 }, { a: 270 }, { a: 0 }, { a: 0 }, { a: 90 },
+                { a: 0 }, { a: 0 }, { a: 90 }, { a: 90 },
+                { a: 0 }, { a: 0 }, { a: 270 }, { a: 270 },
+                { a: 0 }, { a: 90 }, { a: 0 }, { a: 270 },
                 { a: 0 }, { a: 0 }
               ]
             },
             {
               code: '1-3',
-              title: 'Staircase',
-              bpm: 124,
-              mechanic: 'Rhythmic 90° ascending & descending staircases',
+              title: 'Staircase Orbit',
+              bpm: 125,
+              mechanic: 'Alternating step-turns',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 270 }, { a: 0 }, { a: 270 }, { a: 0 }, { a: 270 }, { a: 0 },
-                { a: 0 }, { a: 90 }, { a: 0 }, { a: 90 }, { a: 0 }, { a: 90 }, { a: 0 }, { a: 270 },
-                { a: 0 }, { a: 90 }, { a: 0 }, { a: 0 }
-              ]
-            },
-            {
-              code: '1-4',
-              title: 'Square Loops',
-              bpm: 128,
-              mechanic: 'Continuous 1.5-beat outer sweeps & 0.5-beat snaps',
-              steps: [
-                { a: 0 }, { a: 0 }, { a: 90 }, { a: 90 }, { a: 180 }, { a: 90 }, { a: 0 }, { a: 0 },
-                { a: 270 }, { a: 270 }, { a: 0 }, { a: 0 }, { a: 90 }, { a: 0 }, { a: 270 }, { a: 0 },
-                { a: 90 }, { a: 0 }, { a: 0 }
-              ]
-            },
-            {
-              code: '1-5',
-              title: 'Temple Steps',
-              bpm: 134,
-              mechanic: 'Alternating inner and outer rhythmic phrasing',
-              steps: [
-                { a: 0 }, { a: 0 }, { a: 270 }, { a: 0 }, { a: 270 }, { a: 0 }, { a: 90 }, { a: 90 },
-                { a: 0 }, { a: 90 }, { a: 90 }, { a: 180 }, { a: 90 }, { a: 0 }, { a: 0 }, { a: 270 },
+                { a: 0 }, { a: 90 }, { a: 0 }, { a: 90 },
+                { a: 0 }, { a: 270 }, { a: 0 }, { a: 270 },
+                { a: 0 }, { a: 90 }, { a: 180 }, { a: 90 },
                 { a: 0 }, { a: 0 }
               ]
             },
             {
-              code: '1-6',
-              title: 'A Dance of Fire and Ice',
-              bpm: 152,
-              mechanic: 'World 1 Finale • Fast staircases, outer sweeps, square loop & rapid zigzags',
+              code: '1-4',
+              title: 'Square Dance',
+              bpm: 128,
+              mechanic: '270° outer corners & 90° inner corners',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 270 }, { a: 0 }, { a: 270 }, { a: 0 }, { a: 270 }, { a: 0 },
-                { a: 90 }, { a: 0 }, { a: 90 }, { a: 0 }, { a: 90 }, { a: 90 }, { a: 0 }, { a: 0 },
-                { a: 270 }, { a: 270 }, { a: 0 }, { a: 90 }, { a: 180 }, { a: 90 }, { a: 0 }, { a: 0 },
-                { a: 270 }, { a: 0 }, { a: 90 }, { a: 0 }, { a: 270 }, { a: 0 }, { a: 90 }, { a: 0 },
-                { a: 270 }, { a: 270 }, { a: 0 }, { a: 90 }, { a: 90 }, { a: 0 }, { a: 270 }, { a: 0 },
+                { a: 0 }, { a: 0 }, { a: 270 }, { a: 0 },
+                { a: 90 }, { a: 0 }, { a: 90 }, { a: 180 },
+                { a: 90 }, { a: 0 }, { a: 270 }, { a: 0 },
                 { a: 0 }
+              ]
+            },
+            {
+              code: '1-5',
+              title: 'Diagonal Breeze',
+              bpm: 130,
+              mechanic: 'Introduces 45° diagonal paths',
+              steps: [
+                { a: 0 }, { a: 0 }, { a: 315 }, { a: 315 },
+                { a: 45 }, { a: 45 }, { a: 0 }, { a: 315 },
+                { a: 45 }, { a: 315 }, { a: 45 }, { a: 0 },
+                { a: 0 }
+              ]
+            },
+            {
+              code: '1-6',
+              title: 'Fire & Ice Finale',
+              bpm: 136,
+              mechanic: 'Combines straights, 90° corners & diagonals',
+              steps: [
+                { a: 0 }, { a: 0 }, { a: 90 }, { a: 0 },
+                { a: 315 }, { a: 45 }, { a: 0 }, { a: 270 },
+                { a: 0 }, { a: 45 }, { a: 315 }, { a: 0 },
+                { a: 90 }, { a: 0 }, { a: 0 }
               ]
             }
           ]
@@ -1563,78 +1898,59 @@
           label: 'World 2',
           name: 'Offbeats',
           theme: {
-            bgTop: '#071b18',
-            bgBottom: '#133b33',
-            tileFill: '#1d564b',
-            tileEdge: '#38d9a9',
-            tileActive: '#ffbe55',
-            starColor: 'rgba(165, 255, 225, 0.55)',
-            scale: [293.66, 329.63, 349.23, 440.00, 523.25, 587.33], // D Dorian pentatonic
+            bgTop: '#160b24',
+            bgBottom: '#2d1447',
+            tileFill: '#3b1d5e',
+            tileEdge: '#f72585',
+            tileActive: '#ffd166',
+            starColor: 'rgba(247, 170, 220, 0.55)',
+            scale: [293.66, 329.63, 392.00, 440.00, 523.25, 587.33],
             bassRoot: 73.42
           },
           levels: [
             {
               code: '2-1',
-              title: 'Diagonal Pulse',
-              bpm: 118,
-              mechanic: '45° & 315° diagonals create 0.75-beat & 1.25-beat syncopation',
+              title: 'Syncopated Pulse',
+              bpm: 124,
+              mechanic: '135° & 225° offbeat angles',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 315 }, { a: 45 }, { a: 315 }, { a: 45 }, { a: 0 }, { a: 0 },
-                { a: 45 }, { a: 315 }, { a: 45 }, { a: 315 }, { a: 0 }, { a: 0 }
+                { a: 0 }, { a: 0 }, { a: 45 }, { a: 0 },
+                { a: 315 }, { a: 0 }, { a: 45 }, { a: 315 },
+                { a: 0 }, { a: 0 }, { a: 45 }, { a: 0 },
+                { a: 0 }
               ]
             },
             {
               code: '2-2',
-              title: 'Eighth-Note Syncopation',
-              bpm: 122,
-              mechanic: 'Offbeat 0.75-beat entries followed by 1.25-beat recoveries',
+              title: 'Zigzag Groove',
+              bpm: 130,
+              mechanic: 'Rapid 45° / 315° syncopation',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 315 }, { a: 0 }, { a: 45 }, { a: 0 }, { a: 45 }, { a: 0 },
-                { a: 315 }, { a: 0 }, { a: 315 }, { a: 45 }, { a: 0 }, { a: 0 }
+                { a: 0 }, { a: 45 }, { a: 315 }, { a: 45 },
+                { a: 315 }, { a: 0 }, { a: 90 }, { a: 45 },
+                { a: 315 }, { a: 0 }, { a: 0 }
               ]
             },
             {
               code: '2-3',
-              title: 'Octagonal Gears',
-              bpm: 126,
-              mechanic: '45° stepped octagon turns',
+              title: 'Offbeat Waltz',
+              bpm: 134,
+              mechanic: 'Mixed 90° and 135° swings',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 315 }, { a: 270 }, { a: 315 }, { a: 0 }, { a: 45 }, { a: 90 },
-                { a: 45 }, { a: 0 }, { a: 315 }, { a: 0 }, { a: 45 }, { a: 0 }, { a: 0 }
+                { a: 0 }, { a: 0 }, { a: 315 }, { a: 90 },
+                { a: 0 }, { a: 45 }, { a: 270 }, { a: 0 },
+                { a: 315 }, { a: 45 }, { a: 0 }, { a: 0 }
               ]
             },
             {
               code: '2-4',
-              title: 'Sharp Acute Snaps',
-              bpm: 128,
-              mechanic: '135° & 225° acute angle turns (0.25-beat & 1.75-beat sweeps)',
+              title: 'Neon Pendulum',
+              bpm: 138,
+              mechanic: 'Tight offbeat rebounds',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 315 }, { a: 90 }, { a: 0 }, { a: 45 }, { a: 270 }, { a: 0 },
-                { a: 315 }, { a: 0 }, { a: 45 }, { a: 0 }, { a: 0 }
-              ]
-            },
-            {
-              code: '2-5',
-              title: 'Pendulum Wave',
-              bpm: 134,
-              mechanic: 'Continuous rolling diagonal wave patterns',
-              steps: [
-                { a: 0 }, { a: 0 }, { a: 315 }, { a: 45 }, { a: 315 }, { a: 0 }, { a: 45 }, { a: 315 },
-                { a: 45 }, { a: 0 }, { a: 315 }, { a: 270 }, { a: 315 }, { a: 45 }, { a: 0 }, { a: 0 }
-              ]
-            },
-            {
-              code: '2-6',
-              title: 'Offbeats',
-              bpm: 146,
-              mechanic: 'World 2 Finale • High-speed offbeats, acute snaps, octagon bends & right angles',
-              steps: [
-                { a: 0 }, { a: 0 }, { a: 315 }, { a: 0 }, { a: 315 }, { a: 0 }, { a: 45 }, { a: 0 },
-                { a: 45 }, { a: 90 }, { a: 45 }, { a: 0 }, { a: 315 }, { a: 90 }, { a: 0 }, { a: 45 },
-                { a: 270 }, { a: 0 }, { a: 315 }, { a: 270 }, { a: 315 }, { a: 0 }, { a: 90 }, { a: 90 },
-                { a: 0 }, { a: 270 }, { a: 270 }, { a: 0 }, { a: 315 }, { a: 45 }, { a: 135 }, { a: 45 },
-                { a: 0 }, { a: 315 }, { a: 45 }, { a: 315 }, { a: 45 }, { a: 0 }, { a: 270 }, { a: 0 },
-                { a: 90 }, { a: 0 }, { a: 0 }
+                { a: 0 }, { a: 45 }, { a: 135 }, { a: 45 },
+                { a: 0 }, { a: 315 }, { a: 225 }, { a: 315 },
+                { a: 0 }, { a: 0 }
               ]
             }
           ]
@@ -1645,89 +1961,58 @@
           label: 'World 3',
           name: 'The Wind-Up',
           theme: {
-            bgTop: '#0b0e26',
-            bgBottom: '#1c2352',
-            tileFill: '#293475',
-            tileEdge: '#6c8cff',
-            tileActive: '#ffe066',
-            starColor: 'rgba(185, 205, 255, 0.6)',
-            scale: [329.63, 392.00, 440.00, 493.88, 587.33, 659.25], // E minor pentatonic
-            bassRoot: 82.41
+            bgTop: '#081c1a',
+            bgBottom: '#113834',
+            tileFill: '#1a4f4a',
+            tileEdge: '#2ec4b6',
+            tileActive: '#ffd166',
+            starColor: 'rgba(150, 245, 230, 0.55)',
+            scale: [261.63, 311.13, 349.23, 392.00, 466.16, 523.25],
+            bassRoot: 65.41
           },
           levels: [
             {
               code: '3-1',
-              title: 'Twirl Reversal',
-              bpm: 116,
-              mechanic: 'Swirl tiles reverse spin direction (CW ↔ CCW)',
+              title: 'Twirl Awakening',
+              bpm: 126,
+              mechanic: 'Introduces Twirl tiles (reverses CW ↔ CCW orbit)',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 0, twirl: true }, { a: 0 }, { a: 0 }, { a: 90, twirl: true },
-                { a: 0 }, { a: 0 }, { a: 270, twirl: true }, { a: 0 }, { a: 0 }, { a: 0, twirl: true },
-                { a: 0 }, { a: 0 }
+                { a: 0 }, { a: 0 }, { a: 90, twirl: true }, { a: 0 },
+                { a: 270, twirl: true }, { a: 0 }, { a: 90 }, { a: 0 },
+                { a: 270, twirl: true }, { a: 0 }, { a: 0 }
               ]
             },
             {
               code: '3-2',
-              title: 'Rabbit & Snail',
-              bpm: 110,
-              mechanic: 'Red Rabbit multiplies or sets higher BPM; Blue Snail halves or lowers BPM',
+              title: 'Clockwork Gears',
+              bpm: 132,
+              mechanic: 'Consecutive twirls on staircases',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 0 }, { a: 0, bpmMult: 1.5 }, { a: 0 }, { a: 0 },
-                { a: 0 }, { a: 0, bpmSet: 90 }, { a: 0 }, { a: 0 }, { a: 90 }, { a: 0, bpmMult: 2.0 },
-                { a: 0 }, { a: 0 }, { a: 0 }
+                { a: 0 }, { a: 90, twirl: true }, { a: 0, twirl: true }, { a: 90, twirl: true },
+                { a: 0 }, { a: 270, twirl: true }, { a: 0, twirl: true }, { a: 270 },
+                { a: 0 }, { a: 0 }
               ]
             },
             {
               code: '3-3',
-              title: 'Hairpin U-Turn',
-              bpm: 118,
-              mechanic: 'Wide U-bends & 1.5-beat outer sweeps',
+              title: 'Spring Tension',
+              bpm: 138,
+              mechanic: 'Twirls combined with 45° diagonals',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 270 }, { a: 270 }, { a: 0 }, { a: 90 }, { a: 90 },
-                { a: 0 }, { a: 90 }, { a: 90 }, { a: 0 }, { a: 270 }, { a: 270 }, { a: 0 },
-                { a: 0 }
+                { a: 0 }, { a: 45, twirl: true }, { a: 315, twirl: true }, { a: 0 },
+                { a: 90, twirl: true }, { a: 45 }, { a: 0, twirl: true }, { a: 315 },
+                { a: 0 }, { a: 0 }
               ]
             },
             {
               code: '3-4',
-              title: 'Mainspring Tension',
-              bpm: 100,
-              mechanic: 'Stepped BPM gear shifts (100 → 150 → 200 BPM) & Snail release',
+              title: 'Grand Escapement',
+              bpm: 144,
+              mechanic: 'Fast clockwork twirl chains',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 90, bpmSet: 150 }, { a: 0 }, { a: 270, bpmSet: 200 },
-                { a: 0 }, { a: 90 }, { a: 0 }, { a: 0 }, { a: 0, bpmMult: 0.5 },
-                { a: 0 }, { a: 270 }, { a: 0, bpmSet: 160 }, { a: 0 }, { a: 0 }
-              ]
-            },
-            {
-              code: '3-5',
-              title: 'Escapement Wheel',
-              bpm: 120,
-              mechanic: 'Twirls combined with diagonal offbeats & 1.5× / 0.75× tempo shifts',
-              steps: [
-                { a: 0 }, { a: 0 }, { a: 315, twirl: true }, { a: 45, bpmMult: 1.5 }, { a: 0 },
-                { a: 270, twirl: true }, { a: 0 }, { a: 90, bpmSet: 110 }, { a: 0, twirl: true },
-                { a: 315 }, { a: 45, bpmSet: 165 }, { a: 0 }, { a: 0 }
-              ]
-            },
-            {
-              code: '3-6',
-              title: 'The Wind-Up',
-              bpm: 120,
-              mechanic: 'World 3 Finale • Wind-Up Square, Twirls, Offbeats & 2× Rabbit overdrive',
-              steps: [
-                { a: 0 }, { a: 0 },
-                { a: 270, bpmSet: 150 }, { a: 270 },
-                { a: 180 }, { a: 180 },
-                { a: 90 }, { a: 90 },
-                { a: 0, bpmSet: 180 }, { a: 0 }, { a: 0, twirl: true },
-                { a: 315 }, { a: 45 }, { a: 315 }, { a: 45, twirl: true },
-                { a: 0, bpmMult: 0.5 }, { a: 90 }, { a: 0, twirl: true }, { a: 270 }, { a: 0, twirl: true },
-                { a: 90 }, { a: 0, bpmMult: 2.0 },
-                { a: 0 }, { a: 270 }, { a: 0 }, { a: 90 }, { a: 0 },
-                { a: 315 }, { a: 45 }, { a: 0, twirl: true },
-                { a: 270 }, { a: 0 }, { a: 90 }, { a: 0, bpmSet: 220 },
-                { a: 0 }, { a: 270 }, { a: 0 }, { a: 90 }, { a: 0 }, { a: 0 }
+                { a: 0 }, { a: 0 }, { a: 90, twirl: true }, { a: 180, twirl: true },
+                { a: 270, twirl: true }, { a: 0 }, { a: 315, twirl: true }, { a: 45 },
+                { a: 0 }, { a: 0 }
               ]
             }
           ]
@@ -1738,80 +2023,47 @@
           label: 'World 4',
           name: 'Love Letters',
           theme: {
-            bgTop: '#1f0b1d',
-            bgBottom: '#3e183a',
-            tileFill: '#5c2456',
-            tileEdge: '#f472b6',
-            tileActive: '#fde047',
-            starColor: 'rgba(255, 195, 235, 0.58)',
-            scale: [349.23, 392.00, 440.00, 523.25, 587.33, 698.46], // F major pentatonic
-            bassRoot: 87.31
+            bgTop: '#240b18',
+            bgBottom: '#47152e',
+            tileFill: '#5c1f3d',
+            tileEdge: '#ff758f',
+            tileActive: '#ffd166',
+            starColor: 'rgba(255, 190, 210, 0.58)',
+            scale: [329.63, 369.99, 415.30, 493.88, 554.37, 659.25],
+            bassRoot: 82.41
           },
           levels: [
             {
               code: '4-1',
-              title: 'First Swing',
-              bpm: 126,
-              mechanic: 'Introduction to Swing • 60° angles create 4/3 + 2/3 triplet lilt',
+              title: 'Snail & Rabbit',
+              bpm: 120,
+              mechanic: 'Introduces Speed Change tiles (Rabbit = faster, Snail = slower)',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 60 }, { a: 0 }, { a: 60 }, { a: 0 }, { a: 0 },
-                { a: 60 }, { a: 0 }, { a: 60 }, { a: 0 }, { a: 0 }, { a: 60 }, { a: 0 }, { a: 0 }
+                { a: 0 }, { a: 0 }, { a: 0, bpmMult: 1.25 }, { a: 0 },
+                { a: 90 }, { a: 0 }, { a: 0, bpmMult: 0.8 }, { a: 0 },
+                { a: 270 }, { a: 0 }, { a: 0 }
               ]
             },
             {
               code: '4-2',
-              title: 'Triplet Pickup',
-              bpm: 128,
-              mechanic: 'Upward 300° swing pickups (2/3 beat short followed by 4/3 beat hold)',
+              title: 'Heartbeat',
+              bpm: 116,
+              mechanic: 'Double-time rabbit bursts & snail recoveries',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 300 }, { a: 0 }, { a: 300 }, { a: 0 }, { a: 0 },
-                { a: 300 }, { a: 0 }, { a: 60 }, { a: 0 }, { a: 300 }, { a: 0 }, { a: 0 }
+                { a: 0 }, { a: 0, bpmMult: 1.5 }, { a: 90 }, { a: 0 },
+                { a: 270, bpmMult: 0.6667 }, { a: 0 }, { a: 0, bpmMult: 1.5 }, { a: 45 },
+                { a: 315 }, { a: 0, bpmMult: 0.6667 }, { a: 0 }, { a: 0 }
               ]
             },
             {
               code: '4-3',
-              title: 'Swung Staircase',
-              bpm: 130,
-              mechanic: 'Climbing & descending swung staircases with 60° and 300° steps',
+              title: 'Sealed With a Twirl',
+              bpm: 128,
+              mechanic: 'Combines Twirls with Tempo Shifts',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 300 }, { a: 0 }, { a: 300 }, { a: 0 }, { a: 300 }, { a: 0 },
-                { a: 60 }, { a: 0 }, { a: 60 }, { a: 0 }, { a: 60 }, { a: 0 }, { a: 300 }, { a: 0 },
+                { a: 0 }, { a: 90, twirl: true }, { a: 0, bpmMult: 1.25 }, { a: 315 },
+                { a: 45, twirl: true }, { a: 0, bpmMult: 0.8 }, { a: 270 }, { a: 0 },
                 { a: 0 }
-              ]
-            },
-            {
-              code: '4-4',
-              title: 'Paper Fold Waltz',
-              bpm: 132,
-              mechanic: 'Alternating long-short and short-long swing grooves with 90° turns',
-              steps: [
-                { a: 0 }, { a: 0 }, { a: 60 }, { a: 0 }, { a: 300 }, { a: 0 }, { a: 270 }, { a: 0 },
-                { a: 60 }, { a: 0 }, { a: 90 }, { a: 0 }, { a: 300 }, { a: 0 }, { a: 60 }, { a: 0 },
-                { a: 0 }
-              ]
-            },
-            {
-              code: '4-5',
-              title: 'Heartstring Cadence',
-              bpm: 135,
-              mechanic: 'Continuous rolling triplet waves (300° ↔ 60°)',
-              steps: [
-                { a: 0 }, { a: 0 }, { a: 300 }, { a: 60 }, { a: 300 }, { a: 60 }, { a: 0 },
-                { a: 60 }, { a: 300 }, { a: 60 }, { a: 300 }, { a: 0 }, { a: 300 }, { a: 0 },
-                { a: 60 }, { a: 0 }, { a: 0 }
-              ]
-            },
-            {
-              code: '4-6',
-              title: 'Love Letters',
-              bpm: 138,
-              mechanic: 'World 4 Finale • Full swing cadence, swung staircases & triplet waves',
-              steps: [
-                { a: 0 }, { a: 0 }, { a: 300 }, { a: 0 }, { a: 300 }, { a: 0 }, { a: 60 }, { a: 0 },
-                { a: 60 }, { a: 0 }, { a: 300 }, { a: 60 }, { a: 300 }, { a: 60 }, { a: 0 },
-                { a: 270 }, { a: 0 }, { a: 300 }, { a: 0 }, { a: 60 }, { a: 0 }, { a: 90 }, { a: 0 },
-                { a: 60 }, { a: 300 }, { a: 60 }, { a: 0 }, { a: 300 }, { a: 0 }, { a: 60 }, { a: 0 },
-                { a: 300 }, { a: 60 }, { a: 0 }, { a: 0 }
               ]
             }
           ]
@@ -1822,91 +2074,47 @@
           label: 'World 5',
           name: 'The Midnight Train',
           theme: {
-            bgTop: '#140b1e',
-            bgBottom: '#2b163d',
-            tileFill: '#3e2059',
-            tileEdge: '#c084fc',
-            tileActive: '#ff6b6b',
-            starColor: 'rgba(225, 190, 255, 0.58)',
-            scale: [293.66, 329.63, 392.00, 440.00, 523.25, 587.33], // D minor pentatonic
-            bassRoot: 73.42
+            bgTop: '#070b19',
+            bgBottom: '#131d3b',
+            tileFill: '#1d2b54',
+            tileEdge: '#60a5fa',
+            tileActive: '#ffd166',
+            starColor: 'rgba(180, 210, 255, 0.6)',
+            scale: [220.00, 261.63, 293.66, 329.63, 392.00, 440.00],
+            bassRoot: 55.00
           },
           levels: [
             {
               code: '5-1',
-              title: 'Departure Platform',
-              bpm: 136,
-              mechanic: 'World 2 Offbeats + World 3 Twirls at express tempo',
+              title: 'Rolling Rails',
+              bpm: 138,
+              mechanic: 'High-speed locomotive triplets & corners',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 315 }, { a: 45, twirl: true }, { a: 315 }, { a: 45 },
-                { a: 0, twirl: true }, { a: 270 }, { a: 315 }, { a: 0 }, { a: 45, twirl: true },
-                { a: 90 }, { a: 45 }, { a: 0, twirl: true }, { a: 315 }, { a: 45 }, { a: 0 }, { a: 0 }
+                { a: 0 }, { a: 0 }, { a: 0, bpmMult: 1.25 }, { a: 90 },
+                { a: 0 }, { a: 270 }, { a: 0 }, { a: 45, twirl: true },
+                { a: 315 }, { a: 0 }, { a: 0 }
               ]
             },
             {
               code: '5-2',
-              title: 'Piston Drive',
-              bpm: 130,
-              mechanic: 'Offbeat syncopation driven by 1.5× Rabbit & 0.5× Snail gear shifts',
+              title: 'Night Express',
+              bpm: 146,
+              mechanic: 'Rapid 180° U-turns & tempo surges',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 315 }, { a: 0, bpmMult: 1.5 }, { a: 45 }, { a: 0 },
-                { a: 315 }, { a: 45 }, { a: 0, bpmMult: 0.5 }, { a: 270 }, { a: 0 },
-                { a: 90, bpmSet: 195 }, { a: 0 }, { a: 315 }, { a: 45 }, { a: 0, bpmSet: 150 },
-                { a: 0 }, { a: 0 }
+                { a: 0 }, { a: 0 }, { a: 180 }, { a: 0 },
+                { a: 90, twirl: true }, { a: 0, bpmMult: 1.2 }, { a: 270 }, { a: 0 },
+                { a: 0 }
               ]
             },
             {
               code: '5-3',
-              title: 'Signal Switchyard',
-              bpm: 142,
-              mechanic: 'Rapid Twirl reversals through acute 135° & 225° offbeat corners',
+              title: 'Starlight Terminus',
+              bpm: 152,
+              mechanic: 'Full-speed train finale',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 315 }, { a: 90, twirl: true }, { a: 0 }, { a: 45 },
-                { a: 270, twirl: true }, { a: 0 }, { a: 315, twirl: true }, { a: 45 }, { a: 135 },
-                { a: 45, twirl: true }, { a: 0 }, { a: 315 }, { a: 45 }, { a: 270 }, { a: 0 }, { a: 0 }
-              ]
-            },
-            {
-              code: '5-4',
-              title: 'Coupling Loop',
-              bpm: 135,
-              mechanic: 'Wind-Up Square loops chained into 185 BPM offbeat zigzags',
-              steps: [
-                { a: 0 }, { a: 0 },
-                { a: 270, bpmSet: 165 }, { a: 270 }, { a: 180 }, { a: 180 }, { a: 90 }, { a: 90 },
-                { a: 0, twirl: true }, { a: 315 }, { a: 45 }, { a: 315, bpmSet: 185 }, { a: 45 },
-                { a: 0, twirl: true }, { a: 270 }, { a: 0 }, { a: 90 }, { a: 0 }, { a: 0 }
-              ]
-            },
-            {
-              code: '5-5',
-              title: 'Boiler Overpressure',
-              bpm: 145,
-              mechanic: 'High-speed octagonal bends, Twirl chains & 210 BPM Rabbit overdrive',
-              steps: [
-                { a: 0 }, { a: 0 }, { a: 315 }, { a: 270, twirl: true }, { a: 315 }, { a: 0 },
-                { a: 45 }, { a: 90, twirl: true }, { a: 45 }, { a: 0, bpmSet: 210 },
-                { a: 315 }, { a: 45 }, { a: 315 }, { a: 45, twirl: true },
-                { a: 0, bpmMult: 0.5 }, { a: 90 }, { a: 0, twirl: true }, { a: 270 }, { a: 0 },
-                { a: 0, bpmSet: 180 }, { a: 315 }, { a: 45 }, { a: 0 }, { a: 0 }
-              ]
-            },
-            {
-              code: '5-6',
-              title: 'The Midnight Train',
-              bpm: 144,
-              mechanic: 'WORLD 5 BOSS • Marathon fusion of Offbeats, Twirls, Squares & 225 BPM overdrive',
-              steps: [
-                { a: 0 }, { a: 0 }, { a: 315 }, { a: 0 }, { a: 45, twirl: true }, { a: 0 },
-                { a: 270, bpmSet: 175 }, { a: 270 }, { a: 180 }, { a: 180 }, { a: 90 }, { a: 90 },
-                { a: 0, twirl: true }, { a: 315 }, { a: 90 }, { a: 0 }, { a: 45 }, { a: 270, twirl: true },
-                { a: 0, bpmSet: 200 }, { a: 315 }, { a: 45 }, { a: 135, twirl: true }, { a: 45 },
-                { a: 0, bpmMult: 0.5 }, { a: 270 }, { a: 0, twirl: true }, { a: 90 }, { a: 0 },
-                { a: 315, bpmSet: 215 }, { a: 270 }, { a: 315, twirl: true }, { a: 0 },
-                { a: 45 }, { a: 90 }, { a: 45, twirl: true }, { a: 0 },
-                { a: 270 }, { a: 0 }, { a: 90 }, { a: 0, bpmSet: 225 },
-                { a: 315 }, { a: 45 }, { a: 315 }, { a: 45, twirl: true },
-                { a: 270 }, { a: 0 }, { a: 90 }, { a: 0 }, { a: 315 }, { a: 45 }, { a: 0 }, { a: 0 }
+                { a: 0 }, { a: 45 }, { a: 315, twirl: true }, { a: 0, bpmMult: 1.15 },
+                { a: 90 }, { a: 180 }, { a: 90, twirl: true }, { a: 0 },
+                { a: 315 }, { a: 45 }, { a: 0 }, { a: 0 }
               ]
             }
           ]
@@ -1914,39 +2122,28 @@
         {
           id: 6,
           code: 'B',
-          label: 'Bonus',
-          name: 'Thanks For Playing',
+          label: 'Bonus Stage',
+          name: 'Thanks For Playing My Game',
           theme: {
             bgTop: '#1a1106',
-            bgBottom: '#38240b',
-            tileFill: '#543610',
+            bgBottom: '#38240c',
+            tileFill: '#4d3212',
             tileEdge: '#fbbf24',
-            tileActive: '#ff4d2d',
-            starColor: 'rgba(255, 230, 150, 0.65)',
-            scale: [329.63, 392.00, 440.00, 493.88, 587.33, 659.25], // E minor pentatonic
-            bassRoot: 82.41
+            tileActive: '#38bdf8',
+            starColor: 'rgba(255, 225, 140, 0.65)',
+            scale: [261.63, 329.63, 392.00, 493.88, 523.25, 659.25],
+            bassRoot: 65.41
           },
           levels: [
             {
               code: 'B-1',
-              title: 'Thanks For Playing',
-              bpm: 150,
-              mechanic: 'Bonus Stage • Easy 150 BPM warm-up → 300 BPM pure right-angle speed marathon!',
+              title: 'Thanks For Playing My Game',
+              bpm: 140,
+              mechanic: 'Bonus Celebration • Poly-rhythms, U-turns & Twirls',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 0 }, { a: 0 },
-                { a: 270 }, { a: 0 }, { a: 90 }, { a: 0 },
-                { a: 0 }, { a: 0 },
-                { a: 0, bpmSet: 300 }, { a: 0 }, { a: 0 }, { a: 0 },
-                { a: 90 }, { a: 0 }, { a: 90 }, { a: 0 },
-                { a: 270 }, { a: 0 }, { a: 270 }, { a: 0 },
-                { a: 90 }, { a: 180 }, { a: 270 }, { a: 0 },
-                { a: 0 }, { a: 0 },
-                { a: 90 }, { a: 0 }, { a: 90 }, { a: 0 }, { a: 90 }, { a: 0 },
-                { a: 270 }, { a: 270 }, { a: 0 }, { a: 0 },
-                { a: 90 }, { a: 90 }, { a: 0 }, { a: 0 },
-                { a: 90 }, { a: 180 }, { a: 270 }, { a: 0 },
-                { a: 90 }, { a: 0 }, { a: 270 }, { a: 0 }, { a: 90 }, { a: 0 }, { a: 270 }, { a: 0 },
-                { a: 0 }, { a: 0 }, { a: 0 }, { a: 0 }
+                { a: 0 }, { a: 0 }, { a: 90, twirl: true }, { a: 0 },
+                { a: 315 }, { a: 45, bpmMult: 1.25 }, { a: 0 }, { a: 180 },
+                { a: 0, twirl: true }, { a: 270, bpmMult: 0.8 }, { a: 0 }, { a: 0 }
               ]
             }
           ]
@@ -1957,82 +2154,36 @@
           label: 'World 6',
           name: 'Artificial Chariot',
           theme: {
-            bgTop: '#071422',
-            bgBottom: '#102c46',
-            tileFill: '#184266',
-            tileEdge: '#38bdf8',
-            tileActive: '#bae6fd',
-            starColor: 'rgba(180, 230, 255, 0.62)',
-            scale: [261.63, 293.66, 349.23, 392.00, 440.00, 523.25], // Calm F6/C pentatonic
-            bassRoot: 65.41
+            bgTop: '#140808',
+            bgBottom: '#2e1010',
+            tileFill: '#421717',
+            tileEdge: '#ef4444',
+            tileActive: '#ffd166',
+            starColor: 'rgba(255, 160, 160, 0.58)',
+            scale: [220.00, 246.94, 261.63, 329.63, 349.23, 440.00],
+            bassRoot: 55.00
           },
           levels: [
             {
               code: '6-1',
-              title: 'Gentle Currents',
-              bpm: 86,
-              mechanic: 'Calm Blue Swirl introduction • Reverses spin along straight 180° paths',
+              title: 'Iron Pistons',
+              bpm: 150,
+              mechanic: 'Relentless industrial rhythms & fast twirls',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 0, twirl: true }, { a: 0 }, { a: 0 },
-                { a: 0, twirl: true }, { a: 0 }, { a: 0 }, { a: 0, twirl: true },
-                { a: 0 }, { a: 0 }, { a: 0, twirl: true }, { a: 0 }, { a: 0 }
+                { a: 0 }, { a: 0 }, { a: 90, twirl: true }, { a: 0, twirl: true },
+                { a: 270 }, { a: 0, bpmMult: 1.2 }, { a: 45 }, { a: 315, twirl: true },
+                { a: 0 }, { a: 0 }
               ]
             },
             {
               code: '6-2',
-              title: 'Blue Orbit',
-              bpm: 90,
-              mechanic: 'Calm 270° outer blue swirls paired with smooth straight runs',
+              title: 'Overdrive Core',
+              bpm: 162,
+              mechanic: 'High-BPM sprint & sharp 180° turns',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 0, twirl: true }, { a: 270 }, { a: 0 },
-                { a: 0, twirl: true }, { a: 90 }, { a: 0 }, { a: 0, twirl: true },
-                { a: 270 }, { a: 0 }, { a: 0, twirl: true }, { a: 90 }, { a: 0 }, { a: 0 }
-              ]
-            },
-            {
-              code: '6-3',
-              title: 'Still Waters',
-              bpm: 92,
-              mechanic: 'Alternating CW & CCW blue swirls across calm right-angle bends',
-              steps: [
-                { a: 0 }, { a: 0 }, { a: 270 }, { a: 0, twirl: true }, { a: 90 },
-                { a: 0, twirl: true }, { a: 270 }, { a: 0 }, { a: 0, twirl: true },
-                { a: 90 }, { a: 0 }, { a: 0, twirl: true }, { a: 270 }, { a: 0 }, { a: 0 }
-              ]
-            },
-            {
-              code: '6-4',
-              title: 'Drifting Lanterns',
-              bpm: 95,
-              mechanic: 'Gentle diagonal ascents & descents guided by blue swirls',
-              steps: [
-                { a: 0 }, { a: 0 }, { a: 315 }, { a: 0, twirl: true }, { a: 45 },
-                { a: 0, twirl: true }, { a: 315 }, { a: 0 }, { a: 0, twirl: true },
-                { a: 45 }, { a: 0 }, { a: 0, twirl: true }, { a: 0 }, { a: 0 }
-              ]
-            },
-            {
-              code: '6-5',
-              title: 'Tidal Symmetry',
-              bpm: 98,
-              mechanic: 'Mirrored blue swirl phrases at a relaxing pace',
-              steps: [
-                { a: 0 }, { a: 0 }, { a: 0, twirl: true }, { a: 270 }, { a: 270 },
-                { a: 0, twirl: true }, { a: 90 }, { a: 90 }, { a: 0, twirl: true },
-                { a: 270 }, { a: 0, twirl: true }, { a: 90 }, { a: 0 }, { a: 0 }
-              ]
-            },
-            {
-              code: '6-6',
-              title: 'Artificial Chariot',
-              bpm: 102,
-              mechanic: 'World 6 Finale • Serene blue swirl choreography & flowing 270° arcs',
-              steps: [
-                { a: 0 }, { a: 0 }, { a: 0, twirl: true }, { a: 270 }, { a: 0 },
-                { a: 0, twirl: true }, { a: 90 }, { a: 0 }, { a: 315 }, { a: 0, twirl: true },
-                { a: 45 }, { a: 0, twirl: true }, { a: 270 }, { a: 270 }, { a: 0, twirl: true },
-                { a: 90 }, { a: 90 }, { a: 0, twirl: true }, { a: 0 }, { a: 270 },
-                { a: 0, twirl: true }, { a: 90 }, { a: 0 }, { a: 0 }
+                { a: 0 }, { a: 0 }, { a: 180 }, { a: 0, bpmMult: 1.15 },
+                { a: 90, twirl: true }, { a: 0 }, { a: 270, twirl: true }, { a: 0 },
+                { a: 0 }
               ]
             }
           ]
@@ -2043,91 +2194,33 @@
           label: 'World 7',
           name: 'Prism Peaks',
           theme: {
-            bgTop: '#0c181d',
-            bgBottom: '#19353f',
-            tileFill: '#244d5c',
-            tileEdge: '#2dd4bf',
-            tileActive: '#fde047',
-            starColor: 'rgba(175, 250, 240, 0.6)',
-            scale: [329.63, 369.99, 440.00, 493.88, 587.33, 659.25], // F#m / A major pentatonic
-            bassRoot: 82.41
+            bgTop: '#0b1426',
+            bgBottom: '#1c2f54',
+            tileFill: '#263e6e',
+            tileEdge: '#a78bfa',
+            tileActive: '#ffd166',
+            starColor: 'rgba(215, 195, 255, 0.65)',
+            scale: [293.66, 329.63, 369.99, 440.00, 493.88, 587.33],
+            bassRoot: 73.42
           },
           levels: [
             {
               code: '7-1',
-              title: 'Triad Peaks',
-              bpm: 124,
-              mechanic: 'Introduction to Triangle Tracks • 60° & 120° triangular mountain peaks',
+              title: 'Hexagonal Crystal',
+              bpm: 136,
+              mechanic: 'Introduces 60° & 30° triangular/hexagonal angles',
               steps: [
-                { a: 0 }, { a: 0 }, { a: 300 }, { a: 60 }, { a: 0 },
-                { a: 300 }, { a: 60 }, { a: 300 }, { a: 60 }, { a: 0 },
-                { a: 60 }, { a: 300 }, { a: 0 }, { a: 0 }
+                { a: 0 }, { a: 0 }, { a: 300 }, { a: 60 },
+                { a: 0 }, { a: 330 }, { a: 30 }, { a: 0 },
+                { a: 240, twirl: true }, { a: 120 }, { a: 0 }, { a: 0 }
               ]
             },
             {
               code: '7-2',
-              title: 'Equilateral Loops',
-              bpm: 128,
-              mechanic: 'Full closed equilateral triangle loops (0° → 240° → 120° → 0°)',
-              steps: [
-                { a: 0 }, { a: 0 },
-                { a: 240 }, { a: 120 }, { a: 0 },
-                { a: 0 },
-                { a: 120 }, { a: 240 }, { a: 0 },
-                { a: 0 }
-              ]
-            },
-            {
-              code: '7-3',
-              title: 'Triforce Cascade',
-              bpm: 132,
-              mechanic: 'Chained upward and downward equilateral triangles',
-              steps: [
-                { a: 0 }, { a: 0 },
-                { a: 240 }, { a: 120 }, { a: 0 },
-                { a: 120 }, { a: 240 }, { a: 0 },
-                { a: 300 }, { a: 60 }, { a: 180 },
-                { a: 0 }, { a: 0 }
-              ]
-            },
-            {
-              code: '7-4',
-              title: 'Twisted Prisms',
-              bpm: 134,
-              mechanic: 'Equilateral triangle vertices with Twirl spin reversals',
-              steps: [
-                { a: 0 }, { a: 0 },
-                { a: 240, twirl: true }, { a: 120 }, { a: 0, twirl: true },
-                { a: 300 }, { a: 60 }, { a: 0 },
-                { a: 120, twirl: true }, { a: 240 }, { a: 0, twirl: true },
-                { a: 0 }
-              ]
-            },
-            {
-              code: '7-5',
-              title: 'Kaleidoscope Gears',
-              bpm: 138,
-              mechanic: 'Rotating triangle orientations & 1.25× Rabbit prism acceleration',
-              steps: [
-                { a: 0 }, { a: 0 },
-                { a: 300, bpmMult: 1.25 }, { a: 60 }, { a: 180 },
-                { a: 0 }, { a: 240 }, { a: 120 }, { a: 0, twirl: true },
-                { a: 60 }, { a: 300 }, { a: 180, bpmSet: 140 },
-                { a: 0 }, { a: 0 }
-              ]
-            },
-            {
-              code: '7-6',
-              title: 'Prism Peaks',
+              title: 'Refraction Summit',
               bpm: 144,
-              mechanic: 'World 7 Finale • Rapid equilateral triangles, prism ridges, Twirls & Rabbit overdrive',
+              mechanic: '60°/30° prism zigzags with tempo shifts',
               steps: [
-                { a: 0 }, { a: 0 },
-                { a: 240 }, { a: 120 }, { a: 0 },
-                { a: 120 }, { a: 240 }, { a: 0, twirl: true },
-                { a: 300 }, { a: 60 }, { a: 300 }, { a: 60 }, { a: 0, bpmSet: 175 },
-                { a: 240 }, { a: 120 }, { a: 0, twirl: true },
-                { a: 300 }, { a: 60 }, { a: 180 },
                 { a: 0, bpmSet: 144 }, { a: 60 }, { a: 300 }, { a: 0 },
                 { a: 240 }, { a: 120 }, { a: 0 }, { a: 0 }
               ]
@@ -2146,7 +2239,7 @@
             tileEdge: '#38bdf8',
             tileActive: '#ffd166',
             starColor: 'rgba(170, 230, 255, 0.72)',
-            scale: [293.66, 349.23, 392.00, 440.00, 523.25, 587.33], // Cosmic D minor / F major pentatonic
+            scale: [293.66, 349.23, 392.00, 440.00, 523.25, 587.33],
             bassRoot: 73.42
           },
           levels: [
@@ -2154,7 +2247,7 @@
               code: '8-1',
               title: 'Hold Ignition',
               bpm: 118,
-              mechanic: 'Introduces Neo Cosmos Holds • Hold on Launch, follow the white path, release on Land',
+              mechanic: 'Introduces Neo Cosmos Holds • Press & hold on Launch tiles, release on Land tiles',
               steps: [
                 { a: 0 }, { a: 0 },
                 { a: 0, hold: true, holdRotations: 0, holdTravelPct: 100 }, { a: 0 },
@@ -2205,14 +2298,210 @@
       ];
 
       // =========================================================================
-      // 2. WEB AUDIO API PROCEDURAL SYNTHESIZER (MUSIC + SFX)
+      // 2. WEB AUDIO API PROCEDURAL SYNTHESIZER & .GEMINI AUDIO CODEC
       // =========================================================================
+      // 4-bit IMA ADPCM tables for ultra-compact, clear audio storage inside .gemini files
+      const IMA_STEP_TABLE = [
+        7, 8, 9, 10, 11, 12, 13, 14, 16, 17, 19, 21, 23, 25, 28, 31,
+        34, 37, 41, 45, 50, 55, 60, 66, 73, 80, 88, 97, 107, 118, 130, 143,
+        157, 173, 190, 209, 230, 253, 279, 307, 337, 371, 408, 449, 494, 544, 598, 658,
+        724, 796, 876, 963, 1060, 1166, 1282, 1411, 1552, 1707, 1878, 2066, 2272, 2499, 2749, 3024,
+        3327, 3660, 4026, 4428, 4871, 5358, 5894, 6484, 7132, 7845, 8630, 9493, 10442, 11487, 12635, 13899,
+        15289, 16818, 18500, 20350, 22385, 24623, 27086, 29794, 32767
+      ];
+      const IMA_INDEX_TABLE = [
+        -1, -1, -1, -1, 2, 4, 6, 8,
+        -1, -1, -1, -1, 2, 4, 6, 8
+      ];
+
+      function encodeImaAdpcm(floatSamples) {
+        const len = floatSamples.length;
+        const outBytes = new Uint8Array(Math.ceil(len / 2));
+        let predictor = 0;
+        let stepIndex = 0;
+
+        for (let i = 0; i < len; i++) {
+          const clamped = Math.max(-1, Math.min(1, floatSamples[i]));
+          const sample = Math.round(clamped * 32767);
+          let diff = sample - predictor;
+          let nibble = 0;
+          if (diff < 0) {
+            nibble = 8;
+            diff = -diff;
+          }
+          const step = IMA_STEP_TABLE[stepIndex];
+          let vpdiff = step >> 3;
+          if (diff >= step) {
+            nibble |= 4;
+            diff -= step;
+            vpdiff += step;
+          }
+          if (diff >= (step >> 1)) {
+            nibble |= 2;
+            diff -= step >> 1;
+            vpdiff += step >> 1;
+          }
+          if (diff >= (step >> 2)) {
+            nibble |= 1;
+            vpdiff += step >> 2;
+          }
+
+          if (nibble & 8) {
+            predictor -= vpdiff;
+          } else {
+            predictor += vpdiff;
+          }
+          if (predictor > 32767) predictor = 32767;
+          else if (predictor < -32768) predictor = -32768;
+
+          stepIndex += IMA_INDEX_TABLE[nibble];
+          if (stepIndex < 0) stepIndex = 0;
+          else if (stepIndex > 88) stepIndex = 88;
+
+          const byteIdx = i >> 1;
+          if ((i & 1) === 0) {
+            outBytes[byteIdx] = nibble & 0x0f;
+          } else {
+            outBytes[byteIdx] |= (nibble & 0x0f) << 4;
+          }
+        }
+        return outBytes;
+      }
+
+      function decodeImaAdpcm(adpcmBytes, sampleCount) {
+        const out = new Float32Array(sampleCount);
+        let predictor = 0;
+        let stepIndex = 0;
+
+        for (let i = 0; i < sampleCount; i++) {
+          const byte = adpcmBytes[i >> 1] || 0;
+          const nibble = (i & 1) === 0 ? (byte & 0x0f) : ((byte >> 4) & 0x0f);
+          const step = IMA_STEP_TABLE[stepIndex];
+          let vpdiff = step >> 3;
+          if (nibble & 4) vpdiff += step;
+          if (nibble & 2) vpdiff += step >> 1;
+          if (nibble & 1) vpdiff += step >> 2;
+
+          if (nibble & 8) {
+            predictor -= vpdiff;
+          } else {
+            predictor += vpdiff;
+          }
+          if (predictor > 32767) predictor = 32767;
+          else if (predictor < -32768) predictor = -32768;
+
+          stepIndex += IMA_INDEX_TABLE[nibble];
+          if (stepIndex < 0) stepIndex = 0;
+          else if (stepIndex > 88) stepIndex = 88;
+
+          out[i] = predictor / 32768;
+        }
+        return out;
+      }
+
+      // Base-16384 Unicode packer (14 bits per single BMP CJK character: U+4E00..U+8DFF)
+      // Shrinks character count by 2.33x vs Base64 with zero control or surrogate chars
+      function packBytesToBase16384(bytes) {
+        const chunks = [];
+        let bitBuf = 0;
+        let bitCount = 0;
+        for (let i = 0; i < bytes.length; i++) {
+          bitBuf = (bitBuf << 8) | bytes[i];
+          bitCount += 8;
+          while (bitCount >= 14) {
+            bitCount -= 14;
+            const code = 0x4e00 + ((bitBuf >> bitCount) & 0x3fff);
+            chunks.push(String.fromCharCode(code));
+          }
+        }
+        if (bitCount > 0) {
+          const code = 0x4e00 + ((bitBuf << (14 - bitCount)) & 0x3fff);
+          chunks.push(String.fromCharCode(code));
+        }
+        return chunks.join('');
+      }
+
+      function unpackBase16384ToBytes(str, expectedByteLen) {
+        const out = new Uint8Array(expectedByteLen);
+        let bitBuf = 0;
+        let bitCount = 0;
+        let outIdx = 0;
+        for (let i = 0; i < str.length && outIdx < expectedByteLen; i++) {
+          const val = (str.charCodeAt(i) - 0x4e00) & 0x3fff;
+          bitBuf = (bitBuf << 14) | val;
+          bitCount += 14;
+          while (bitCount >= 8 && outIdx < expectedByteLen) {
+            bitCount -= 8;
+            out[outIdx++] = (bitBuf >> bitCount) & 0xff;
+          }
+        }
+        return out;
+      }
+
+      function resampleAudioBufferToMono(audioBuffer) {
+        const origRate = audioBuffer.sampleRate;
+        const origLen = audioBuffer.length;
+        const numCh = audioBuffer.numberOfChannels;
+        const durationSec = origLen / Math.max(1, origRate);
+
+        // Adaptive sample rate keeps .gemini text well under ~350k chars even for multi-minute songs
+        let targetRate = 11025;
+        if (durationSec > 150) targetRate = 6000;
+        else if (durationSec > 75) targetRate = 8000;
+        else if (durationSec > 40) targetRate = 9600;
+
+        // Cap maximum processed duration at 240 seconds to guarantee zero memory/UI freezes
+        const cappedDuration = Math.min(durationSec, 240);
+        const targetLen = Math.max(1, Math.floor(cappedDuration * targetRate));
+        const mono = new Float32Array(targetLen);
+        const ratio = origRate / targetRate;
+
+        const channels = [];
+        for (let c = 0; c < numCh; c++) {
+          channels.push(audioBuffer.getChannelData(c));
+        }
+
+        for (let i = 0; i < targetLen; i++) {
+          const startSrc = Math.floor(i * ratio);
+          const endSrc = Math.min(origLen, Math.max(startSrc + 1, Math.floor((i + 1) * ratio)));
+          let sum = 0;
+          let count = 0;
+          for (let s = startSrc; s < endSrc; s++) {
+            let chSum = 0;
+            for (let c = 0; c < numCh; c++) {
+              chSum += channels[c][s];
+            }
+            sum += chSum / numCh;
+            count++;
+          }
+          mono[i] = count > 0 ? sum / count : 0;
+        }
+
+        // Peak-normalize gently if quiet so rhythm transients are clear
+        let maxAbs = 0;
+        for (let i = 0; i < targetLen; i++) {
+          const a = Math.abs(mono[i]);
+          if (a > maxAbs) maxAbs = a;
+        }
+        if (maxAbs > 0.02 && maxAbs < 0.85) {
+          const gain = 0.92 / maxAbs;
+          for (let i = 0; i < targetLen; i++) {
+            mono[i] *= gain;
+          }
+        }
+
+        return { mono, sampleRate: targetRate };
+      }
+
       class SoundEngine {
         constructor() {
           this.ctx = null;
           this.masterGain = null;
           this.volume = 0.8;
           this.scheduledNodes = [];
+          this.customAudioSource = null;
+          this.previewAudioSource = null;
+          this.noiseBuffer = null;
         }
 
         ensureContext() {
@@ -2223,6 +2512,15 @@
             this.masterGain.gain.value = this.volume;
             this.masterGain.connect(this.ctx.destination);
           }
+          if (!this.noiseBuffer && this.ctx) {
+            const length = Math.floor(this.ctx.sampleRate * 0.08);
+            const buffer = this.ctx.createBuffer(1, length, this.ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < length; i++) {
+              data[i] = Math.random() * 2 - 1;
+            }
+            this.noiseBuffer = buffer;
+          }
           if (this.ctx.state === 'suspended') {
             this.ctx.resume();
           }
@@ -2231,33 +2529,78 @@
         setVolume(val) {
           this.volume = Math.max(0, Math.min(1, val));
           if (this.masterGain && this.ctx) {
-            this.masterGain.gain.setTargetAtTime(this.volume, this.ctx.currentTime, 0.02);
+            this.masterGain.gain.setValueAtTime(this.volume, this.ctx.currentTime);
           }
+        }
+
+        stopPreviewAudio() {
+          if (this.previewAudioSource) {
+            try {
+              this.previewAudioSource.onended = null;
+              this.previewAudioSource.stop();
+            } catch (_) {}
+            try {
+              this.previewAudioSource.disconnect();
+            } catch (_) {}
+            this.previewAudioSource = null;
+          }
+        }
+
+        playPreviewBuffer(audioBuffer, onEnded) {
+          if (!audioBuffer) return;
+          this.ensureContext();
+          this.stopMusic();
+          const src = this.ctx.createBufferSource();
+          src.buffer = audioBuffer;
+          src.connect(this.masterGain);
+          src.onended = () => {
+            if (this.previewAudioSource === src) {
+              this.previewAudioSource = null;
+              if (typeof onEnded === 'function') {
+                onEnded();
+              }
+            }
+          };
+          this.previewAudioSource = src;
+          src.start(this.ctx.currentTime);
         }
 
         stopMusic() {
-          for (const node of this.scheduledNodes) {
-            try {
-              node.stop();
-              node.disconnect();
-            } catch (_) {}
+          if (this.scheduledNodes && this.scheduledNodes.length > 0) {
+            for (const node of this.scheduledNodes) {
+              try {
+                node.stop();
+              } catch (_) {}
+              try {
+                node.disconnect();
+              } catch (_) {}
+            }
+            this.scheduledNodes = [];
           }
-          this.scheduledNodes = [];
+          if (this.customAudioSource) {
+            try {
+              this.customAudioSource.stop();
+            } catch (_) {}
+            try {
+              this.customAudioSource.disconnect();
+            } catch (_) {}
+            this.customAudioSource = null;
+          }
+          this.stopPreviewAudio();
         }
 
-        playCountdownTick(stepIndex, atTime) {
+        playCountdownTick(stepIdx, time) {
           this.ensureContext();
-          const t = Math.max(this.ctx.currentTime, atTime);
+          const t = Math.max(this.ctx.currentTime, time);
           const osc = this.ctx.createOscillator();
           const gain = this.ctx.createGain();
-          const isGo = stepIndex === 3;
-          osc.type = isGo ? 'triangle' : 'sine';
-          osc.frequency.setValueAtTime(isGo ? 880 : 523.25, t);
-          osc.frequency.exponentialRampToValueAtTime(isGo ? 1174.66 : 392.0, t + 0.11);
+          osc.type = 'triangle';
+          const freq = stepIdx === 3 ? 880 : 587.33;
+          osc.frequency.setValueAtTime(freq, t);
 
           gain.gain.setValueAtTime(0.001, t);
-          gain.gain.linearRampToValueAtTime(isGo ? 0.34 : 0.24, t + 0.01);
-          gain.gain.exponentialRampToValueAtTime(0.0008, t + 0.16);
+          gain.gain.linearRampToValueAtTime(0.2, t + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
 
           osc.connect(gain);
           gain.connect(this.masterGain);
@@ -2266,37 +2609,83 @@
           this.scheduledNodes.push(osc);
         }
 
+        // Fixed, non-pitch-shifting kick + crisp noise transient for every planet hit
+        playKickNoise(accuracyType) {
+          this.ensureContext();
+          const now = this.ctx.currentTime;
+          const levelScale = accuracyType === 'PERFECT' ? 1.0 : 0.82;
+
+          // 1. Fixed-frequency kick body punch (never shifts pitch across tiles)
+          const bodyOsc = this.ctx.createOscillator();
+          const bodyGain = this.ctx.createGain();
+          bodyOsc.type = 'sine';
+          bodyOsc.frequency.setValueAtTime(148, now);
+          bodyOsc.frequency.exponentialRampToValueAtTime(48, now + 0.072);
+
+          bodyGain.gain.setValueAtTime(0.001, now);
+          bodyGain.gain.linearRampToValueAtTime(0.42 * levelScale, now + 0.004);
+          bodyGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.115);
+
+          bodyOsc.connect(bodyGain);
+          bodyGain.connect(this.masterGain);
+          bodyOsc.start(now);
+          bodyOsc.stop(now + 0.125);
+
+          // 2. Crisp filtered noise snap layered onto the kick attack
+          if (this.noiseBuffer) {
+            const noiseSrc = this.ctx.createBufferSource();
+            noiseSrc.buffer = this.noiseBuffer;
+
+            const noiseFilter = this.ctx.createBiquadFilter();
+            noiseFilter.type = 'bandpass';
+            noiseFilter.frequency.setValueAtTime(1550, now);
+            noiseFilter.Q.setValueAtTime(1.3, now);
+
+            const noiseGain = this.ctx.createGain();
+            noiseGain.gain.setValueAtTime(0.001, now);
+            noiseGain.gain.linearRampToValueAtTime(0.28 * levelScale, now + 0.002);
+            noiseGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.032);
+
+            noiseSrc.connect(noiseFilter);
+            noiseFilter.connect(noiseGain);
+            noiseGain.connect(this.masterGain);
+            noiseSrc.start(now);
+            noiseSrc.stop(now + 0.036);
+          }
+        }
+
+        // Plays a user-provided custom hit sound at fixed 1.0x pitch
+        playCustomHitBuffer(audioBuffer, accuracyType) {
+          if (!audioBuffer) return;
+          this.ensureContext();
+          const now = this.ctx.currentTime;
+          const src = this.ctx.createBufferSource();
+          const gain = this.ctx.createGain();
+          src.buffer = audioBuffer;
+          src.playbackRate.setValueAtTime(1.0, now);
+          gain.gain.setValueAtTime(accuracyType === 'PERFECT' ? 0.95 : 0.78, now);
+          src.connect(gain);
+          gain.connect(this.masterGain);
+          src.start(now);
+        }
+
         playHit(tileIndex, scale, accuracyType, modifier) {
           this.ensureContext();
           const now = this.ctx.currentTime;
-          const noteFreq = scale[tileIndex % scale.length] * (tileIndex % 12 >= 6 ? 1.5 : 1.0);
 
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = accuracyType === 'PERFECT' ? 'triangle' : 'sine';
-          osc.frequency.setValueAtTime(noteFreq, now);
+          if (state.hitSoundMode === 'NONE') {
+            return;
+          }
 
-          const peak = accuracyType === 'PERFECT' ? 0.32 : 0.22;
-          gain.gain.setValueAtTime(0.001, now);
-          gain.gain.linearRampToValueAtTime(peak, now + 0.008);
-          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.28);
-
-          osc.connect(gain);
-          gain.connect(this.masterGain);
-          osc.start(now);
-          osc.stop(now + 0.3);
-
-          const clickOsc = this.ctx.createOscillator();
-          const clickGain = this.ctx.createGain();
-          clickOsc.type = 'sine';
-          clickOsc.frequency.setValueAtTime(1400, now);
-          clickOsc.frequency.exponentialRampToValueAtTime(180, now + 0.035);
-          clickGain.gain.setValueAtTime(0.18, now);
-          clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
-          clickOsc.connect(clickGain);
-          clickGain.connect(this.masterGain);
-          clickOsc.start(now);
-          clickOsc.stop(now + 0.045);
+          if (
+            state.hitSoundMode === 'CUSTOM' &&
+            state.editor.customHitAudio &&
+            state.editor.customHitAudio.buffer
+          ) {
+            this.playCustomHitBuffer(state.editor.customHitAudio.buffer, accuracyType);
+          } else {
+            this.playKickNoise(accuracyType);
+          }
 
           if (modifier && (modifier.twirl || modifier.speedDir)) {
             const modOsc = this.ctx.createOscillator();
@@ -2318,8 +2707,8 @@
             const holdOsc = this.ctx.createOscillator();
             const holdGain = this.ctx.createGain();
             holdOsc.type = 'sine';
-            holdOsc.frequency.setValueAtTime(noteFreq * 0.5, now);
-            holdOsc.frequency.exponentialRampToValueAtTime(noteFreq * 1.5, now + 0.22);
+            holdOsc.frequency.setValueAtTime(160, now);
+            holdOsc.frequency.exponentialRampToValueAtTime(320, now + 0.22);
             holdGain.gain.setValueAtTime(0.14, now);
             holdGain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
             holdOsc.connect(holdGain);
@@ -2332,8 +2721,8 @@
             const landOsc = this.ctx.createOscillator();
             const landGain = this.ctx.createGain();
             landOsc.type = 'triangle';
-            landOsc.frequency.setValueAtTime(noteFreq * 1.5, now);
-            landOsc.frequency.exponentialRampToValueAtTime(noteFreq * 2.0, now + 0.12);
+            landOsc.frequency.setValueAtTime(320, now);
+            landOsc.frequency.exponentialRampToValueAtTime(480, now + 0.12);
             landGain.gain.setValueAtTime(0.15, now);
             landGain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
             landOsc.connect(landGain);
@@ -2343,7 +2732,7 @@
           }
         }
 
-        scheduleBackingTrack(tiles, worldTheme, baseStartTime) {
+        scheduleBackingTrack(tiles, worldTheme, baseStartTime, customAudio = null) {
           this.ensureContext();
           this.stopMusic();
 
@@ -2351,6 +2740,27 @@
           for (let c = 0; c < 4; c++) {
             const tickTime = baseStartTime - (4 - c) * firstBeatDur;
             this.playCountdownTick(c, tickTime);
+          }
+
+          // When custom converted MP3/OGG audio is loaded in the Editor, play it synced with songOffsetMs
+          if (customAudio && customAudio.buffer) {
+            const songOffsetSec = (Number(customAudio.offsetMs) || 0) / 1000;
+            const audioStartTime = baseStartTime + songOffsetSec;
+            const now = this.ctx.currentTime;
+            const src = this.ctx.createBufferSource();
+            src.buffer = customAudio.buffer;
+            src.connect(this.masterGain);
+
+            if (audioStartTime >= now) {
+              src.start(audioStartTime, 0);
+            } else {
+              const skipSec = now - audioStartTime;
+              if (skipSec < customAudio.buffer.duration) {
+                src.start(now, skipSec);
+              }
+            }
+            this.customAudioSource = src;
+            return;
           }
 
           const scale = worldTheme.scale;
@@ -2712,9 +3122,25 @@
       // Editor DOM references
       const exitEditorBtn = document.getElementById('exitEditorBtn');
       const stopPlaytestBtn = document.getElementById('stopPlaytestBtn');
-      const editorMetaBar = document.getElementById('editorMetaBar');
+      const editorLeftPanel = document.getElementById('editorLeftPanel');
       const editorTitleInput = document.getElementById('editorTitleInput');
       const editorBaseBpmInput = document.getElementById('editorBaseBpmInput');
+      const editorSongOffsetInput = document.getElementById('editorSongOffsetInput');
+      const edAudioNameLabel = document.getElementById('edAudioNameLabel');
+      const edAudioMetaLabel = document.getElementById('edAudioMetaLabel');
+      const edClearAudioBtn = document.getElementById('edClearAudioBtn');
+      const edUploadAudioBtn = document.getElementById('edUploadAudioBtn');
+      const edPreviewAudioBtn = document.getElementById('edPreviewAudioBtn');
+      const edAudioFileInput = document.getElementById('edAudioFileInput');
+      const edClearHitAudioBtn = document.getElementById('edClearHitAudioBtn');
+      const edHitModeKickBtn = document.getElementById('edHitModeKickBtn');
+      const edHitModeCustomBtn = document.getElementById('edHitModeCustomBtn');
+      const edHitModeNoneBtn = document.getElementById('edHitModeNoneBtn');
+      const edHitAudioInputBox = document.getElementById('edHitAudioInputBox');
+      const edTestHitSoundBtn = document.getElementById('edTestHitSoundBtn');
+      const edHitAudioFileInput = document.getElementById('edHitAudioFileInput');
+      const edShiftModeTag = document.getElementById('edShiftModeTag');
+      const edKeymapTableBody = document.getElementById('edKeymapTableBody');
 
       const editorRightPanel = document.getElementById('editorRightPanel');
       const editorBookmarkTabs = document.getElementById('editorBookmarkTabs');
@@ -2761,9 +3187,10 @@
 
       const editorCodeModal = document.getElementById('editorCodeModal');
       const closeCodeModalBtn = document.getElementById('closeCodeModalBtn');
-      const levelCodeTextarea = document.getElementById('levelCodeTextarea');
+      const geminiSummaryBox = document.getElementById('geminiSummaryBox');
+      const geminiFileInput = document.getElementById('geminiFileInput');
       const codeModalStatus = document.getElementById('codeModalStatus');
-      const copyLevelCodeBtn = document.getElementById('copyLevelCodeBtn');
+      const downloadGeminiBtn = document.getElementById('downloadGeminiBtn');
       const importEditBtn = document.getElementById('importEditBtn');
       const importPlayBtn = document.getElementById('importPlayBtn');
 
@@ -2797,6 +3224,7 @@
         autoPlay: false,
         lagFreeMode: false,
         fadeEffectActive: false,
+        hitSoundMode: 'KICK', // 'KICK' | 'CUSTOM' | 'NONE'
 
         tiles: [],
         pivotIndex: 0,
@@ -2834,16 +3262,19 @@
 
         audioOffsetMs: 0,
         failReason: '',
-        shiftHeld: false,
-        ctrlHeld: false,
+        leftShiftHeld: false,
 
         editor: {
           isPlaytesting: false,
           playtestPaused: false,
           playtestPauseAudioTime: 0,
-          inputMode: 'KEYS', // 'KEYS' (QWEASDZXC) | 'ANGLE' (Relative Angle Textbox + Midspin)
+          inputMode: 'KEYS', // 'KEYS' (QWEASDZXC + TYVB/HJNM) | 'ANGLE' (Relative Angle Textbox + Midspin)
           title: 'Custom Level',
           baseBpm: 130,
+          songOffsetMs: 0,
+          customAudio: null, // { name, sampleRate, sampleCount, encodedText, buffer }
+          customHitAudio: null, // { name, sampleRate, sampleCount, encodedText, buffer }
+          isPreviewingAudio: false,
           steps: [
             { a: 0 }, { a: 0 }, { a: 0 }, { a: 0 }
           ],
@@ -2868,6 +3299,145 @@
       // =========================================================================
       // 5. CORE HELPERS, LEVEL LOADING, SETTINGS & EDITOR STATE
       // =========================================================================
+      function getActiveCustomAudioPayload() {
+        if (state.mode === 'EDITOR' && state.editor.customAudio && state.editor.customAudio.buffer) {
+          return {
+            buffer: state.editor.customAudio.buffer,
+            offsetMs: state.editor.songOffsetMs
+          };
+        }
+        return null;
+      }
+
+      function updateEditorAudioCardUI() {
+        const audio = state.editor.customAudio;
+        if (!audio) {
+          edAudioNameLabel.textContent = '🎵 No MP3 / OGG loaded';
+          edAudioNameLabel.title = 'No custom audio loaded';
+          edAudioMetaLabel.textContent = 'Upload .mp3 or .ogg • Converted to compact text for .gemini';
+          edClearAudioBtn.classList.add('hidden-ui');
+          edPreviewAudioBtn.classList.add('hidden-ui');
+          edPreviewAudioBtn.classList.remove('playing-preview');
+          edPreviewAudioBtn.textContent = '▶ Hear Converted';
+          return;
+        }
+        const durSec = Math.round((audio.sampleCount / Math.max(1, audio.sampleRate)) * 10) / 10;
+        const charK = Math.round((audio.encodedText.length / 1000) * 10) / 10;
+        edAudioNameLabel.textContent = `🎵 ${audio.name}`;
+        edAudioNameLabel.title = audio.name;
+        edAudioMetaLabel.textContent = `${durSec}s • ${audio.sampleRate}Hz ADPCM • ${charK}k chars`;
+        edClearAudioBtn.classList.remove('hidden-ui');
+        edPreviewAudioBtn.classList.remove('hidden-ui');
+        edPreviewAudioBtn.classList.toggle('playing-preview', state.editor.isPreviewingAudio);
+        edPreviewAudioBtn.textContent = state.editor.isPreviewingAudio ? '■ Stop Preview' : '▶ Hear Converted';
+      }
+
+      function updateEditorHitSoundUI() {
+        const hitAudio = state.editor.customHitAudio;
+        const hasCustomHit = Boolean(hitAudio && hitAudio.buffer);
+
+        if (!hasCustomHit && state.hitSoundMode === 'CUSTOM') {
+          state.hitSoundMode = 'KICK';
+        }
+
+        edHitModeKickBtn.classList.toggle('active', state.hitSoundMode === 'KICK');
+        edHitModeCustomBtn.classList.toggle('hidden-ui', !hasCustomHit);
+        edHitModeCustomBtn.classList.toggle('active', hasCustomHit && state.hitSoundMode === 'CUSTOM');
+        edHitModeNoneBtn.classList.toggle('active', state.hitSoundMode === 'NONE');
+        edClearHitAudioBtn.classList.toggle('hidden-ui', !hasCustomHit);
+
+        if (hasCustomHit) {
+          edHitAudioInputBox.value = hitAudio.name;
+          edHitAudioInputBox.title = `Loaded: ${hitAudio.name} (Click to replace)`;
+        } else {
+          edHitAudioInputBox.value = '';
+          edHitAudioInputBox.title = 'Click to select a custom hit sound file (.mp3, .ogg, .wav)';
+        }
+      }
+
+      async function loadCustomHitAudioFile(file) {
+        try {
+          edHitAudioInputBox.value = `Loading ${file.name}...`;
+          sound.ensureContext();
+          const arrayBuf = await file.arrayBuffer();
+          const rawDecoded = await sound.ctx.decodeAudioData(arrayBuf);
+          const { mono, sampleRate } = resampleAudioBufferToMono(rawDecoded);
+          // Cap hit sound clip to 3 seconds max so hit playback & .gemini export remain snappy
+          const maxSamples = Math.min(mono.length, sampleRate * 3);
+          const trimmedMono = mono.subarray(0, maxSamples);
+          const adpcmBytes = encodeImaAdpcm(trimmedMono);
+          const encodedText = packBytesToBase16384(adpcmBytes);
+
+          const restoredHit = buildCustomAudioFromEncoded({
+            name: file.name,
+            sampleRate,
+            sampleCount: trimmedMono.length,
+            data: encodedText
+          });
+
+          state.editor.customHitAudio = restoredHit;
+          state.hitSoundMode = 'CUSTOM';
+          updateEditorHitSoundUI();
+          sound.playCustomHitBuffer(restoredHit.buffer, 'PERFECT');
+          showEditorToast(`Hit audio loaded: ${file.name}`);
+        } catch (_) {
+          edHitAudioInputBox.value = '';
+          showEditorToast('Failed to decode hit audio');
+        }
+      }
+
+      async function convertAudioFileForEditor(file) {
+        try {
+          edAudioNameLabel.textContent = `⏳ Converting ${file.name}...`;
+          edAudioMetaLabel.textContent = 'Resampling & compressing to Base-16384 text...';
+          sound.ensureContext();
+          const arrayBuf = await file.arrayBuffer();
+          const rawDecoded = await sound.ctx.decodeAudioData(arrayBuf);
+          const { mono, sampleRate } = resampleAudioBufferToMono(rawDecoded);
+          const adpcmBytes = encodeImaAdpcm(mono);
+          const encodedText = packBytesToBase16384(adpcmBytes);
+
+          // Decode immediately from the converted text representation so the editor plays the exact converted audio
+          const restoredPayload = buildCustomAudioFromEncoded({
+            name: file.name,
+            sampleRate,
+            sampleCount: mono.length,
+            data: encodedText
+          });
+
+          state.editor.customAudio = restoredPayload;
+          state.editor.isPreviewingAudio = false;
+          updateEditorAudioCardUI();
+          showEditorToast(`Audio converted (${Math.round(encodedText.length / 1000)}k chars)`);
+        } catch (_) {
+          edAudioNameLabel.textContent = '⚠ Failed to decode audio';
+          edAudioMetaLabel.textContent = 'Please select a valid .mp3 or .ogg file.';
+        }
+      }
+
+      function buildCustomAudioFromEncoded(audioObj) {
+        if (!audioObj || typeof audioObj.data !== 'string' || !audioObj.sampleRate || !audioObj.sampleCount) {
+          return null;
+        }
+        sound.ensureContext();
+        const sampleCount = Math.max(1, Math.floor(Number(audioObj.sampleCount)));
+        const sampleRate = Math.max(3000, Math.min(48000, Math.floor(Number(audioObj.sampleRate))));
+        const expectedBytes = Math.ceil(sampleCount / 2);
+        const adpcmBytes = unpackBase16384ToBytes(audioObj.data, expectedBytes);
+        const pcmFloat = decodeImaAdpcm(adpcmBytes, sampleCount);
+
+        const audioBuffer = sound.ctx.createBuffer(1, sampleCount, sampleRate);
+        audioBuffer.copyToChannel(pcmFloat, 0);
+
+        return {
+          name: typeof audioObj.name === 'string' && audioObj.name ? audioObj.name : 'embedded_audio.ogg',
+          sampleRate,
+          sampleCount,
+          encodedText: audioObj.data,
+          buffer: audioBuffer
+        };
+      }
+
       function initStars(count = 95) {
         state.stars = [];
         for (let i = 0; i < count; i++) {
@@ -2957,7 +3527,7 @@
         worldSlider.value = String(state.worldIdx + 1);
         worldSliderValue.textContent = world.code === 'B'
           ? 'Bonus Stage'
-          : `World ${world.code} / 7`;
+          : `World ${world.code} / 8`;
         worldNamePreview.textContent = world.name;
 
         levelSlider.max = String(world.levels.length);
@@ -3000,7 +3570,7 @@
               for (let i = state.pivotIndex; i < state.tiles.length; i++) {
                 state.tiles[i].hitTime += pausedDelta;
               }
-              sound.scheduleBackingTrack(state.tiles, getCurrentWorld().theme, state.songStartAudioTime);
+              sound.scheduleBackingTrack(state.tiles, getCurrentWorld().theme, state.songStartAudioTime, getActiveCustomAudioPayload());
             }
           }
         }
@@ -3031,7 +3601,7 @@
         edPlaytestBtn.classList.toggle('hidden-ui', !isEditorMode);
         stopPlaytestBtn.classList.toggle('hidden-ui', !(isEditorMode && state.editor.isPlaytesting));
 
-        editorMetaBar.classList.toggle('hidden-ui', !isEditing);
+        editorLeftPanel.classList.toggle('hidden-ui', !isEditing);
         editorBottomDock.classList.toggle('hidden-ui', !isEditing);
         editorAnglePod.classList.toggle('hidden-ui', !(isEditing && state.editor.inputMode === 'ANGLE'));
         hudProgressWrap.classList.toggle('hidden-ui', isEditing);
@@ -3040,6 +3610,8 @@
         autoPlayBtn.classList.toggle('hidden-ui', isEditing);
 
         updateEditorPlayRemoteUI();
+        updateEditorAudioCardUI();
+        updateEditorHitSoundUI();
 
         if (!isEditing) {
           editorRightPanel.classList.add('hidden-ui');
@@ -3337,7 +3909,7 @@
         }
 
         const { minIdx, maxIdx, count } = getEditorSelectionRange();
-        hudWorldLabel.textContent = 'EDITOR • SHIFT+CLICK: SELECT • CTRL+Z UNDO • CTRL+C/X/V • CTRL+,/. • CTRL+L';
+        hudWorldLabel.textContent = 'EDITOR • L-SHIFT: 60°/30° DIAGONALS • CTRL+Z UNDO • CTRL+C/X/V';
         hudLevelTitle.textContent = state.editor.title || 'Custom Level';
         const activeBpm = selTile ? selTile.bpm : state.editor.baseBpm;
         hudBpm.textContent = `${formatBpmDisplay(activeBpm)} BPM`;
@@ -3365,12 +3937,15 @@
         setSettingsOpen(false);
         state.mode = 'EDITOR';
         state.editor.isPlaytesting = false;
+        state.editor.isPreviewingAudio = false;
         state.phase = 'READY';
         hideBanner();
 
         if (!preserveExisting || state.editor.steps.length === 0) {
           state.editor.title = 'Custom Level';
           state.editor.baseBpm = 130;
+          state.editor.songOffsetMs = 0;
+          state.editor.customAudio = null;
           state.editor.steps = [{ a: 0 }, { a: 0 }, { a: 0 }, { a: 0 }];
           state.editor.selectedIndex = 4;
           state.editor.selectionAnchor = 4;
@@ -3380,12 +3955,16 @@
 
         editorTitleInput.value = state.editor.title;
         editorBaseBpmInput.value = String(state.editor.baseBpm);
+        editorSongOffsetInput.value = String(state.editor.songOffsetMs);
 
         syncEditorModeVisibility();
         rebuildEditorTrack(true);
       }
 
       function exitLevelEditor() {
+        sound.stopMusic();
+        state.editor.isPreviewingAudio = false;
+        state.hitSoundMode = 'KICK';
         editorCodeModal.classList.add('hidden-ui');
         state.editor.isPlaytesting = false;
         loadLevel(state.worldIdx, state.levelIdx, false);
@@ -3688,11 +4267,10 @@
           delete step.holdRotations;
           delete step.holdTravelPct;
         } else {
-          delete step.midspin; // Holds use Launch + Land tiles rather than in-place midspins
+          delete step.midspin;
           step.hold = true;
           step.holdRotations = 0;
           step.holdTravelPct = 100;
-          // Neo Cosmos Holds require both an actual Launch tile and an actual Land tile
           if (idx === state.editor.steps.length) {
             state.editor.steps.push({ a: step.a });
           }
@@ -3731,11 +4309,14 @@
         rebuildEditorTrack(false);
       }
 
-      function exportEditorLevelCode() {
+      function exportEditorGeminiPayload() {
         const payload = {
-          v: 1,
+          format: 'ADOFAI-GEMINI',
+          v: 2,
           title: state.editor.title || 'Custom Level',
           bpm: state.editor.baseBpm,
+          songOffsetMs: Number(state.editor.songOffsetMs) || 0,
+          hitSoundMode: state.hitSoundMode,
           steps: state.editor.steps.map((s) => {
             const out = { a: s.a };
             if (s.midspin) out.midspin = true;
@@ -3756,14 +4337,56 @@
             return out;
           })
         };
+
+        if (state.editor.customAudio && state.editor.customAudio.encodedText) {
+          payload.audio = {
+            name: state.editor.customAudio.name,
+            codec: 'adpcm-b16384',
+            sampleRate: state.editor.customAudio.sampleRate,
+            sampleCount: state.editor.customAudio.sampleCount,
+            data: state.editor.customAudio.encodedText
+          };
+        }
+
+        if (state.editor.customHitAudio && state.editor.customHitAudio.encodedText) {
+          payload.hitAudio = {
+            name: state.editor.customHitAudio.name,
+            codec: 'adpcm-b16384',
+            sampleRate: state.editor.customHitAudio.sampleRate,
+            sampleCount: state.editor.customHitAudio.sampleCount,
+            data: state.editor.customHitAudio.encodedText
+          };
+        }
+
         return JSON.stringify(payload);
       }
 
-      function parseAndLoadImportedCode(rawText, startPlaytestAfter) {
+      function downloadGeminiFile() {
+        const serialized = exportEditorGeminiPayload();
+        const blob = new Blob([serialized], { type: 'application/json;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const safeBase = (state.editor.title || 'custom_level')
+          .toLowerCase()
+          .replace(/[^a-z0-9_-]+/g, '_')
+          .replace(/^_+|_+$/g, '') || 'custom_level';
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${safeBase}.gemini`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+        const sizeKb = Math.round((serialized.length / 1024) * 10) / 10;
+        codeModalStatus.textContent = `Exported ${safeBase}.gemini (${sizeKb} KB)!`;
+        codeModalStatus.style.color = '#4ade80';
+      }
+
+      function parseAndLoadGeminiContent(rawText, startPlaytestAfter) {
         try {
           const parsed = JSON.parse(rawText.trim());
           if (!parsed || !Array.isArray(parsed.steps) || parsed.steps.length === 0) {
-            codeModalStatus.textContent = 'Invalid code: missing steps array.';
+            codeModalStatus.textContent = 'Invalid .gemini file: missing steps array.';
             codeModalStatus.style.color = '#ff6b6b';
             return;
           }
@@ -3797,17 +4420,45 @@
             return cleanStep;
           });
 
+          let decodedCustomAudio = null;
+          if (parsed.audio && typeof parsed.audio.data === 'string' && parsed.audio.data.length > 0) {
+            decodedCustomAudio = buildCustomAudioFromEncoded(parsed.audio);
+          }
+
+          let decodedCustomHitAudio = null;
+          if (parsed.hitAudio && typeof parsed.hitAudio.data === 'string' && parsed.hitAudio.data.length > 0) {
+            decodedCustomHitAudio = buildCustomAudioFromEncoded(parsed.hitAudio);
+          }
+
+          sound.stopMusic();
           pushEditorUndoState();
           state.editor.title = typeof parsed.title === 'string' && parsed.title.trim()
-            ? parsed.title.trim().slice(0, 32)
+            ? parsed.title.trim().slice(0, 36)
             : 'Imported Level';
           state.editor.baseBpm = typeof parsed.bpm === 'number' && Number.isFinite(parsed.bpm) && parsed.bpm > 0
             ? parsed.bpm
             : 130;
+          state.editor.songOffsetMs = typeof parsed.songOffsetMs === 'number' && Number.isFinite(parsed.songOffsetMs)
+            ? parsed.songOffsetMs
+            : 0;
+          state.editor.customAudio = decodedCustomAudio;
+          state.editor.customHitAudio = decodedCustomHitAudio;
+          if (parsed.hitSoundMode === 'NONE') {
+            state.hitSoundMode = 'NONE';
+          } else if (parsed.hitSoundMode === 'CUSTOM' && decodedCustomHitAudio) {
+            state.hitSoundMode = 'CUSTOM';
+          } else {
+            state.hitSoundMode = 'KICK';
+          }
+          state.editor.isPreviewingAudio = false;
           state.editor.steps = importedSteps;
           setEditorSingleSelection(importedSteps.length);
+
           editorTitleInput.value = state.editor.title;
           editorBaseBpmInput.value = String(state.editor.baseBpm);
+          editorSongOffsetInput.value = String(state.editor.songOffsetMs);
+          updateEditorAudioCardUI();
+          updateEditorHitSoundUI();
           editorCodeModal.classList.add('hidden-ui');
           codeModalStatus.textContent = '';
 
@@ -3817,15 +4468,17 @@
             state.editor.isPlaytesting = false;
             syncEditorModeVisibility();
             rebuildEditorTrack(true);
+            showEditorToast(decodedCustomAudio ? 'Imported .gemini + audio' : 'Imported .gemini');
           }
         } catch (_) {
-          codeModalStatus.textContent = 'Invalid level code format. Check JSON syntax.';
+          codeModalStatus.textContent = 'Invalid .gemini file format.';
           codeModalStatus.style.color = '#ff6b6b';
         }
       }
 
       function startEditorPlaytest() {
         sound.stopMusic();
+        state.editor.isPreviewingAudio = false;
         state.mode = 'EDITOR';
         state.editor.isPlaytesting = true;
         state.editor.playtestPaused = false;
@@ -3895,7 +4548,7 @@
             for (let i = state.pivotIndex; i < state.tiles.length; i++) {
               state.tiles[i].hitTime += pausedDelta;
             }
-            sound.scheduleBackingTrack(state.tiles, getCurrentWorld().theme, state.songStartAudioTime);
+            sound.scheduleBackingTrack(state.tiles, getCurrentWorld().theme, state.songStartAudioTime, getActiveCustomAudioPayload());
           }
           hideBanner();
         }
@@ -3972,7 +4625,7 @@
 
         state.phase = 'COUNTDOWN';
         hideBanner();
-        sound.scheduleBackingTrack(state.tiles, world.theme, state.songStartAudioTime);
+        sound.scheduleBackingTrack(state.tiles, world.theme, state.songStartAudioTime, getActiveCustomAudioPayload());
         updateEditorPlayRemoteUI();
       }
 
@@ -4455,9 +5108,52 @@
         }
       }
 
+      function setLeftShiftHeld(held) {
+        const next = Boolean(held);
+        if (state.leftShiftHeld === next) return;
+        state.leftShiftHeld = next;
+        edShiftModeTag.textContent = next
+          ? 'L-SHIFT ACTIVE: 60° & 30°'
+          : 'Hold L-Shift: 60° / 30°';
+        edShiftModeTag.style.color = next ? '#ffd166' : '#2de2ff';
+        edKeymapTableBody.querySelectorAll('tr').forEach((tr) => {
+          tr.classList.toggle('keymap-row-active', next);
+        });
+      }
+
+      // Resolves Editor directional keycode to world angle in degrees (W/A/S/D, Q/E/Z/C 45°, T/Y/V/B 60° steep, H/J/N/M 30° shallow)
+      function getEditorDirectionAngleFromCode(code) {
+        switch (code) {
+          // Cardinal directions
+          case 'KeyD': return 0;
+          case 'KeyS': return 90;
+          case 'KeyA': return 180;
+          case 'KeyW': return 270;
+
+          // Default 45° diagonals
+          case 'KeyQ': return 225; // Top-Left 45° up-left
+          case 'KeyE': return 315; // Top-Right 45° up-right
+          case 'KeyC': return 45;  // Bottom-Right 45° down-right
+          case 'KeyZ': return 135; // Bottom-Left 45° down-left
+
+          // Steep 60° diagonals (closer to W / S)
+          case 'KeyT': return 240; // Top-Left 60° up-left (closer to W)
+          case 'KeyY': return 300; // Top-Right 60° up-right (closer to W)
+          case 'KeyB': return 60;  // Bottom-Right 60° down-right (closer to S)
+          case 'KeyV': return 120; // Bottom-Left 60° down-left (closer to S)
+
+          // Shallow 30° diagonals (closer to A / D)
+          case 'KeyH': return 210; // Top-Left 30° up-left (closer to A)
+          case 'KeyJ': return 330; // Top-Right 30° up-right (closer to D)
+          case 'KeyM': return 30;  // Bottom-Right 30° down-right (closer to D)
+          case 'KeyN': return 150; // Bottom-Left 30° down-left (closer to A)
+
+          default: return null;
+        }
+      }
+
       window.addEventListener('keydown', (e) => {
-        if (e.key === 'Shift') state.shiftHeld = true;
-        if (e.key === 'Control') state.ctrlHeld = true;
+        if (e.code === 'ShiftLeft') setLeftShiftHeld(true);
 
         // Ignore keyboard shortcuts when typing inside inputs or textareas
         const activeEl = document.activeElement;
@@ -4593,18 +5289,15 @@
             }
           }
 
-          // Cardinal directions (W, A, S, D)
-          if (code === 'KeyD') { e.preventDefault(); addEditorDirectionStep(0); return; }
-          if (code === 'KeyS') { e.preventDefault(); addEditorDirectionStep(90); return; }
-          if (code === 'KeyA') { e.preventDefault(); addEditorDirectionStep(180); return; }
-          if (code === 'KeyW') { e.preventDefault(); addEditorDirectionStep(270); return; }
-
-          // Diagonal directions (Q, E, Z, C): default 45°, Shift = 22.5°, Ctrl = 67.5°
-          const diagOffset = isShift ? 22.5 : (isCtrl ? 67.5 : 45);
-          if (code === 'KeyE') { e.preventDefault(); addEditorDirectionStep(360 - diagOffset); return; } // Up-Right
-          if (code === 'KeyC') { e.preventDefault(); addEditorDirectionStep(diagOffset); return; }       // Down-Right
-          if (code === 'KeyZ') { e.preventDefault(); addEditorDirectionStep(180 - diagOffset); return; } // Down-Left
-          if (code === 'KeyQ') { e.preventDefault(); addEditorDirectionStep(180 + diagOffset); return; } // Up-Left
+          // Directional track placement (Cardinal W/A/S/D, 45° Q/E/Z/C, 60° Steep T/Y/V/B, 30° Shallow H/J/N/M)
+          if (!isCtrl && !e.altKey) {
+            const dirDeg = getEditorDirectionAngleFromCode(code);
+            if (dirDeg !== null) {
+              e.preventDefault();
+              addEditorDirectionStep(dirDeg);
+              return;
+            }
+          }
           return;
         }
 
@@ -4636,14 +5329,12 @@
       });
 
       window.addEventListener('keyup', (e) => {
-        if (e.key === 'Shift') state.shiftHeld = false;
-        if (e.key === 'Control') state.ctrlHeld = false;
+        if (e.code === 'ShiftLeft') setLeftShiftHeld(false);
         handleGameplayRelease(e.code || e.key);
       });
 
       window.addEventListener('blur', () => {
-        state.shiftHeld = false;
-        state.ctrlHeld = false;
+        setLeftShiftHeld(false);
         state.heldKeys.clear();
       });
 
@@ -4879,6 +5570,127 @@
         state.editor.lastInputUndoGroup = '';
       });
 
+      editorSongOffsetInput.addEventListener('input', () => {
+        const val = parseFloat(editorSongOffsetInput.value);
+        if (Number.isFinite(val)) {
+          pushEditorUndoState('song_offset_edit');
+          state.editor.songOffsetMs = val;
+        }
+      });
+      editorSongOffsetInput.addEventListener('blur', () => {
+        state.editor.lastInputUndoGroup = '';
+      });
+
+      edUploadAudioBtn.addEventListener('click', () => {
+        edAudioFileInput.value = '';
+        edAudioFileInput.click();
+      });
+
+      edAudioFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) {
+          convertAudioFileForEditor(file);
+        }
+      });
+
+      edClearAudioBtn.addEventListener('click', () => {
+        sound.stopMusic();
+        state.editor.customAudio = null;
+        state.editor.isPreviewingAudio = false;
+        updateEditorAudioCardUI();
+        showEditorToast('Removed custom audio');
+      });
+
+      edPreviewAudioBtn.addEventListener('click', () => {
+        if (!state.editor.customAudio || !state.editor.customAudio.buffer) return;
+        if (state.editor.isPreviewingAudio) {
+          sound.stopPreviewAudio();
+          state.editor.isPreviewingAudio = false;
+          updateEditorAudioCardUI();
+        } else {
+          state.editor.isPreviewingAudio = true;
+          updateEditorAudioCardUI();
+          sound.playPreviewBuffer(state.editor.customAudio.buffer, () => {
+            state.editor.isPreviewingAudio = false;
+            updateEditorAudioCardUI();
+          });
+        }
+      });
+
+      edHitModeKickBtn.addEventListener('click', () => {
+        state.hitSoundMode = 'KICK';
+        updateEditorHitSoundUI();
+        sound.playKickNoise('PERFECT');
+      });
+
+      edHitModeCustomBtn.addEventListener('click', () => {
+        if (state.editor.customHitAudio && state.editor.customHitAudio.buffer) {
+          state.hitSoundMode = 'CUSTOM';
+          updateEditorHitSoundUI();
+          sound.playCustomHitBuffer(state.editor.customHitAudio.buffer, 'PERFECT');
+        }
+      });
+
+      edHitModeNoneBtn.addEventListener('click', () => {
+        state.hitSoundMode = 'NONE';
+        updateEditorHitSoundUI();
+      });
+
+      edHitAudioInputBox.addEventListener('click', () => {
+        edHitAudioFileInput.value = '';
+        edHitAudioFileInput.click();
+      });
+
+      edHitAudioInputBox.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        edHitAudioInputBox.style.borderColor = 'var(--accent-ice)';
+      });
+
+      edHitAudioInputBox.addEventListener('dragleave', () => {
+        edHitAudioInputBox.style.borderColor = '';
+      });
+
+      edHitAudioInputBox.addEventListener('drop', (e) => {
+        e.preventDefault();
+        edHitAudioInputBox.style.borderColor = '';
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) {
+          loadCustomHitAudioFile(file);
+        }
+      });
+
+      edHitAudioFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) {
+          loadCustomHitAudioFile(file);
+        }
+      });
+
+      edClearHitAudioBtn.addEventListener('click', () => {
+        state.editor.customHitAudio = null;
+        if (state.hitSoundMode === 'CUSTOM') {
+          state.hitSoundMode = 'KICK';
+        }
+        updateEditorHitSoundUI();
+        showEditorToast('Removed custom hit audio');
+      });
+
+      edTestHitSoundBtn.addEventListener('click', () => {
+        if (state.hitSoundMode === 'NONE') {
+          showEditorToast('Hit sound is set to None');
+          return;
+        }
+        if (
+          state.hitSoundMode === 'CUSTOM' &&
+          state.editor.customHitAudio &&
+          state.editor.customHitAudio.buffer
+        ) {
+          sound.playCustomHitBuffer(state.editor.customHitAudio.buffer, 'PERFECT');
+        } else {
+          sound.playKickNoise('PERFECT');
+        }
+      });
+
       edDeleteTileBtn.addEventListener('click', () => {
         deleteSelectedEditorTile();
       });
@@ -4914,22 +5726,14 @@
         } else if (e.key === 'Escape') {
           e.preventDefault();
           edRelAngleInput.blur();
-        } else if (
-          !e.ctrlKey && !e.metaKey && !e.altKey &&
-          ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'KeyZ', 'KeyC'].includes(e.code)
-        ) {
-          // Allow QWEASDZXC directional keys to function immediately even while in Angle Inputter mode
-          e.preventDefault();
-          edRelAngleInput.blur();
-          const diagOffset = e.shiftKey ? 22.5 : 45;
-          if (e.code === 'KeyD') addEditorDirectionStep(0);
-          else if (e.code === 'KeyS') addEditorDirectionStep(90);
-          else if (e.code === 'KeyA') addEditorDirectionStep(180);
-          else if (e.code === 'KeyW') addEditorDirectionStep(270);
-          else if (e.code === 'KeyE') addEditorDirectionStep(360 - diagOffset);
-          else if (e.code === 'KeyC') addEditorDirectionStep(diagOffset);
-          else if (e.code === 'KeyZ') addEditorDirectionStep(180 - diagOffset);
-          else if (e.code === 'KeyQ') addEditorDirectionStep(180 + diagOffset);
+        } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+          // Allow directional hotkeys (WASD, QEZX, TYVB, HJNM) to place tracks immediately
+          const dirDeg = getEditorDirectionAngleFromCode(e.code);
+          if (dirDeg !== null) {
+            e.preventDefault();
+            edRelAngleInput.blur();
+            addEditorDirectionStep(dirDeg);
+          }
         }
       });
 
@@ -5063,10 +5867,15 @@
         rebuildEditorTrack(false);
       });
 
-      // Export / Import Code Modal listeners
+      // Export / Import .gemini File Modal listeners
+      let pendingGeminiPlayAfterImport = false;
+
       edExportBtn.addEventListener('click', () => {
-        levelCodeTextarea.value = exportEditorLevelCode();
-        codeModalStatus.textContent = 'Ready to copy or paste level code.';
+        const audioInfo = state.editor.customAudio
+          ? `${state.editor.customAudio.name} (${Math.round(state.editor.customAudio.encodedText.length / 1000)}k chars)`
+          : 'None';
+        geminiSummaryBox.textContent = `Title: ${state.editor.title || 'Custom Level'} • Start BPM: ${formatBpmDisplay(state.editor.baseBpm)} • Offset: ${state.editor.songOffsetMs}ms • Tiles: ${state.editor.steps.length} • Audio: ${audioInfo}`;
+        codeModalStatus.textContent = 'Export downloads a .gemini file; Import loads any .gemini file.';
         codeModalStatus.style.color = '#ffd166';
         editorCodeModal.classList.remove('hidden-ui');
       });
@@ -5075,23 +5884,32 @@
         editorCodeModal.classList.add('hidden-ui');
       });
 
-      copyLevelCodeBtn.addEventListener('click', () => {
-        levelCodeTextarea.select();
-        try {
-          document.execCommand('copy');
-          codeModalStatus.textContent = 'Copied level code to clipboard!';
-          codeModalStatus.style.color = '#4ade80';
-        } catch (_) {
-          codeModalStatus.textContent = 'Selected code — press Ctrl+C / Cmd+C to copy.';
-        }
+      downloadGeminiBtn.addEventListener('click', () => {
+        downloadGeminiFile();
       });
 
       importEditBtn.addEventListener('click', () => {
-        parseAndLoadImportedCode(levelCodeTextarea.value, false);
+        pendingGeminiPlayAfterImport = false;
+        geminiFileInput.value = '';
+        geminiFileInput.click();
       });
 
       importPlayBtn.addEventListener('click', () => {
-        parseAndLoadImportedCode(levelCodeTextarea.value, true);
+        pendingGeminiPlayAfterImport = true;
+        geminiFileInput.value = '';
+        geminiFileInput.click();
+      });
+
+      geminiFileInput.addEventListener('change', async (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const text = await file.text();
+          parseAndLoadGeminiContent(text, pendingGeminiPlayAfterImport);
+        } catch (_) {
+          codeModalStatus.textContent = 'Could not read the selected .gemini file.';
+          codeModalStatus.style.color = '#ff6b6b';
+        }
       });
 
       edPlaytestBtn.addEventListener('click', (e) => {
@@ -5876,45 +6694,74 @@
           return;
         }
 
-        const diagOffset = state.shiftHeld ? 22.5 : (state.ctrlHeld ? 67.5 : 45);
-        const dirs = [
-          { label: 'D', deg: 0 },
-          { label: 'C', deg: diagOffset },
-          { label: 'S', deg: 90 },
-          { label: 'Z', deg: 180 - diagOffset },
-          { label: 'A', deg: 180 },
-          { label: 'Q', deg: 180 + diagOffset },
-          { label: 'W', deg: 270 },
-          { label: 'E', deg: 360 - diagOffset }
-        ];
+        // Holding Left Shift switches the 4 diagonal options from 45° (Q/E/Z/C) to Steep 60° (T/Y/V/B) and Shallow 30° (H/J/N/M)
+        const dirs = state.leftShiftHeld
+          ? [
+              { label: 'D', deg: 0, kind: 'cardinal' },
+              { label: 'M', deg: 30, kind: 'shallow' },
+              { label: 'B', deg: 60, kind: 'steep' },
+              { label: 'S', deg: 90, kind: 'cardinal' },
+              { label: 'V', deg: 120, kind: 'steep' },
+              { label: 'N', deg: 150, kind: 'shallow' },
+              { label: 'A', deg: 180, kind: 'cardinal' },
+              { label: 'H', deg: 210, kind: 'shallow' },
+              { label: 'T', deg: 240, kind: 'steep' },
+              { label: 'W', deg: 270, kind: 'cardinal' },
+              { label: 'Y', deg: 300, kind: 'steep' },
+              { label: 'J', deg: 330, kind: 'shallow' }
+            ]
+          : [
+              { label: 'D', deg: 0, kind: 'cardinal' },
+              { label: 'C', deg: 45, kind: 'default' },
+              { label: 'S', deg: 90, kind: 'cardinal' },
+              { label: 'Z', deg: 135, kind: 'default' },
+              { label: 'A', deg: 180, kind: 'cardinal' },
+              { label: 'Q', deg: 225, kind: 'default' },
+              { label: 'W', deg: 270, kind: 'cardinal' },
+              { label: 'E', deg: 315, kind: 'default' }
+            ];
 
         ctx.save();
-        ctx.font = '600 11px "JetBrains Mono", monospace';
+        ctx.font = '700 11px "JetBrains Mono", monospace';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
         for (const d of dirs) {
           const rad = (d.deg * Math.PI) / 180;
           const r1 = 24;
-          const r2 = 52;
+          const r2 = d.kind === 'steep' ? 58 : d.kind === 'shallow' ? 54 : 52;
           const x1 = tile.x + Math.cos(rad) * r1;
           const y1 = tile.y + Math.sin(rad) * r1;
           const x2 = tile.x + Math.cos(rad) * r2;
           const y2 = tile.y + Math.sin(rad) * r2;
 
-          ctx.strokeStyle = 'rgba(124, 232, 255, 0.32)';
-          ctx.lineWidth = 1.5;
+          const strokeCol = d.kind === 'steep'
+            ? 'rgba(255, 209, 102, 0.48)'
+            : d.kind === 'shallow'
+            ? 'rgba(196, 181, 253, 0.48)'
+            : 'rgba(124, 232, 255, 0.34)';
+          const textCol = d.kind === 'steep'
+            ? '#ffd166'
+            : d.kind === 'shallow'
+            ? '#c4b5fd'
+            : '#7ce8ff';
+
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = 1.6;
           ctx.beginPath();
           ctx.moveTo(x1, y1);
           ctx.lineTo(x2, y2);
           ctx.stroke();
 
-          ctx.fillStyle = 'rgba(10, 15, 32, 0.85)';
+          ctx.fillStyle = 'rgba(10, 15, 32, 0.9)';
           ctx.beginPath();
-          ctx.arc(x2, y2, 10, 0, TWO_PI);
+          ctx.arc(x2, y2, 10.5, 0, TWO_PI);
           ctx.fill();
+          ctx.strokeStyle = strokeCol;
+          ctx.lineWidth = 1;
+          ctx.stroke();
 
-          ctx.fillStyle = '#7ce8ff';
+          ctx.fillStyle = textCol;
           ctx.fillText(d.label, x2, y2 + 0.5);
         }
         ctx.restore();
