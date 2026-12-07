@@ -3233,6 +3233,7 @@
         holdLaunchTileIndex: -1,
         heldKeys: new Set(),
         songStartAudioTime: 0,
+        lastPivotHitAudioTime: 0,
         countdownText: '',
 
         // Overload heat system (early presses add heat; only spamming too many too quickly kills)
@@ -3567,6 +3568,7 @@
             if (sound.ctx) {
               const pausedDelta = Math.max(0, sound.ctx.currentTime - state.pauseStartedAudioTime);
               state.songStartAudioTime += pausedDelta;
+              state.lastPivotHitAudioTime += pausedDelta;
               for (let i = state.pivotIndex; i < state.tiles.length; i++) {
                 state.tiles[i].hitTime += pausedDelta;
               }
@@ -3637,6 +3639,7 @@
         state.isHolding = false;
         state.holdLaunchTileIndex = -1;
         state.heldKeys.clear();
+        state.lastPivotHitAudioTime = 0;
         state.countdownText = '';
         state.overloadHeat = 0;
         state.lastEarlyAudioTime = -999;
@@ -4493,6 +4496,7 @@
         state.isHolding = false;
         state.holdLaunchTileIndex = -1;
         state.heldKeys.clear();
+        state.lastPivotHitAudioTime = 0;
         state.countdownText = '';
         state.overloadHeat = 0;
         state.lastEarlyAudioTime = -999;
@@ -4545,6 +4549,7 @@
           if (sound.ctx) {
             const pausedDelta = Math.max(0, sound.ctx.currentTime - state.editor.playtestPauseAudioTime);
             state.songStartAudioTime += pausedDelta;
+            state.lastPivotHitAudioTime += pausedDelta;
             for (let i = state.pivotIndex; i < state.tiles.length; i++) {
               state.tiles[i].hitTime += pausedDelta;
             }
@@ -4617,6 +4622,7 @@
         const beatDur = 60 / Math.max(1, state.tiles[0].bpm);
         const startDelay = 4 * beatDur;
         state.songStartAudioTime = sound.ctx.currentTime + startDelay;
+        state.lastPivotHitAudioTime = state.songStartAudioTime;
 
         for (const tile of state.tiles) {
           tile.hitTime += state.songStartAudioTime;
@@ -4827,6 +4833,7 @@
         if (targetTile.hasFade) {
           state.fadeEffectActive = Boolean(targetTile.fadeState);
         }
+        state.lastPivotHitAudioTime = currentAudioTime;
         state.pivotIndex = nextIdx;
         state.activePlanet = state.activePlanet === 'FIRE' ? 'ICE' : 'FIRE';
 
@@ -4946,6 +4953,7 @@
         if (landTile.hasFade) {
           state.fadeEffectActive = Boolean(landTile.fadeState);
         }
+        state.lastPivotHitAudioTime = currentAudioTime;
         state.pivotIndex = landIdx;
         state.activePlanet = state.activePlanet === 'FIRE' ? 'ICE' : 'FIRE';
 
@@ -4987,6 +4995,7 @@
           state.fadeEffectActive = Boolean(targetTile.fadeState);
         }
         state.stats.perfect++;
+        state.lastPivotHitAudioTime = targetTile.hitTime;
         state.pivotIndex = nextIdx;
         state.activePlanet = state.activePlanet === 'FIRE' ? 'ICE' : 'FIRE';
 
@@ -5952,8 +5961,9 @@
         const endLauncherX = landTile.x - TILE_SPACING * uTargetX;
         const endLauncherY = landTile.y - TILE_SPACING * uTargetY;
 
-        const launcherX = launchTile.x + (endLauncherX - launchTile.x) * u;
-        const launcherY = launchTile.y + (endLauncherY - launchTile.y) * u;
+        const uLauncher = Math.max(0, Math.min(1, u));
+        const launcherX = launchTile.x + (endLauncherX - launchTile.x) * uLauncher;
+        const launcherY = launchTile.y + (endLauncherY - launchTile.y) * uLauncher;
 
         const theta = cw ? startAngle + sweepRad * u : startAngle - sweepRad * u;
         const nonLauncherX = launcherX + TILE_SPACING * Math.cos(theta);
@@ -5980,19 +5990,22 @@
         }
 
         const nextTile = state.tiles[state.pivotIndex + 1];
+        const isEditorPaused = state.mode === 'EDITOR' && state.editor.isPlaytesting && state.editor.playtestPaused;
+        const effectiveNow = isEditorPaused
+          ? state.editor.playtestPauseAudioTime
+          : (state.settingsOpen && (state.pausedFromPhase === 'COUNTDOWN' || state.pausedFromPhase === 'PLAYING'))
+          ? state.pauseStartedAudioTime
+          : sound.ctx
+          ? sound.ctx.currentTime
+          : 0;
+        const currentAudioTime = effectiveNow - state.audioOffsetMs / 1000;
 
-        // While holding across a Neo Cosmos Hold, trace the exact coupled trajectory to the Land tile
+        // While holding across a Neo Cosmos Hold, compute progress directly from the beat grid
+        // so early hits push the orbiting planet back and late hits push it ahead
         if (state.isHolding && pivotTile.isHoldLaunch && nextTile.isHoldLand && sound.ctx) {
-          const isEditorPaused = state.mode === 'EDITOR' && state.editor.isPlaytesting && state.editor.playtestPaused;
-          const effectiveNow = isEditorPaused
-            ? state.editor.playtestPauseAudioTime
-            : state.settingsOpen
-            ? state.pauseStartedAudioTime
-            : sound.ctx.currentTime;
-          const currentAudioTime = effectiveNow - state.audioOffsetMs / 1000;
           const totalHoldDur = Math.max(1e-5, nextTile.hitTime - pivotTile.hitTime);
-          const rawProgress = (currentAudioTime - pivotTile.hitTime) / totalHoldDur;
-          const u = Math.max(0, Math.min(1.15, state.autoPlay ? Math.min(1, rawProgress) : rawProgress));
+          const rawProgress = 1 + (currentAudioTime - nextTile.hitTime) / totalHoldDur;
+          const u = state.autoPlay ? Math.max(0, Math.min(1, rawProgress)) : rawProgress;
           const kin = computeHoldKinematics(pivotTile, nextTile, u);
           return {
             x: kin.nonLauncherX,
@@ -6014,14 +6027,10 @@
           };
         }
 
+        // True ADOFAI constant-angular-velocity orbit anchored to nextTile.hitTime:
+        // Hitting early pushes the newly orbiting planet back behind startAngle by the early angle;
+        // hitting late pushes it ahead past startAngle by the late angle.
         const omega = (Math.PI * Math.max(1e-6, nextTile.bpm)) / 60;
-        const isEditorPaused = state.mode === 'EDITOR' && state.editor.isPlaytesting && state.editor.playtestPaused;
-        const effectiveNow = isEditorPaused
-          ? state.editor.playtestPauseAudioTime
-          : (state.settingsOpen && (state.pausedFromPhase === 'COUNTDOWN' || state.pausedFromPhase === 'PLAYING'))
-          ? state.pauseStartedAudioTime
-          : sound.ctx.currentTime;
-        const currentAudioTime = effectiveNow - state.audioOffsetMs / 1000;
         const rawDelta = currentAudioTime - nextTile.hitTime;
         const timeUntilHit = state.autoPlay ? Math.min(0, rawDelta) : rawDelta;
         const angleOffset = timeUntilHit * omega;
