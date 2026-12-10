@@ -385,19 +385,45 @@
     /* Bottom-Right Strictness Setter (Above Auto Player) */
     #strictnessSelector {
       position: fixed;
-      bottom: 66px;
+      bottom: 70px;
       right: 22px;
-      z-index: 35;
+      z-index: 42;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      padding: 4px;
+      gap: 5px;
+      padding: 5px;
       border-radius: 999px;
       border: 1px solid var(--panel-border);
       background: var(--panel-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      pointer-events: auto;
+    }
+
+    .strict-opt-btn {
+      min-width: 72px;
+      min-height: 36px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+    }
+
+    .strict-opt-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
     }
 
     .strict-opt-btn {
@@ -496,16 +522,19 @@
 
     @media (max-width: 720px) {
       #bottomBar {
-        bottom: 108px;
+        bottom: 118px;
       }
       #strictnessSelector {
-        bottom: 58px;
+        bottom: 62px;
         right: 14px;
-        padding: 3px;
+        gap: 4px;
+        padding: 4px;
       }
       .strict-opt-btn {
-        padding: 4px 8px;
-        font-size: 0.72rem;
+        min-width: 62px;
+        min-height: 34px;
+        padding: 8px 12px;
+        font-size: 0.78rem;
       }
       #autoPlayBtn {
         bottom: 14px;
@@ -888,6 +917,111 @@
       color: var(--accent-gold);
     }
 
+    /* Compact Layer System Card inside Editor Left Panel */
+    .layer-card {
+      padding: 8px 9px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .layer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #dce4f7;
+    }
+
+    .layer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      max-height: 128px;
+      overflow-y: auto;
+    }
+
+    .layer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 5px 8px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(8, 11, 24, 0.65);
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      cursor: pointer;
+      transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+    }
+
+    .layer-row:hover {
+      border-color: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+
+    .layer-row.active {
+      border-color: rgba(45, 226, 255, 0.65);
+      background: rgba(45, 226, 255, 0.16);
+      color: #ffffff;
+    }
+
+    .layer-row-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .layer-count-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.65rem;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--accent-gold);
+    }
+
+    .layer-row-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .layer-mini-btn {
+      width: 21px;
+      height: 21px;
+      border-radius: 5px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #dce4f7;
+      font-size: 0.68rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .layer-mini-btn:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .layer-mini-btn.hidden-layer {
+      opacity: 0.45;
+      color: #ff7b72;
+    }
+
     /* Directional Keymap Reference Table inside Editor Display Menu */
     .keymap-card {
       padding: 8px 9px;
@@ -974,35 +1108,71 @@
 
     .bookmark-bar {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+      flex-direction: column;
+      gap: 8px;
       padding-bottom: 10px;
       margin-bottom: 12px;
       border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .bookmark-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
     }
 
     .bookmark-tabs {
       display: flex;
       align-items: center;
       gap: 5px;
-      flex-wrap: wrap;
+      overflow-x: auto;
+      flex: 1;
+      padding-bottom: 2px;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      scroll-behavior: smooth;
+    }
+
+    .bookmark-tabs::-webkit-scrollbar {
+      display: none;
     }
 
     .bookmark-tab {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 10px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: rgba(255, 255, 255, 0.06);
       color: var(--text-muted);
       font-family: 'Outfit', sans-serif;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 600;
-      cursor: pointer;
+      cursor: grab;
+      white-space: nowrap;
+      flex-shrink: 0;
       transition: all 0.15s ease;
+    }
+
+    .bookmark-tab:active {
+      cursor: grabbing;
+    }
+
+    .bookmark-tab.drag-over {
+      border-color: var(--accent-gold);
+      box-shadow: 0 0 10px rgba(255, 209, 102, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .bookmark-tab .prio-rank {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.64rem;
+      padding: 0 4px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--accent-gold);
     }
 
     .bookmark-tab.active {
@@ -1010,6 +1180,44 @@
       border-color: rgba(45, 226, 255, 0.65);
       color: #ffffff;
       box-shadow: 0 0 12px rgba(45, 226, 255, 0.25);
+    }
+
+    .priority-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .priority-slider-row input[type="range"] {
+      flex: 1;
+      height: 5px;
+      accent-color: #2de2ff;
+      cursor: pointer;
+    }
+
+    .prio-nudge-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      color: #dce4f7;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .prio-nudge-btn:hover {
+      background: rgba(45, 226, 255, 0.22);
+      border-color: rgba(45, 226, 255, 0.55);
+      color: #ffffff;
     }
 
     .bookmark-delete-x {
@@ -1414,15 +1622,15 @@
     <div class="left-grid-3">
       <div class="left-field">
         <label for="editorBaseBpmInput"><span>Start BPM</span></label>
-        <input type="number" id="editorBaseBpmInput" class="left-panel-input" value="130" step="any" />
+        <input type="text" inputmode="decimal" id="editorBaseBpmInput" class="left-panel-input" value="130" />
       </div>
       <div class="left-field">
         <label for="editorSongOffsetInput"><span>Offset (ms)</span></label>
-        <input type="number" id="editorSongOffsetInput" class="left-panel-input" value="0" step="any" title="Audio start offset in milliseconds relative to Tile 0" />
+        <input type="text" inputmode="decimal" id="editorSongOffsetInput" class="left-panel-input" value="0" title="Audio start offset in milliseconds relative to Tile 0" />
       </div>
       <div class="left-field">
         <label for="editorStartZoomInput"><span>Zoom (%)</span></label>
-        <input type="number" id="editorStartZoomInput" class="left-panel-input" value="100" min="25" max="400" step="5" title="Starting camera zoom percentage (100% = default)" />
+        <input type="text" inputmode="decimal" id="editorStartZoomInput" class="left-panel-input" value="100" title="Starting camera zoom percentage (100% = default)" />
       </div>
     </div>
 
@@ -1473,6 +1681,15 @@
         </div>
         <input type="file" id="edHitAudioFileInput" accept=".mp3,.ogg,.wav,audio/*" class="hidden-ui" />
       </div>
+    </div>
+
+    <!-- Track Layers Card (Z-Order & Visibility) -->
+    <div class="layer-card" id="edLayersCard">
+      <div class="layer-header">
+        <span>🗂 Track Layers (Z-Order)</span>
+        <button type="button" class="mini-ed-btn" id="edAddLayerBtn" style="flex:0 0 auto; padding:3px 8px; font-size:0.7rem;">+ Layer</button>
+      </div>
+      <div class="layer-list" id="edLayersList"></div>
     </div>
 
     <!-- Diagonal Direction Keymap Display Menu -->
@@ -1621,11 +1838,20 @@
   <!-- Editor Right Inspector Panel (Bookmarks for Speed, Twirl, Fade, Hold, Planets 2-4, Zoom + X Delete) -->
   <aside id="editorRightPanel" class="hidden-ui" aria-label="Tile Modifier Inspector">
     <div class="bookmark-bar">
-      <div class="bookmark-tabs" id="editorBookmarkTabs"></div>
-      <button type="button" class="bookmark-delete-x" id="deleteBookmarkBtn" title="Remove selected modifier from this tile">✕</button>
+      <div class="bookmark-top-row">
+        <div class="bookmark-tabs" id="editorBookmarkTabs"></div>
+        <button type="button" class="bookmark-delete-x" id="deleteBookmarkBtn" title="Remove selected modifier from this tile">✕</button>
+      </div>
+      <div class="priority-slider-row" id="bookmarkPriorityBar">
+        <button type="button" class="prio-nudge-btn" id="prioMoveLeftBtn" title="Move Left (Evaluated Earlier)">◀</button>
+        <span style="font-family:'JetBrains Mono',monospace; font-size:0.64rem; color:#ffd166;">1st</span>
+        <input type="range" id="bookmarkPrioritySlider" min="0" max="0" step="1" value="0" title="Scroll through tile events (Left = Evaluated 1st, Right = Evaluated Last)" />
+        <span style="font-family:'JetBrains Mono',monospace; font-size:0.64rem;">Last</span>
+        <button type="button" class="prio-nudge-btn" id="prioMoveRightBtn" title="Move Right (Evaluated Later)">▶</button>
+      </div>
     </div>
 
-    <!-- Speed Change Controls (Mutually Exclusive Set BPM / Multiplier Tabs) -->
+    <!-- Speed Change Controls (Mutually Exclusive Set BPM / Multiplier Tabs + Stackable Speeds) -->
     <div id="speedInspectorBody" class="hidden-ui">
       <div class="speed-mode-tabs">
         <button type="button" class="speed-mode-tab active" id="tabSetBpm">Set BPM</button>
@@ -1635,33 +1861,37 @@
       <div id="panelSetBpm" class="inspector-field">
         <label for="inputSetBpm">
           <span>Target BPM</span>
-          <span style="color: var(--accent-gold);">Unlimited</span>
+          <span id="evalSetBpmHint" style="color: var(--accent-gold);">Math: + - * / ^</span>
         </label>
-        <input type="number" id="inputSetBpm" class="inspector-number-input" step="any" value="160" />
+        <input type="text" inputmode="decimal" id="inputSetBpm" class="inspector-number-input" value="160" placeholder="e.g. 160 or 120+40" />
       </div>
 
       <div id="panelMultiplier" class="inspector-field hidden-ui">
         <label for="inputMultiplier">
           <span>BPM Multiplier</span>
-          <span style="color: var(--accent-ice);">Unlimited ×</span>
+          <span id="evalMultiplierHint" style="color: var(--accent-ice);">Math: + - * / ^</span>
         </label>
-        <input type="number" id="inputMultiplier" class="inspector-number-input" step="any" value="1.5" />
+        <input type="text" inputmode="decimal" id="inputMultiplier" class="inspector-number-input" value="1.5" placeholder="e.g. 1.5 or 2^(1/2)" />
       </div>
 
       <div class="speed-preview-pill">
         <span id="speedIncomingLabel">In: 130 BPM</span>
         <span id="speedOutgoingBadge" style="font-weight:700;">🐇 160 BPM</span>
       </div>
+
+      <button type="button" class="mini-ed-btn" id="addStackedSpeedBtn" style="width:100%; margin-top:8px; border-color:rgba(255,209,102,0.45); color:#ffd166;">
+        + Stack Another Speed Change on Tile
+      </button>
     </div>
 
     <!-- Twirl Inspector (Non-customizable) -->
     <div id="twirlInspectorBody" class="hidden-ui">
       <div style="font-size: 0.82rem; color: #dce4f7; line-height: 1.45; margin-bottom: 8px;">
-        Reverses planet rotation direction (<strong>CW ↔ CCW</strong>) upon landing.
+        Reverses planet rotation direction (<strong>CW ↔ CCW</strong>) upon landing. Red if new angle &lt; 180°, else Blue.
       </div>
       <div class="speed-preview-pill">
         <span>Outgoing Angle:</span>
-        <span id="twirlPreviewBadge" style="font-weight:700; color:#2b95ff;">🌀 Blue Swirl (180°)</span>
+        <span id="twirlPreviewBadge" style="font-weight:700; color:#2de2ff;">🌀 Blue Swirl (180°)</span>
       </div>
     </div>
 
@@ -1733,9 +1963,9 @@
       <div class="inspector-field">
         <label for="inputZoomPct">
           <span>Camera Zoom (%)</span>
-          <span style="color: var(--accent-gold);">25% – 400%</span>
+          <span id="evalZoomHint" style="color: var(--accent-gold);">Math: + - * / ^</span>
         </label>
-        <input type="number" id="inputZoomPct" class="inspector-number-input" step="5" min="25" max="400" value="125" />
+        <input type="text" inputmode="decimal" id="inputZoomPct" class="inspector-number-input" value="125" placeholder="e.g. 125 or 100*1.5" />
       </div>
       <div class="zoom-preset-row">
         <button type="button" class="planet-preset-btn" data-zoompct="75">75%</button>
@@ -1769,7 +1999,7 @@
         <button type="button" id="edBackToKeysBtn" title="Switch back to QWEASDZXC keys">⌨ Keys</button>
       </div>
       <div class="angle-input-row">
-        <input type="number" id="edRelAngleInput" step="any" value="90" placeholder="Angle °" title="Relative turn angle in degrees (Press Enter to place tile)" />
+        <input type="text" inputmode="decimal" id="edRelAngleInput" value="90" placeholder="Angle ° (e.g. 360/3)" title="Relative turn angle or math expression (e.g. 90, 360/3, 45+15, 2^6)" />
         <button type="button" class="ed-tool-btn" id="edPlaceAngleBtn" style="padding: 7px 10px;" title="Place Tile at Relative Angle (Enter)">↵ Add</button>
       </div>
       <div id="edAngleReadout">↻ CW • 90° (0.5b)</div>
@@ -1847,9 +2077,9 @@
 
   <!-- Bottom-Right Strictness Setter (Above Auto Player) -->
   <div id="strictnessSelector" role="group" aria-label="Judgment Strictness">
-    <button type="button" class="strict-opt-btn" data-strict="LENIENT" title="Lenient (Hit window stops scaling past 220 BPM)">Lenient</button>
-    <button type="button" class="strict-opt-btn active" data-strict="NORMAL" title="Normal (Hit window stops scaling past 310 BPM)">Normal</button>
-    <button type="button" class="strict-opt-btn" data-strict="STRICT" title="Strict (Hit window stops scaling past 500 BPM)">Strict</button>
+    <button type="button" class="strict-opt-btn" data-strict="LENIENT" title="Lenient (Locks past 220 BPM: 90.91 ms hit / 45.45 ms Perfect)">Lenient</button>
+    <button type="button" class="strict-opt-btn active" data-strict="NORMAL" title="Normal (Locks past 310 BPM: 64.52 ms hit / 32.26 ms Perfect)">Normal</button>
+    <button type="button" class="strict-opt-btn" data-strict="STRICT" title="Strict (Locks past 500 BPM: 40.00 ms hit / 400 BPM: 25.00 ms Perfect)">Strict</button>
   </div>
 
   <!-- Bottom-Right Auto Player Toggle -->
@@ -3031,10 +3261,11 @@
       const MAX_TRAIL = 26;
 
       // Judgment Strictness Modes (Caps BPM hit-window scaling at specific thresholds)
+      // Outer hit window = 60° (1/3 beat = 20 / BPM sec); Perfect window = 30° (1/6 beat = 10 / BPM sec)
       const STRICTNESS_MODES = {
-        LENIENT: { label: 'Lenient', bpmCap: 220 },
-        NORMAL: { label: 'Normal', bpmCap: 310 },
-        STRICT: { label: 'Strict', bpmCap: 500 }
+        LENIENT: { label: 'Lenient', bpmCap: 220, perfectBpmCap: 220 },
+        NORMAL: { label: 'Normal', bpmCap: 310, perfectBpmCap: 310 },
+        STRICT: { label: 'Strict', bpmCap: 500, perfectBpmCap: 400 }
       };
 
       const state = {
@@ -3103,7 +3334,7 @@
           ],
           selectedTileIdx: 1,
           selectionEndIdx: 1,
-          activeBookmark: null, // 'SPEED' | 'TWIRL' | 'FADE' | 'HOLD' | 'PLANETS' | 'ZOOM' | null
+          activeEventId: null, // Unique ID of the selected event item in step.events
           inputMode: 'KEYS', // 'KEYS' | 'ANGLE'
           customRelAngle: 90,
           shiftHeld: false,
@@ -3115,6 +3346,10 @@
           dragStartY: 0,
           dragOriginPanX: 0,
           dragOriginPanY: 0,
+          layers: [
+            { id: 0, name: 'Layer 1', visible: true }
+          ],
+          activeLayer: 0,
           undoStack: [],
           clipboard: []
         }
@@ -3185,8 +3420,16 @@
       const edClearHitAudioBtn = document.getElementById('edClearHitAudioBtn');
       const edTestHitSoundBtn = document.getElementById('edTestHitSoundBtn');
 
+      // Layer System Controls
+      const edAddLayerBtn = document.getElementById('edAddLayerBtn');
+      const edLayersList = document.getElementById('edLayersList');
+
       const editorRightPanel = document.getElementById('editorRightPanel');
       const editorBookmarkTabs = document.getElementById('editorBookmarkTabs');
+      const bookmarkPriorityBar = document.getElementById('bookmarkPriorityBar');
+      const bookmarkPrioritySlider = document.getElementById('bookmarkPrioritySlider');
+      const prioMoveLeftBtn = document.getElementById('prioMoveLeftBtn');
+      const prioMoveRightBtn = document.getElementById('prioMoveRightBtn');
       const deleteBookmarkBtn = document.getElementById('deleteBookmarkBtn');
       const speedInspectorBody = document.getElementById('speedInspectorBody');
       const twirlInspectorBody = document.getElementById('twirlInspectorBody');
@@ -3201,8 +3444,11 @@
       const panelMultiplier = document.getElementById('panelMultiplier');
       const inputSetBpm = document.getElementById('inputSetBpm');
       const inputMultiplier = document.getElementById('inputMultiplier');
+      const evalSetBpmHint = document.getElementById('evalSetBpmHint');
+      const evalMultiplierHint = document.getElementById('evalMultiplierHint');
       const speedIncomingLabel = document.getElementById('speedIncomingLabel');
       const speedOutgoingBadge = document.getElementById('speedOutgoingBadge');
+      const addStackedSpeedBtn = document.getElementById('addStackedSpeedBtn');
       const twirlPreviewBadge = document.getElementById('twirlPreviewBadge');
       const tabFadeOn = document.getElementById('tabFadeOn');
       const tabFadeOff = document.getElementById('tabFadeOff');
@@ -3216,6 +3462,7 @@
       const planetsPreviewBadge = document.getElementById('planetsPreviewBadge');
       const planetPresetBtns = document.querySelectorAll('.planet-preset-btn[data-pcount]');
       const inputZoomPct = document.getElementById('inputZoomPct');
+      const evalZoomHint = document.getElementById('evalZoomHint');
       const zoomPreviewBadge = document.getElementById('zoomPreviewBadge');
       const zoomPresetBtns = document.querySelectorAll('.planet-preset-btn[data-zoompct]');
 
@@ -3301,6 +3548,234 @@
       // =========================================================================
       function normalizeDeg(deg) {
         return ((deg % 360) + 360) % 360;
+      }
+
+      /**
+       * Safe Recursive-Descent Math Expression Evaluator
+       * Supports +, -, *, /, %, ^ / ** (power), parentheses, unary signs, and basic math helpers.
+       */
+      function evaluateMathExpr(raw) {
+        if (typeof raw === 'number') return Number.isFinite(raw) ? raw : NaN;
+        if (typeof raw !== 'string') return NaN;
+        const cleaned = raw
+          .trim()
+          .replace(/×/g, '*')
+          .replace(/÷/g, '/')
+          .replace(/−/g, '-')
+          .replace(/\*\*/g, '^');
+        if (!cleaned) return NaN;
+
+        let pos = 0;
+        const len = cleaned.length;
+
+        const skipWs = () => {
+          while (pos < len && /\s/.test(cleaned[pos])) pos++;
+        };
+
+        const parseExpr = () => {
+          let val = parseTerm();
+          while (true) {
+            skipWs();
+            if (pos < len && (cleaned[pos] === '+' || cleaned[pos] === '-')) {
+              const op = cleaned[pos++];
+              const rhs = parseTerm();
+              val = op === '+' ? val + rhs : val - rhs;
+            } else {
+              break;
+            }
+          }
+          return val;
+        };
+
+        const parseTerm = () => {
+          let val = parsePower();
+          while (true) {
+            skipWs();
+            if (pos < len && (cleaned[pos] === '*' || cleaned[pos] === '/' || cleaned[pos] === '%')) {
+              const op = cleaned[pos++];
+              const rhs = parsePower();
+              if (op === '*') val *= rhs;
+              else if (op === '/') val = rhs === 0 ? NaN : val / rhs;
+              else val = rhs === 0 ? NaN : val % rhs;
+            } else {
+              break;
+            }
+          }
+          return val;
+        };
+
+        const parsePower = () => {
+          const base = parseUnary();
+          skipWs();
+          if (pos < len && cleaned[pos] === '^') {
+            pos++;
+            const exp = parsePower(); // Right-associative a^b^c
+            return Math.pow(base, exp);
+          }
+          return base;
+        };
+
+        const parseUnary = () => {
+          skipWs();
+          if (pos < len && cleaned[pos] === '+') {
+            pos++;
+            return parseUnary();
+          }
+          if (pos < len && cleaned[pos] === '-') {
+            pos++;
+            return -parseUnary();
+          }
+          return parsePrimary();
+        };
+
+        const parsePrimary = () => {
+          skipWs();
+          if (pos >= len) return NaN;
+
+          if (cleaned[pos] === '(') {
+            pos++;
+            const inner = parseExpr();
+            skipWs();
+            if (pos >= len || cleaned[pos] !== ')') return NaN;
+            pos++;
+            return inner;
+          }
+
+          // Number literal
+          const numMatch = cleaned.slice(pos).match(/^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/);
+          if (numMatch) {
+            pos += numMatch[0].length;
+            return parseFloat(numMatch[0]);
+          }
+
+          // Identifier (pi, e, sqrt, sin, cos, tan, abs, round, floor, ceil)
+          const idMatch = cleaned.slice(pos).match(/^[a-zA-Z_]+/);
+          if (idMatch) {
+            const name = idMatch[0].toLowerCase();
+            pos += idMatch[0].length;
+            if (name === 'pi') return Math.PI;
+            if (name === 'e') return Math.E;
+            skipWs();
+            if (pos < len && cleaned[pos] === '(') {
+              pos++;
+              const arg = parseExpr();
+              skipWs();
+              if (pos >= len || cleaned[pos] !== ')') return NaN;
+              pos++;
+              if (name === 'sqrt') return Math.sqrt(arg);
+              if (name === 'sin') return Math.sin(arg);
+              if (name === 'cos') return Math.cos(arg);
+              if (name === 'tan') return Math.tan(arg);
+              if (name === 'abs') return Math.abs(arg);
+              if (name === 'round') return Math.round(arg);
+              if (name === 'floor') return Math.floor(arg);
+              if (name === 'ceil') return Math.ceil(arg);
+            }
+          }
+
+          return NaN;
+        };
+
+        const result = parseExpr();
+        skipWs();
+        if (pos !== len || !Number.isFinite(result)) return NaN;
+        return result;
+      }
+
+      let nextEventUid = 1;
+      function makeEventId() {
+        return `ev_${nextEventUid++}_${Math.random().toString(36).slice(2, 6)}`;
+      }
+
+      /**
+       * Ensures every step has an ordered `events` priority array (index 0 = leftmost = highest priority).
+       * Migrates legacy single-property fields seamlessly without touching Hold behavior.
+       */
+      function ensureStepEvents(step) {
+        if (!step) return [];
+        if (Array.isArray(step.events)) {
+          for (const ev of step.events) {
+            if (!ev.id) ev.id = makeEventId();
+          }
+          return step.events;
+        }
+        const evs = [];
+        if (typeof step.bpm === 'number' && Number.isFinite(step.bpm) && step.bpm > 0) {
+          evs.push({ id: makeEventId(), type: 'SPEED', mode: 'BPM', value: step.bpm, expr: String(step.bpm) });
+        } else if (typeof step.bpmSet === 'number' && Number.isFinite(step.bpmSet) && step.bpmSet > 0) {
+          evs.push({ id: makeEventId(), type: 'SPEED', mode: 'BPM', value: step.bpmSet, expr: String(step.bpmSet) });
+        } else if (typeof step.speedMult === 'number' && Number.isFinite(step.speedMult) && step.speedMult > 0) {
+          evs.push({ id: makeEventId(), type: 'SPEED', mode: 'MULT', value: step.speedMult, expr: String(step.speedMult) });
+        } else if (typeof step.bpmMult === 'number' && Number.isFinite(step.bpmMult) && step.bpmMult > 0) {
+          evs.push({ id: makeEventId(), type: 'SPEED', mode: 'MULT', value: step.bpmMult, expr: String(step.bpmMult) });
+        }
+        if (step.twirl) {
+          evs.push({ id: makeEventId(), type: 'TWIRL' });
+        }
+        if (step.fade === 'ON' || step.fade === 'OFF' || typeof step.fade === 'boolean') {
+          evs.push({ id: makeEventId(), type: 'FADE', action: step.fade === false || step.fade === 'OFF' ? 'OFF' : 'ON' });
+        }
+        if (step.hold) {
+          evs.push({
+            id: makeEventId(),
+            type: 'HOLD',
+            holdRotations: Math.max(0, Math.round(Number(step.holdRotations) || 0)),
+            holdTravelPct: step.holdTravelPct !== undefined ? Number(step.holdTravelPct) : 100
+          });
+        }
+        if (typeof step.planets === 'number' && step.planets >= 2 && step.planets <= 4) {
+          evs.push({ id: makeEventId(), type: 'PLANETS', count: Math.round(step.planets) });
+        }
+        if (typeof step.zoomPct === 'number' && step.zoomPct > 0) {
+          evs.push({ id: makeEventId(), type: 'ZOOM', zoomPct: step.zoomPct, expr: String(step.zoomPct) });
+        }
+        step.events = evs;
+        return evs;
+      }
+
+      function syncStepLegacyFieldsFromEvents(step) {
+        if (!step) return;
+        const evs = ensureStepEvents(step);
+        delete step.bpm;
+        delete step.bpmSet;
+        delete step.speedMult;
+        delete step.bpmMult;
+        delete step.twirl;
+        delete step.fade;
+        delete step.planets;
+        delete step.zoomPct;
+        delete step.hold;
+        delete step.holdRotations;
+        delete step.holdTravelPct;
+
+        // Evaluation order: index 0 (leftmost) = evaluated 1st, index N-1 (rightmost) = evaluated last
+        const speedEvs = evs.filter((e) => e.type === 'SPEED');
+        if (speedEvs.length > 0) {
+          const finalSpeed = speedEvs[speedEvs.length - 1];
+          if (finalSpeed.mode === 'BPM') step.bpm = finalSpeed.value;
+          else step.speedMult = finalSpeed.value;
+        }
+        if (evs.some((e) => e.type === 'TWIRL')) {
+          step.twirl = true;
+        }
+        const topFade = evs.find((e) => e.type === 'FADE');
+        if (topFade) {
+          step.fade = topFade.action;
+        }
+        const topPlanets = evs.find((e) => e.type === 'PLANETS');
+        if (topPlanets) {
+          step.planets = topPlanets.count;
+        }
+        const topZoom = evs.find((e) => e.type === 'ZOOM');
+        if (topZoom) {
+          step.zoomPct = topZoom.zoomPct;
+        }
+        const topHold = evs.find((e) => e.type === 'HOLD');
+        if (topHold) {
+          step.hold = true;
+          step.holdRotations = Math.max(0, Math.round(Number(topHold.holdRotations) || 0));
+          step.holdTravelPct = topHold.holdTravelPct !== undefined ? Number(topHold.holdTravelPct) : 100;
+        }
       }
 
       function getCurrentWorld() {
@@ -3415,6 +3890,7 @@
           holdTravelPct: 100,
           holdPartnerIndex: -1,
           holdAngleDeg: 0,
+          layer: typeof firstStep.layer === 'number' ? firstStep.layer : 0,
           beatDuration: (firstTravel / 180) * (60 / Math.max(1e-6, bpm)),
           hit: true
         });
@@ -3491,14 +3967,16 @@
           const stepBpm = prevTile.bpm;
           const beatDuration = (travelDeg / 180) * (60 / Math.max(1e-6, stepBpm));
 
-          // A step with hold:true makes THIS tile (index = i + 1) a Hold Launch tile paired with next tile (i + 2)
-          const canLaunchHold = Boolean(step.hold) && !isMidspin && !isHoldLand && !isLastTile;
+          // Landing on a hold does NOT count as a hold for hold stacking (a Hold Land tile can also launch a Hold!)
+          const canLaunchHold = Boolean(step.hold) && !isMidspin && !isLastTile;
           const stepHoldRotations = canLaunchHold ? Math.max(0, Math.round(Number(step.holdRotations) || 0)) : holdRotations;
           const stepHoldTravelPct = canLaunchHold
             ? (typeof step.holdTravelPct === 'number' && Number.isFinite(step.holdTravelPct)
               ? Math.max(0, step.holdTravelPct)
               : 100)
             : holdTravelPct;
+
+          const stepEvents = ensureStepEvents(step);
 
           // Modifiers applied upon landing on this tile (affecting the NEXT step i + 1 -> i + 2)
           const hasTwirl = !isLastTile && Boolean(step.twirl);
@@ -3515,12 +3993,26 @@
           if (!isLastTile && step.zoomPct !== undefined) {
             zoomPct = Math.max(25, Math.min(400, Number(step.zoomPct) || 100));
           }
-
+          // Evaluate stackable SPEED events left-to-right (index 0 first -> index N-1 last)
           let speedChange = false;
           let speedMode = null;
           let speedVal = null;
           if (!isLastTile) {
-            if (typeof step.bpm === 'number' && Number.isFinite(step.bpm) && step.bpm > 0) {
+            const speedEvents = stepEvents.filter((ev) => ev.type === 'SPEED');
+            if (speedEvents.length > 0) {
+              for (let seIdx = 0; seIdx < speedEvents.length; seIdx++) {
+                const sev = speedEvents[seIdx];
+                if (sev.mode === 'BPM' && typeof sev.value === 'number' && Number.isFinite(sev.value) && sev.value > 0) {
+                  bpm = sev.value;
+                } else if (sev.mode === 'MULT' && typeof sev.value === 'number' && Number.isFinite(sev.value) && sev.value > 0) {
+                  bpm = Math.max(1e-6, bpm * sev.value);
+                }
+              }
+              speedChange = true;
+              const lastSpeedEv = speedEvents[speedEvents.length - 1];
+              speedMode = lastSpeedEv.mode;
+              speedVal = lastSpeedEv.value;
+            } else if (typeof step.bpm === 'number' && Number.isFinite(step.bpm) && step.bpm > 0) {
               bpm = step.bpm;
               speedChange = true;
               speedMode = 'BPM';
@@ -3562,6 +4054,7 @@
             isLastPhysicalTile: isLastTile,
             leadStartAngle,
             travelDeg,
+            nextSweepDeg: 180,
             bpm,
             dir,
             planetCount,
@@ -3579,6 +4072,7 @@
             holdTravelPct: stepHoldTravelPct,
             holdPartnerIndex: isHoldLand ? i : -1,
             holdAngleDeg: isHoldLand ? outAngle : 0,
+            layer: typeof step.layer === 'number' ? step.layer : 0,
             beatDuration,
             hit: false
           };
@@ -3589,6 +4083,11 @@
           }
 
           built.push(tile);
+        }
+
+        // Record each tile's outgoing sweep angle (nextTile.travelDeg) for angle-aware Twirl rendering
+        for (let i = 0; i < built.length; i++) {
+          built[i].nextSweepDeg = built[i + 1] ? built[i + 1].travelDeg : 180;
         }
 
         // Align each physical tile's visual exit direction with the next physical (non-midspin) tile
@@ -4001,7 +4500,7 @@
         autoPlayBtn.classList.toggle('active', state.autoPlay);
         autoPlayBtn.setAttribute('aria-pressed', String(state.autoPlay));
         autoPlayLabel.textContent = state.autoPlay ? 'Auto: ON' : 'Auto: OFF';
-        if (state.autoPlay && (state.phase === 'READY' || state.phase === 'FAILED' || state.phase === 'CLEARED')) {
+        if (state.mode !== 'EDITOR' && state.autoPlay && (state.phase === 'READY' || state.phase === 'FAILED' || state.phase === 'CLEARED')) {
           if (state.settingsOpen) toggleSettings(false);
           startCountdown();
         }
@@ -4020,6 +4519,7 @@
         KeyW: { angle: 270, label: '270°', quadrant: 'UP' },
         KeyA: { angle: 180, label: '180°', quadrant: 'LEFT' },
         KeyS: { angle: 90, label: '90°', quadrant: 'DOWN' },
+        KeyX: { angle: 90, label: '90°', quadrant: 'DOWN' },
         KeyQ: { angle: 225, label: 'Q (45°)', quadrant: 'TL' },
         KeyE: { angle: 315, label: 'E (45°)', quadrant: 'TR' },
         KeyC: { angle: 45, label: 'C (45°)', quadrant: 'BR' },
@@ -4089,36 +4589,21 @@
         return state.editor.steps[idx - 1];
       }
 
-      // Resolves the step that owns a Hold if either the Hold Launch tile OR its paired Hold Land tile is selected
+      // Resolves the step that owns a Hold on the selected tile itself (landing on a hold does NOT count as a hold for hold stacking)
       function getHoldOwnerInfo() {
         const idx = state.editor.selectedTileIdx;
         const tile = state.tiles[idx];
-        if (!tile) return null;
-        if (tile.isHoldLaunch && idx > 0 && state.editor.steps[idx - 1]) {
-          return { step: state.editor.steps[idx - 1], launchTileIdx: idx, landTileIdx: tile.holdPartnerIndex };
-        }
-        if (tile.isHoldLand && tile.holdPartnerIndex > 0 && state.editor.steps[tile.holdPartnerIndex - 1]) {
-          return { step: state.editor.steps[tile.holdPartnerIndex - 1], launchTileIdx: tile.holdPartnerIndex, landTileIdx: idx };
+        const step = getSelectedStep();
+        if (!tile || !step) return null;
+        if (tile.isHoldLaunch || step.hold) {
+          return { step, launchTileIdx: idx, landTileIdx: tile.holdPartnerIndex };
         }
         return null;
       }
 
-      function getStepModifiers(step, tileIdx) {
-        const mods = [];
-        if (step) {
-          if (step.bpm !== undefined || step.bpmSet !== undefined || step.speedMult !== undefined || step.bpmMult !== undefined) {
-            mods.push('SPEED');
-          }
-          if (step.twirl) mods.push('TWIRL');
-          if (step.fade === 'ON' || step.fade === 'OFF' || typeof step.fade === 'boolean') mods.push('FADE');
-          if (step.planets !== undefined) mods.push('PLANETS');
-          if (step.zoomPct !== undefined) mods.push('ZOOM');
-        }
-        const tile = state.tiles[tileIdx];
-        if ((step && step.hold) || (tile && (tile.isHoldLaunch || tile.isHoldLand))) {
-          mods.push('HOLD');
-        }
-        return mods;
+      function getStepEventsList(step) {
+        if (!step) return [];
+        return ensureStepEvents(step);
       }
 
       function enterEditorMode() {
@@ -4147,6 +4632,7 @@
         editorStartZoomInput.value = state.editor.startZoomPct;
         syncEditorAudioUI();
         syncHitSoundUI();
+        syncEditorLayersUI();
         syncEditorInputModeUI();
 
         rebuildEditorTilesAndSyncUI();
@@ -4312,8 +4798,8 @@
         const backAngle = selTile
           ? (selTile.midspin ? selTile.inAngle : normalizeDeg(selTile.inAngle + 180))
           : 180;
-        const interiorDeg = Number(relDeg);
-        const safeDeg = isNaN(interiorDeg) ? 90 : interiorDeg;
+        const evaluated = typeof relDeg === 'number' ? relDeg : evaluateMathExpr(String(relDeg));
+        const safeDeg = Number.isFinite(evaluated) ? evaluated : 90;
         const absAngle = normalizeDeg(backAngle + dir * safeDeg);
         return { absAngle, dir, travelDeg: safeDeg };
       }
@@ -4322,7 +4808,9 @@
         const { absAngle, dir, travelDeg } = computeAngleFromRelativeInput(edRelAngleInput.value);
         const beats = (Math.abs(travelDeg) / 180).toFixed(2).replace(/\.00$/, '');
         const dirArrow = dir === 1 ? '↻ CW' : '↺ CCW';
-        edAngleReadout.textContent = `${dirArrow} • ${Math.round(travelDeg)}° (${beats}b) → ${Math.round(absAngle)}°`;
+        const roundedRel = Math.round(travelDeg * 100) / 100;
+        const roundedAbs = Math.round(absAngle * 100) / 100;
+        edAngleReadout.textContent = `${dirArrow} • ${roundedRel}° (${beats}b) → ${roundedAbs}°`;
       }
 
       function rebuildEditorTilesAndSyncUI() {
@@ -4362,8 +4850,126 @@
         if (state.editor.inputMode === 'ANGLE') {
           updateAnglePodReadout();
         }
+        syncEditorLayersUI();
         syncEditorInspector();
       }
+
+      // =========================================================================
+      // LAYER SYSTEM MANAGEMENT (Z-ORDER, VISIBILITY & PER-TILE ASSIGNMENT)
+      // =========================================================================
+      function getLayerZIndex(layerId) {
+        const idx = state.editor.layers.findIndex((l) => l.id === layerId);
+        return idx === -1 ? 0 : idx;
+      }
+
+      function isLayerVisible(layerId) {
+        if (state.mode !== 'EDITOR' || state.phase !== 'READY') return true;
+        const found = state.editor.layers.find((l) => l.id === layerId);
+        return found ? found.visible !== false : true;
+      }
+
+      function syncEditorLayersUI() {
+        if (!edLayersList) return;
+        const layers = state.editor.layers;
+        const counts = new Map();
+        for (const l of layers) counts.set(l.id, 0);
+        for (const s of state.editor.steps) {
+          const lid = typeof s.layer === 'number' ? s.layer : 0;
+          counts.set(lid, (counts.get(lid) || 0) + 1);
+        }
+
+        // Render highest z-order layer at top of list
+        const topDown = [...layers].reverse();
+        edLayersList.innerHTML = topDown.map((layer) => {
+          const isActive = state.editor.activeLayer === layer.id;
+          const zIdx = getLayerZIndex(layer.id);
+          const count = counts.get(layer.id) || 0;
+          const canMoveUp = zIdx < layers.length - 1;
+          const canMoveDown = zIdx > 0;
+          const canDelete = layer.id !== 0 && layers.length > 1;
+          return `
+            <div class="layer-row ${isActive ? 'active' : ''}" data-layer-id="${layer.id}">
+              <span class="layer-row-title">
+                <span>${layer.name}</span>
+                <span class="layer-count-pill">${count}</span>
+              </span>
+              <span class="layer-row-actions">
+                <button type="button" class="layer-mini-btn" data-layer-act="up" data-layer-id="${layer.id}" title="Move Layer Up (Render on Top)" ${canMoveUp ? '' : 'disabled style="opacity:0.3;cursor:default;"'}>↑</button>
+                <button type="button" class="layer-mini-btn" data-layer-act="down" data-layer-id="${layer.id}" title="Move Layer Down" ${canMoveDown ? '' : 'disabled style="opacity:0.3;cursor:default;"'}>↓</button>
+                <button type="button" class="layer-mini-btn ${layer.visible ? '' : 'hidden-layer'}" data-layer-act="vis" data-layer-id="${layer.id}" title="Toggle Layer Visibility">${layer.visible ? '👁' : '🚫'}</button>
+                ${canDelete ? `<button type="button" class="layer-mini-btn" data-layer-act="del" data-layer-id="${layer.id}" title="Delete Layer (moves tiles to Layer 1)" style="color:#ff7b72;">✕</button>` : ''}
+              </span>
+            </div>
+          `;
+        }).join('');
+
+        edLayersList.querySelectorAll('.layer-row').forEach((row) => {
+          row.addEventListener('click', (e) => {
+            if (e.target.closest('.layer-mini-btn')) return;
+            const lid = parseInt(row.dataset.layerId, 10);
+            state.editor.activeLayer = lid;
+            const sel = getEditorSelectionRange();
+            if (sel.end >= 1) {
+              saveEditorUndoSnapshot();
+              const startStep = Math.max(0, sel.start - 1);
+              const endStep = Math.min(state.editor.steps.length - 1, sel.end - 1);
+              for (let i = startStep; i <= endStep; i++) {
+                if (lid === 0) delete state.editor.steps[i].layer;
+                else state.editor.steps[i].layer = lid;
+              }
+            }
+            rebuildEditorTilesAndSyncUI();
+          });
+        });
+
+        edLayersList.querySelectorAll('.layer-mini-btn').forEach((btn) => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const lid = parseInt(btn.dataset.layerId, 10);
+            const act = btn.dataset.layerAct;
+            const idx = state.editor.layers.findIndex((l) => l.id === lid);
+            if (idx === -1) return;
+
+            if (act === 'vis') {
+              state.editor.layers[idx].visible = !state.editor.layers[idx].visible;
+              syncEditorLayersUI();
+            } else if (act === 'up' && idx < state.editor.layers.length - 1) {
+              const tmp = state.editor.layers[idx];
+              state.editor.layers[idx] = state.editor.layers[idx + 1];
+              state.editor.layers[idx + 1] = tmp;
+              syncEditorLayersUI();
+            } else if (act === 'down' && idx > 0) {
+              const tmp = state.editor.layers[idx];
+              state.editor.layers[idx] = state.editor.layers[idx - 1];
+              state.editor.layers[idx - 1] = tmp;
+              syncEditorLayersUI();
+            } else if (act === 'del' && lid !== 0) {
+              saveEditorUndoSnapshot();
+              for (const s of state.editor.steps) {
+                if (s.layer === lid) delete s.layer;
+              }
+              state.editor.layers.splice(idx, 1);
+              if (state.editor.activeLayer === lid) {
+                state.editor.activeLayer = 0;
+              }
+              rebuildEditorTilesAndSyncUI();
+            }
+          });
+        });
+      }
+
+      edAddLayerBtn.addEventListener('click', () => {
+        if (state.editor.layers.length >= 8) return;
+        const maxId = state.editor.layers.reduce((m, l) => Math.max(m, l.id), 0);
+        const nextId = maxId + 1;
+        state.editor.layers.push({
+          id: nextId,
+          name: `Layer ${nextId + 1}`,
+          visible: true
+        });
+        state.editor.activeLayer = nextId;
+        syncEditorLayersUI();
+      });
 
       function syncEditorInspector() {
         const idx = state.editor.selectedTileIdx;
@@ -4371,45 +4977,102 @@
         const tile = state.tiles[idx];
         const prevTile = idx > 0 ? state.tiles[idx - 1] : null;
         const isLastTile = idx === state.tiles.length - 1;
-        const holdOwner = getHoldOwnerInfo();
+        const events = step ? getStepEventsList(step) : [];
 
-        const mods = getStepModifiers(step, idx);
-        edToolSpeedBtn.classList.toggle('active-mod', mods.includes('SPEED'));
-        edToolTwirlBtn.classList.toggle('active-mod', mods.includes('TWIRL'));
-        edToolFadeBtn.classList.toggle('active-mod', mods.includes('FADE'));
-        edToolHoldBtn.classList.toggle('active-mod', mods.includes('HOLD'));
-        edToolPlanetsBtn.classList.toggle('active-mod', mods.includes('PLANETS'));
-        edToolZoomBtn.classList.toggle('active-mod', mods.includes('ZOOM'));
+        edToolSpeedBtn.classList.toggle('active-mod', events.some((e) => e.type === 'SPEED'));
+        edToolTwirlBtn.classList.toggle('active-mod', events.some((e) => e.type === 'TWIRL'));
+        edToolFadeBtn.classList.toggle('active-mod', events.some((e) => e.type === 'FADE'));
+        edToolHoldBtn.classList.toggle('active-mod', events.some((e) => e.type === 'HOLD'));
+        edToolPlanetsBtn.classList.toggle('active-mod', events.some((e) => e.type === 'PLANETS'));
+        edToolZoomBtn.classList.toggle('active-mod', events.some((e) => e.type === 'ZOOM'));
 
-        if (!tile || mods.length === 0 || (isLastTile && !holdOwner)) {
-          state.editor.activeBookmark = null;
+        if (!tile || events.length === 0 || isLastTile) {
+          state.editor.activeEventId = null;
           editorRightPanel.classList.add('hidden-ui');
           return;
         }
 
-        if (!state.editor.activeBookmark || !mods.includes(state.editor.activeBookmark)) {
-          state.editor.activeBookmark = mods[0];
+        let activeIdx = events.findIndex((e) => e.id === state.editor.activeEventId);
+        if (activeIdx === -1) {
+          activeIdx = 0;
+          state.editor.activeEventId = events[0].id;
         }
+        const activeEv = events[activeIdx];
 
         editorRightPanel.classList.remove('hidden-ui');
 
-        editorBookmarkTabs.innerHTML = mods.map((m) => {
-          const isActive = state.editor.activeBookmark === m;
+        // Render priority-ordered bookmark tabs (Leftmost = Priority 1 Highest, Rightmost = Priority N Lowest)
+        editorBookmarkTabs.innerHTML = events.map((ev, rankIdx) => {
+          const isActive = ev.id === activeEv.id;
           let label = '🐇 Speed';
-          if (m === 'TWIRL') label = '🌀 Twirl';
-          else if (m === 'FADE') label = '🌫 Fade';
-          else if (m === 'HOLD') label = '🚀 Hold';
-          else if (m === 'PLANETS') label = `🪐 ${step ? step.planets : 3}P`;
-          else if (m === 'ZOOM') label = `🔍 ${step ? step.zoomPct : 100}%`;
-          return `<button type="button" class="bookmark-tab ${isActive ? 'active' : ''}" data-bm="${m}">${label}</button>`;
+          if (ev.type === 'SPEED') {
+            if (ev.mode === 'BPM') label = `🐇 ${Math.round(ev.value * 10) / 10}`;
+            else label = `⚡ ×${Math.round(ev.value * 100) / 100}`;
+          } else if (ev.type === 'TWIRL') {
+            label = '🌀 Twirl';
+          } else if (ev.type === 'FADE') {
+            label = `🌫 ${ev.action === 'OFF' ? 'Off' : 'On'}`;
+          } else if (ev.type === 'HOLD') {
+            label = `🚀 ${ev.holdRotations || 0}R`;
+          } else if (ev.type === 'PLANETS') {
+            label = `🪐 ${ev.count}P`;
+          } else if (ev.type === 'ZOOM') {
+            label = `🔍 ${Math.round(ev.zoomPct)}%`;
+          }
+          return `<button type="button" class="bookmark-tab ${isActive ? 'active' : ''}" draggable="true" data-evid="${ev.id}" data-evidx="${rankIdx}"><span class="prio-rank">${rankIdx + 1}</span><span>${label}</span></button>`;
         }).join('');
 
+        // Wire click & drag-to-reorder priority on bookmark tabs
+        let dragFromIdx = -1;
         editorBookmarkTabs.querySelectorAll('.bookmark-tab').forEach((btn) => {
           btn.addEventListener('click', () => {
-            state.editor.activeBookmark = btn.dataset.bm;
+            state.editor.activeEventId = btn.dataset.evid;
             syncEditorInspector();
           });
+
+          btn.addEventListener('dragstart', (e) => {
+            dragFromIdx = parseInt(btn.dataset.evidx, 10);
+            if (e.dataTransfer) {
+              e.dataTransfer.effectAllowed = 'move';
+              e.dataTransfer.setData('text/plain', String(dragFromIdx));
+            }
+          });
+
+          btn.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            btn.classList.add('drag-over');
+          });
+
+          btn.addEventListener('dragleave', () => {
+            btn.classList.remove('drag-over');
+          });
+
+          btn.addEventListener('drop', (e) => {
+            e.preventDefault();
+            btn.classList.remove('drag-over');
+            const toIdx = parseInt(btn.dataset.evidx, 10);
+            const fromIdx = dragFromIdx >= 0 ? dragFromIdx : parseInt(e.dataTransfer?.getData('text/plain') || '-1', 10);
+            if (fromIdx >= 0 && toIdx >= 0 && fromIdx !== toIdx && step) {
+              saveEditorUndoSnapshot();
+              const [moved] = events.splice(fromIdx, 1);
+              events.splice(toIdx, 0, moved);
+              state.editor.activeEventId = moved.id;
+              syncStepLegacyFieldsFromEvents(step);
+              rebuildEditorTilesAndSyncUI();
+            }
+          });
         });
+
+        // Update Priority Scroll Slider
+        bookmarkPrioritySlider.min = '0';
+        bookmarkPrioritySlider.max = String(Math.max(0, events.length - 1));
+        bookmarkPrioritySlider.value = String(activeIdx);
+        bookmarkPrioritySlider.disabled = events.length <= 1;
+
+        const activeTabEl = editorBookmarkTabs.querySelector('.bookmark-tab.active');
+        if (activeTabEl) {
+          activeTabEl.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
 
         speedInspectorBody.classList.add('hidden-ui');
         twirlInspectorBody.classList.add('hidden-ui');
@@ -4418,47 +5081,55 @@
         planetsInspectorBody.classList.add('hidden-ui');
         zoomInspectorBody.classList.add('hidden-ui');
 
-        if (state.editor.activeBookmark === 'SPEED' && step) {
+        if (activeEv.type === 'SPEED') {
           speedInspectorBody.classList.remove('hidden-ui');
           const inBpm = prevTile ? prevTile.bpm : state.editor.baseBpm;
-          speedIncomingLabel.textContent = `In: ${Math.round(inBpm * 10) / 10} BPM`;
-          if (step.bpm !== undefined || step.bpmSet !== undefined) {
+          speedIncomingLabel.textContent = `In: ${Math.round(inBpm * 100) / 100} BPM`;
+          if (activeEv.mode === 'BPM') {
             tabSetBpm.classList.add('active');
             tabMultiplier.classList.remove('active');
             panelSetBpm.classList.remove('hidden-ui');
             panelMultiplier.classList.add('hidden-ui');
-            inputSetBpm.value = step.bpm !== undefined ? step.bpm : step.bpmSet;
+            if (document.activeElement !== inputSetBpm) {
+              inputSetBpm.value = activeEv.expr !== undefined ? activeEv.expr : String(activeEv.value);
+            }
+            evalSetBpmHint.textContent = `= ${Math.round(activeEv.value * 100) / 100} BPM`;
           } else {
             tabMultiplier.classList.add('active');
             tabSetBpm.classList.remove('active');
             panelMultiplier.classList.remove('hidden-ui');
             panelSetBpm.classList.add('hidden-ui');
-            inputMultiplier.value = step.speedMult || step.bpmMult || 1.5;
+            if (document.activeElement !== inputMultiplier) {
+              inputMultiplier.value = activeEv.expr !== undefined ? activeEv.expr : String(activeEv.value);
+            }
+            evalMultiplierHint.textContent = `= ×${Math.round(activeEv.value * 1000) / 1000}`;
           }
           const icon = tile.bpm >= inBpm ? '🐇' : '🐌';
-          speedOutgoingBadge.textContent = `${icon} ${Math.round(tile.bpm * 10) / 10} BPM`;
-        } else if (state.editor.activeBookmark === 'TWIRL' && step) {
+          speedOutgoingBadge.textContent = `${icon} Out: ${Math.round(tile.bpm * 100) / 100} BPM`;
+        } else if (activeEv.type === 'TWIRL') {
           twirlInspectorBody.classList.remove('hidden-ui');
-          twirlPreviewBadge.textContent = tile.dir === 1
-            ? `🌀 Red Swirl (CW)`
-            : `🌀 Blue Swirl (CCW)`;
-          twirlPreviewBadge.style.color = tile.dir === 1 ? '#ff4d2d' : '#2de2ff';
-        } else if (state.editor.activeBookmark === 'FADE' && step) {
+          const newSweep = tile.nextSweepDeg !== undefined ? tile.nextSweepDeg : 180;
+          const isRedTwirl = newSweep < 180;
+          const dirLabel = tile.dir === 1 ? 'CW' : 'CCW';
+          twirlPreviewBadge.textContent = isRedTwirl
+            ? `🌀 Red Swirl (${dirLabel} • ${Math.round(newSweep)}°)`
+            : `🌀 Blue Swirl (${dirLabel} • ${Math.round(newSweep)}°)`;
+          twirlPreviewBadge.style.color = isRedTwirl ? '#ff4d2d' : '#2de2ff';
+        } else if (activeEv.type === 'FADE') {
           fadeInspectorBody.classList.remove('hidden-ui');
-          const isOn = step.fade !== 'OFF' && step.fade !== false;
+          const isOn = activeEv.action !== 'OFF';
           tabFadeOn.classList.toggle('active', isOn);
           tabFadeOff.classList.toggle('active', !isOn);
           fadePreviewBadge.textContent = isOn ? '🌫 Fade Active' : '✨ Fade Cleared';
-        } else if (state.editor.activeBookmark === 'HOLD' && holdOwner) {
+        } else if (activeEv.type === 'HOLD') {
           holdInspectorBody.classList.remove('hidden-ui');
-          const hStep = holdOwner.step;
-          inputHoldRotations.value = hStep.holdRotations || 0;
-          inputHoldTravelPct.value = hStep.holdTravelPct !== undefined ? hStep.holdTravelPct : 100;
-          const tilesCount = 2 + (hStep.holdRotations || 0) * 2;
-          holdPreviewBadge.textContent = `🚀 ${hStep.holdRotations || 0} Rot • ${tilesCount} Tiles`;
-        } else if (state.editor.activeBookmark === 'PLANETS' && step) {
+          inputHoldRotations.value = activeEv.holdRotations || 0;
+          inputHoldTravelPct.value = activeEv.holdTravelPct !== undefined ? activeEv.holdTravelPct : 100;
+          const tilesCount = 2 + (activeEv.holdRotations || 0) * 2;
+          holdPreviewBadge.textContent = `🚀 ${activeEv.holdRotations || 0} Rot • ${tilesCount} Tiles`;
+        } else if (activeEv.type === 'PLANETS') {
           planetsInspectorBody.classList.remove('hidden-ui');
-          const pc = step.planets || 3;
+          const pc = activeEv.count || 3;
           inputPlanetCount.value = pc;
           planetPresetBtns.forEach((b) => {
             b.classList.toggle('active', parseInt(b.dataset.pcount, 10) === pc);
@@ -4471,11 +5142,14 @@
           };
           planetsDescText.textContent = descs[pc] || descs[3];
           planetsPreviewBadge.textContent = `🪐 ${pc} Planets (${names[pc] || 'Custom'})`;
-        } else if (state.editor.activeBookmark === 'ZOOM' && step) {
+        } else if (activeEv.type === 'ZOOM') {
           zoomInspectorBody.classList.remove('hidden-ui');
-          const zp = step.zoomPct || 125;
-          inputZoomPct.value = zp;
-          zoomPreviewBadge.textContent = `🔍 ${zp}% (${(zp / 100).toFixed(2)}×)`;
+          const zp = activeEv.zoomPct || 125;
+          if (document.activeElement !== inputZoomPct) {
+            inputZoomPct.value = activeEv.expr !== undefined ? activeEv.expr : String(zp);
+          }
+          evalZoomHint.textContent = `= ${Math.round(zp * 10) / 10}%`;
+          zoomPreviewBadge.textContent = `🔍 ${Math.round(zp * 10) / 10}% (${(zp / 100).toFixed(2)}×)`;
         }
       }
 
@@ -4483,6 +5157,9 @@
         saveEditorUndoSnapshot();
         const sel = getEditorSelectionRange();
         const insertIdx = Math.max(0, Math.min(state.editor.steps.length, sel.end));
+        if (state.editor.activeLayer > 0 && stepObj.layer === undefined) {
+          stepObj.layer = state.editor.activeLayer;
+        }
         state.editor.steps.splice(insertIdx, 0, stepObj);
         state.editor.selectedTileIdx = insertIdx + 1;
         state.editor.selectionEndIdx = insertIdx + 1;
@@ -4570,28 +5247,30 @@
         rebuildEditorTilesAndSyncUI();
       }
 
-      // Wire Editor Left Panel Inputs
+      // Wire Editor Left Panel Inputs (Supports Arithmetic Expressions)
       editorTitleInput.addEventListener('input', () => {
         state.editor.title = editorTitleInput.value || 'Custom Level';
         hudLevelTitle.textContent = state.editor.title;
       });
 
       editorBaseBpmInput.addEventListener('input', () => {
-        const v = parseFloat(editorBaseBpmInput.value);
-        if (!isNaN(v) && v > 0) {
+        const v = evaluateMathExpr(editorBaseBpmInput.value);
+        if (Number.isFinite(v) && v > 0) {
           state.editor.baseBpm = v;
           rebuildEditorTilesAndSyncUI();
         }
       });
 
       editorSongOffsetInput.addEventListener('input', () => {
-        const v = parseFloat(editorSongOffsetInput.value);
-        state.editor.songOffsetMs = isNaN(v) ? 0 : v;
+        const v = evaluateMathExpr(editorSongOffsetInput.value);
+        if (Number.isFinite(v)) {
+          state.editor.songOffsetMs = v;
+        }
       });
 
       editorStartZoomInput.addEventListener('input', () => {
-        const v = parseFloat(editorStartZoomInput.value);
-        if (!isNaN(v) && v >= 25 && v <= 400) {
+        const v = evaluateMathExpr(editorStartZoomInput.value);
+        if (Number.isFinite(v) && v >= 25 && v <= 400) {
           state.editor.startZoomPct = v;
           rebuildEditorTilesAndSyncUI();
         }
@@ -4700,7 +5379,10 @@
       });
 
       edRelAngleInput.addEventListener('input', () => {
-        state.editor.customRelAngle = parseFloat(edRelAngleInput.value) || 0;
+        const v = evaluateMathExpr(edRelAngleInput.value);
+        if (Number.isFinite(v)) {
+          state.editor.customRelAngle = v;
+        }
         updateAnglePodReadout();
       });
 
@@ -4709,225 +5391,309 @@
           e.preventDefault();
           const { absAngle } = computeAngleFromRelativeInput(edRelAngleInput.value);
           insertStepAfterSelection({ a: absAngle });
+          edRelAngleInput.blur();
         }
       });
 
       edPlaceAngleBtn.addEventListener('click', () => {
         const { absAngle } = computeAngleFromRelativeInput(edRelAngleInput.value);
         insertStepAfterSelection({ a: absAngle });
+        edRelAngleInput.blur();
       });
 
       edAddMidspinBtn.addEventListener('click', () => {
         const { absAngle } = computeAngleFromRelativeInput(edRelAngleInput.value);
         insertStepAfterSelection({ a: absAngle, midspin: true });
+        edRelAngleInput.blur();
+      });
+
+      // Priority Slider & Left/Right Nudge Controls in Right Inspector
+      bookmarkPrioritySlider.addEventListener('input', () => {
+        const step = getSelectedStep();
+        if (!step) return;
+        const events = getStepEventsList(step);
+        const targetIdx = Math.max(0, Math.min(events.length - 1, parseInt(bookmarkPrioritySlider.value, 10) || 0));
+        if (events[targetIdx]) {
+          state.editor.activeEventId = events[targetIdx].id;
+          syncEditorInspector();
+        }
+      });
+
+      prioMoveLeftBtn.addEventListener('click', () => {
+        const step = getSelectedStep();
+        if (!step) return;
+        const events = getStepEventsList(step);
+        const idx = events.findIndex((e) => e.id === state.editor.activeEventId);
+        if (idx > 0) {
+          saveEditorUndoSnapshot();
+          const tmp = events[idx - 1];
+          events[idx - 1] = events[idx];
+          events[idx] = tmp;
+          syncStepLegacyFieldsFromEvents(step);
+          rebuildEditorTilesAndSyncUI();
+        }
+      });
+
+      prioMoveRightBtn.addEventListener('click', () => {
+        const step = getSelectedStep();
+        if (!step) return;
+        const events = getStepEventsList(step);
+        const idx = events.findIndex((e) => e.id === state.editor.activeEventId);
+        if (idx >= 0 && idx < events.length - 1) {
+          saveEditorUndoSnapshot();
+          const tmp = events[idx + 1];
+          events[idx + 1] = events[idx];
+          events[idx] = tmp;
+          syncStepLegacyFieldsFromEvents(step);
+          rebuildEditorTilesAndSyncUI();
+        }
       });
 
       edToolSpeedBtn.addEventListener('click', () => {
         const step = getSelectedStep();
         if (!step) return;
+        const events = getStepEventsList(step);
         saveEditorUndoSnapshot();
-        if (step.bpm !== undefined || step.bpmSet !== undefined || step.speedMult !== undefined || step.bpmMult !== undefined) {
-          delete step.bpm;
-          delete step.bpmSet;
-          delete step.speedMult;
-          delete step.bpmMult;
+        const existingSpeed = events.find((e) => e.type === 'SPEED');
+        if (existingSpeed) {
+          // Remove all speed layers on toggle off
+          step.events = events.filter((e) => e.type !== 'SPEED');
         } else {
           const curTile = state.tiles[state.editor.selectedTileIdx];
-          step.bpm = Math.round((curTile ? curTile.bpm : state.editor.baseBpm) * 1.25);
-          state.editor.activeBookmark = 'SPEED';
+          const nextBpm = Math.round((curTile ? curTile.bpm : state.editor.baseBpm) * 1.25);
+          const newEv = { id: makeEventId(), type: 'SPEED', mode: 'BPM', value: nextBpm, expr: String(nextBpm) };
+          events.unshift(newEv);
+          state.editor.activeEventId = newEv.id;
         }
+        syncStepLegacyFieldsFromEvents(step);
+        rebuildEditorTilesAndSyncUI();
+      });
+
+      addStackedSpeedBtn.addEventListener('click', () => {
+        const step = getSelectedStep();
+        if (!step) return;
+        const events = getStepEventsList(step);
+        saveEditorUndoSnapshot();
+        const newEv = { id: makeEventId(), type: 'SPEED', mode: 'MULT', value: 1.25, expr: '1.25' };
+        events.push(newEv); // Appends to the right so stacked speed changes evaluate left-to-right in sequence
+        state.editor.activeEventId = newEv.id;
+        syncStepLegacyFieldsFromEvents(step);
         rebuildEditorTilesAndSyncUI();
       });
 
       edToolTwirlBtn.addEventListener('click', () => {
         const step = getSelectedStep();
         if (!step) return;
+        const events = getStepEventsList(step);
         saveEditorUndoSnapshot();
-        if (step.twirl) {
-          delete step.twirl;
+        const existingIdx = events.findIndex((e) => e.type === 'TWIRL');
+        if (existingIdx !== -1) {
+          events.splice(existingIdx, 1);
         } else {
-          step.twirl = true;
-          state.editor.activeBookmark = 'TWIRL';
+          const newEv = { id: makeEventId(), type: 'TWIRL' };
+          events.unshift(newEv);
+          state.editor.activeEventId = newEv.id;
         }
+        syncStepLegacyFieldsFromEvents(step);
         rebuildEditorTilesAndSyncUI();
       });
 
       edToolFadeBtn.addEventListener('click', () => {
         const step = getSelectedStep();
         if (!step) return;
+        const events = getStepEventsList(step);
         saveEditorUndoSnapshot();
-        if (step.fade === 'ON' || step.fade === 'OFF' || typeof step.fade === 'boolean') {
-          delete step.fade;
+        const existingIdx = events.findIndex((e) => e.type === 'FADE');
+        if (existingIdx !== -1) {
+          events.splice(existingIdx, 1);
         } else {
-          step.fade = 'ON';
-          state.editor.activeBookmark = 'FADE';
+          const newEv = { id: makeEventId(), type: 'FADE', action: 'ON' };
+          events.unshift(newEv);
+          state.editor.activeEventId = newEv.id;
         }
+        syncStepLegacyFieldsFromEvents(step);
         rebuildEditorTilesAndSyncUI();
       });
 
       edToolHoldBtn.addEventListener('click', () => {
         const idx = state.editor.selectedTileIdx;
-        const holdOwner = getHoldOwnerInfo();
-        if (holdOwner) {
+        const step = getSelectedStep();
+        const tile = state.tiles[idx];
+        if (!step || !tile || tile.midspin) return;
+
+        const events = getStepEventsList(step);
+        const existingIdx = events.findIndex((e) => e.type === 'HOLD');
+        if (existingIdx !== -1) {
           saveEditorUndoSnapshot();
-          delete holdOwner.step.hold;
-          delete holdOwner.step.holdRotations;
-          delete holdOwner.step.holdTravelPct;
+          events.splice(existingIdx, 1);
+          syncStepLegacyFieldsFromEvents(step);
           rebuildEditorTilesAndSyncUI();
           return;
         }
 
-        const step = getSelectedStep();
-        const tile = state.tiles[idx];
-        if (!step || !tile || tile.midspin) return;
+        // Landing on a hold does NOT count as a hold, so a Hold Land tile can also launch a Hold!
         saveEditorUndoSnapshot();
-        step.hold = true;
-        step.holdRotations = 0;
-        step.holdTravelPct = 100;
-        // Ensure normal sequential Hold Land placement rules
+        const newEv = { id: makeEventId(), type: 'HOLD', holdRotations: 0, holdTravelPct: 100 };
+        events.unshift(newEv);
         if (idx === state.editor.steps.length) {
           state.editor.steps.splice(idx, 0, { a: step.a });
         } else if (state.editor.steps[idx]) {
-          delete state.editor.steps[idx].hold;
-          delete state.editor.steps[idx].holdRotations;
-          delete state.editor.steps[idx].holdTravelPct;
           delete state.editor.steps[idx].midspin;
         }
-        state.editor.activeBookmark = 'HOLD';
+        state.editor.activeEventId = newEv.id;
+        syncStepLegacyFieldsFromEvents(step);
         rebuildEditorTilesAndSyncUI();
       });
 
       edToolPlanetsBtn.addEventListener('click', () => {
         const step = getSelectedStep();
         if (!step) return;
+        const events = getStepEventsList(step);
         saveEditorUndoSnapshot();
-        if (step.planets !== undefined) {
-          delete step.planets;
+        const existingIdx = events.findIndex((e) => e.type === 'PLANETS');
+        if (existingIdx !== -1) {
+          events.splice(existingIdx, 1);
         } else {
-          step.planets = 3;
-          state.editor.activeBookmark = 'PLANETS';
+          const newEv = { id: makeEventId(), type: 'PLANETS', count: 3 };
+          events.unshift(newEv);
+          state.editor.activeEventId = newEv.id;
         }
+        syncStepLegacyFieldsFromEvents(step);
         rebuildEditorTilesAndSyncUI();
       });
 
       edToolZoomBtn.addEventListener('click', () => {
         const step = getSelectedStep();
         if (!step) return;
+        const events = getStepEventsList(step);
         saveEditorUndoSnapshot();
-        if (step.zoomPct !== undefined) {
-          delete step.zoomPct;
+        const existingIdx = events.findIndex((e) => e.type === 'ZOOM');
+        if (existingIdx !== -1) {
+          events.splice(existingIdx, 1);
         } else {
-          step.zoomPct = 125;
-          state.editor.activeBookmark = 'ZOOM';
+          const newEv = { id: makeEventId(), type: 'ZOOM', zoomPct: 125, expr: '125' };
+          events.unshift(newEv);
+          state.editor.activeEventId = newEv.id;
         }
+        syncStepLegacyFieldsFromEvents(step);
         rebuildEditorTilesAndSyncUI();
       });
 
       deleteBookmarkBtn.addEventListener('click', () => {
         const step = getSelectedStep();
-        const bm = state.editor.activeBookmark;
-        const holdOwner = getHoldOwnerInfo();
-        if (!bm) return;
+        if (!step || !state.editor.activeEventId) return;
+        const events = getStepEventsList(step);
+        const delIdx = events.findIndex((e) => e.id === state.editor.activeEventId);
+        if (delIdx === -1) return;
         saveEditorUndoSnapshot();
-        if (bm === 'SPEED' && step) {
-          delete step.bpm;
-          delete step.bpmSet;
-          delete step.speedMult;
-          delete step.bpmMult;
-        } else if (bm === 'TWIRL' && step) {
-          delete step.twirl;
-        } else if (bm === 'FADE' && step) {
-          delete step.fade;
-        } else if (bm === 'HOLD' && holdOwner) {
-          delete holdOwner.step.hold;
-          delete holdOwner.step.holdRotations;
-          delete holdOwner.step.holdTravelPct;
-        } else if (bm === 'PLANETS' && step) {
-          delete step.planets;
-        } else if (bm === 'ZOOM' && step) {
-          delete step.zoomPct;
-        }
-        state.editor.activeBookmark = null;
+        events.splice(delIdx, 1);
+        state.editor.activeEventId = events[Math.min(delIdx, events.length - 1)]?.id || null;
+        syncStepLegacyFieldsFromEvents(step);
         rebuildEditorTilesAndSyncUI();
       });
 
+      function getActiveEditorEvent() {
+        const step = getSelectedStep();
+        if (!step) return null;
+        const events = getStepEventsList(step);
+        return events.find((e) => e.id === state.editor.activeEventId) || null;
+      }
+
       tabSetBpm.addEventListener('click', () => {
         const step = getSelectedStep();
-        if (!step) return;
-        delete step.speedMult;
-        delete step.bpmMult;
-        delete step.bpmSet;
-        step.bpm = parseFloat(inputSetBpm.value) || 160;
+        const ev = getActiveEditorEvent();
+        if (!step || !ev || ev.type !== 'SPEED') return;
+        const parsed = evaluateMathExpr(inputSetBpm.value);
+        ev.mode = 'BPM';
+        ev.value = Number.isFinite(parsed) && parsed > 0 ? parsed : 160;
+        ev.expr = String(ev.value);
+        syncStepLegacyFieldsFromEvents(step);
         rebuildEditorTilesAndSyncUI();
       });
 
       tabMultiplier.addEventListener('click', () => {
         const step = getSelectedStep();
-        if (!step) return;
-        delete step.bpm;
-        delete step.bpmSet;
-        delete step.bpmMult;
-        step.speedMult = parseFloat(inputMultiplier.value) || 1.5;
+        const ev = getActiveEditorEvent();
+        if (!step || !ev || ev.type !== 'SPEED') return;
+        const parsed = evaluateMathExpr(inputMultiplier.value);
+        ev.mode = 'MULT';
+        ev.value = Number.isFinite(parsed) && parsed > 0 ? parsed : 1.5;
+        ev.expr = String(ev.value);
+        syncStepLegacyFieldsFromEvents(step);
         rebuildEditorTilesAndSyncUI();
       });
 
       inputSetBpm.addEventListener('input', () => {
         const step = getSelectedStep();
-        const val = parseFloat(inputSetBpm.value);
-        if (step && !isNaN(val) && val > 0) {
-          delete step.speedMult;
-          delete step.bpmMult;
-          delete step.bpmSet;
-          step.bpm = val;
+        const ev = getActiveEditorEvent();
+        if (!step || !ev || ev.type !== 'SPEED') return;
+        ev.expr = inputSetBpm.value;
+        const val = evaluateMathExpr(inputSetBpm.value);
+        if (Number.isFinite(val) && val > 0) {
+          ev.mode = 'BPM';
+          ev.value = val;
+          syncStepLegacyFieldsFromEvents(step);
           rebuildEditorTilesAndSyncUI();
         }
       });
 
       inputMultiplier.addEventListener('input', () => {
         const step = getSelectedStep();
-        const val = parseFloat(inputMultiplier.value);
-        if (step && !isNaN(val) && val > 0) {
-          delete step.bpm;
-          delete step.bpmSet;
-          delete step.bpmMult;
-          step.speedMult = val;
+        const ev = getActiveEditorEvent();
+        if (!step || !ev || ev.type !== 'SPEED') return;
+        ev.expr = inputMultiplier.value;
+        const val = evaluateMathExpr(inputMultiplier.value);
+        if (Number.isFinite(val) && val > 0) {
+          ev.mode = 'MULT';
+          ev.value = val;
+          syncStepLegacyFieldsFromEvents(step);
           rebuildEditorTilesAndSyncUI();
         }
       });
 
       tabFadeOn.addEventListener('click', () => {
         const step = getSelectedStep();
-        if (!step) return;
-        step.fade = 'ON';
+        const ev = getActiveEditorEvent();
+        if (!step || !ev || ev.type !== 'FADE') return;
+        ev.action = 'ON';
+        syncStepLegacyFieldsFromEvents(step);
         rebuildEditorTilesAndSyncUI();
       });
 
       tabFadeOff.addEventListener('click', () => {
         const step = getSelectedStep();
-        if (!step) return;
-        step.fade = 'OFF';
+        const ev = getActiveEditorEvent();
+        if (!step || !ev || ev.type !== 'FADE') return;
+        ev.action = 'OFF';
+        syncStepLegacyFieldsFromEvents(step);
         rebuildEditorTilesAndSyncUI();
       });
 
       inputHoldRotations.addEventListener('input', () => {
-        const holdOwner = getHoldOwnerInfo();
-        if (!holdOwner) return;
-        holdOwner.step.holdRotations = Math.max(0, Math.round(parseFloat(inputHoldRotations.value) || 0));
+        const step = getSelectedStep();
+        const ev = getActiveEditorEvent();
+        if (!step || !ev || ev.type !== 'HOLD') return;
+        ev.holdRotations = Math.max(0, Math.round(parseFloat(inputHoldRotations.value) || 0));
+        syncStepLegacyFieldsFromEvents(step);
         rebuildEditorTilesAndSyncUI();
       });
 
       inputHoldTravelPct.addEventListener('input', () => {
-        const holdOwner = getHoldOwnerInfo();
-        if (!holdOwner) return;
-        holdOwner.step.holdTravelPct = Math.max(0, parseFloat(inputHoldTravelPct.value) || 0);
+        const step = getSelectedStep();
+        const ev = getActiveEditorEvent();
+        if (!step || !ev || ev.type !== 'HOLD') return;
+        ev.holdTravelPct = Math.max(0, parseFloat(inputHoldTravelPct.value) || 0);
+        syncStepLegacyFieldsFromEvents(step);
         rebuildEditorTilesAndSyncUI();
       });
 
       inputPlanetCount.addEventListener('input', () => {
         const step = getSelectedStep();
+        const ev = getActiveEditorEvent();
         const val = Math.max(2, Math.min(4, Math.round(parseFloat(inputPlanetCount.value) || 3)));
-        if (step) {
-          step.planets = val;
+        if (step && ev && ev.type === 'PLANETS') {
+          ev.count = val;
+          syncStepLegacyFieldsFromEvents(step);
           rebuildEditorTilesAndSyncUI();
         }
       });
@@ -4935,17 +5701,23 @@
       planetPresetBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const step = getSelectedStep();
-          if (!step) return;
-          step.planets = parseInt(btn.dataset.pcount, 10) || 3;
+          const ev = getActiveEditorEvent();
+          if (!step || !ev || ev.type !== 'PLANETS') return;
+          ev.count = parseInt(btn.dataset.pcount, 10) || 3;
+          syncStepLegacyFieldsFromEvents(step);
           rebuildEditorTilesAndSyncUI();
         });
       });
 
       inputZoomPct.addEventListener('input', () => {
         const step = getSelectedStep();
-        const val = Math.max(25, Math.min(400, parseFloat(inputZoomPct.value) || 100));
-        if (step) {
-          step.zoomPct = val;
+        const ev = getActiveEditorEvent();
+        if (!step || !ev || ev.type !== 'ZOOM') return;
+        ev.expr = inputZoomPct.value;
+        const val = evaluateMathExpr(inputZoomPct.value);
+        if (Number.isFinite(val) && val >= 25 && val <= 400) {
+          ev.zoomPct = val;
+          syncStepLegacyFieldsFromEvents(step);
           rebuildEditorTilesAndSyncUI();
         }
       });
@@ -4953,8 +5725,12 @@
       zoomPresetBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const step = getSelectedStep();
-          if (!step) return;
-          step.zoomPct = parseInt(btn.dataset.zoompct, 10) || 100;
+          const ev = getActiveEditorEvent();
+          if (!step || !ev || ev.type !== 'ZOOM') return;
+          const z = parseInt(btn.dataset.zoompct, 10) || 100;
+          ev.zoomPct = z;
+          ev.expr = String(z);
+          syncStepLegacyFieldsFromEvents(step);
           rebuildEditorTilesAndSyncUI();
         });
       });
@@ -4986,6 +5762,7 @@
             songOffsetMs: Number(state.editor.songOffsetMs) || 0,
             startZoomPct: Number(state.editor.startZoomPct) || 100,
             hitSoundMode: sound.hitSoundMode,
+            layers: state.editor.layers,
             steps: state.editor.steps
           };
           if (sound.customCompressedText) {
@@ -5054,8 +5831,33 @@
               else if (typeof s.bpmMult === 'number' && s.bpmMult > 0) step.speedMult = s.bpmMult;
               if (typeof s.planets === 'number' && s.planets >= 2 && s.planets <= 4) step.planets = Math.round(s.planets);
               if (typeof s.zoomPct === 'number' && s.zoomPct > 0) step.zoomPct = s.zoomPct;
+              if (typeof s.layer === 'number' && s.layer > 0) step.layer = Math.round(s.layer);
+              if (Array.isArray(s.events)) {
+                step.events = s.events.map((ev) => ({ ...ev, id: ev.id || makeEventId() }));
+                syncStepLegacyFieldsFromEvents(step);
+              } else {
+                ensureStepEvents(step);
+              }
               return step;
             });
+
+            if (Array.isArray(data.layers) && data.layers.length > 0) {
+              state.editor.layers = data.layers.map((l, idx) => ({
+                id: typeof l.id === 'number' ? l.id : idx,
+                name: l.name || `Layer ${idx + 1}`,
+                visible: l.visible !== false
+              }));
+              if (!state.editor.layers.some((l) => l.id === 0)) {
+                state.editor.layers.unshift({ id: 0, name: 'Layer 1', visible: true });
+              }
+            } else {
+              const maxLayerId = cleanSteps.reduce((m, s) => Math.max(m, s.layer || 0), 0);
+              state.editor.layers = [];
+              for (let lid = 0; lid <= maxLayerId; lid++) {
+                state.editor.layers.push({ id: lid, name: `Layer ${lid + 1}`, visible: true });
+              }
+            }
+            state.editor.activeLayer = 0;
 
             sound.clearCustomAudio();
             if (typeof data.audioCompressed === 'string' && data.audioCompressed.startsWith('ADPCM1:')) {
@@ -5112,16 +5914,24 @@
       // =========================================================================
       function getHitWindowSeconds() {
         const modeObj = STRICTNESS_MODES[state.strictness] || STRICTNESS_MODES.NORMAL;
-        const nextTile = state.tiles[state.currentTileIndex + 1];
-        const stepDeg = nextTile ? Math.max(45, Math.min(180, nextTile.travelDeg)) : 180;
-        const effectiveBpm = state.currentBpm * (180 / stepDeg);
+        const effectiveBpm = Math.max(1, Number(state.currentBpm) || 120);
         const cappedBpm = Math.min(effectiveBpm, modeObj.bpmCap);
-        // 60° hit window (1/3 of a 180° beat), locked to minimum ms once effective BPM exceeds mode cap
-        return (60 / cappedBpm) / 3;
+        // 60° hit window out of 180° beat = (60 / 180) * (60 / cappedBpm) = 20 / cappedBpm seconds
+        // Lenient (220 BPM) -> 90.91 ms | Normal (310 BPM) -> 64.52 ms | Strict (500 BPM) -> 40.00 ms
+        return Math.min(0.45, (60 / cappedBpm) * (60 / 180));
       }
 
-      function registerHitJudgment(rawErrorSec, isHoldRelease = false) {
-        const hitWindow = getHitWindowSeconds();
+      function getPerfectWindowSeconds() {
+        const modeObj = STRICTNESS_MODES[state.strictness] || STRICTNESS_MODES.NORMAL;
+        const effectiveBpm = Math.max(1, Number(state.currentBpm) || 120);
+        const cappedBpm = Math.min(effectiveBpm, modeObj.perfectBpmCap || modeObj.bpmCap);
+        // 30° Perfect window out of 180° beat = (30 / 180) * (60 / cappedBpm) = 10 / cappedBpm seconds
+        // Lenient (220 BPM) -> 45.45 ms | Normal (310 BPM) -> 32.26 ms | Strict (400 BPM) -> 25.00 ms
+        return Math.min(0.225, (60 / cappedBpm) * (30 / 180));
+      }
+
+      function registerHitJudgment(rawErrorSec, isHoldRelease = false, forcePerfect = false) {
+        const perfectWindow = getPerfectWindowSeconds();
         const absErr = Math.abs(rawErrorSec);
 
         // Drain Overload meter by 1 on every valid tile hit (minimum 0)
@@ -5130,11 +5940,15 @@
         let text = 'Perfect!';
         let color = '#4ade80';
 
-        if (isHoldRelease) {
+        if (forcePerfect) {
+          text = 'Perfect!';
+          color = '#4ade80';
+          state.judgments.perfect++;
+        } else if (isHoldRelease) {
           text = 'Release!';
           color = '#38bdf8';
           state.judgments.perfect++;
-        } else if (absErr <= hitWindow * 0.42) {
+        } else if (absErr <= perfectWindow) {
           text = 'Perfect!';
           color = '#4ade80';
           state.judgments.perfect++;
@@ -5305,7 +6119,7 @@
 
         // If traveling through a Hold segment, extra presses beyond initial launch grace count as multipresses
         if (nextTile.isHoldLand) {
-          if (state.stepElapsed < Math.max(0.09, getHitWindowSeconds())) {
+          if (state.stepElapsed < Math.max(0.16, getHitWindowSeconds())) {
             state.isHoldingKey = true;
           } else {
             state.overloadMeter += 2;
@@ -5360,6 +6174,8 @@
         if (Math.abs(rawError) <= hitWindow) {
           state.isHoldingKey = false;
           registerHitJudgment(rawError, true);
+          // If the landing tile also launches a chained hold, require a fresh press-and-hold on the new hold
+          state.isHoldingKey = false;
         } else if (rawError < -hitWindow) {
           triggerFail('RELEASED TOO EARLY!');
         }
@@ -5635,20 +6451,30 @@
             state.overloadMeter = Math.max(0, state.overloadMeter - recoveryRate * dt);
           }
 
+          const pivotTile = state.tiles[state.currentTileIndex];
           const nextTile = state.tiles[state.currentTileIndex + 1];
           if (!nextTile) {
             return;
           }
 
           if (state.autoPlay) {
-            if (nextTile.isHoldLand) {
-              state.isHoldingKey = true;
-              if (state.stepElapsed >= state.stepDuration) {
-                state.isHoldingKey = false;
-                registerHitJudgment(state.stepElapsed - state.stepDuration, true);
+            while (state.phase === 'PLAYING' && state.autoPlay) {
+              const autoTarget = state.tiles[state.currentTileIndex + 1];
+              if (!autoTarget) break;
+
+              if (autoTarget.isHoldLand) {
+                state.isHoldingKey = true;
+                if (state.stepElapsed >= state.stepDuration) {
+                  state.isHoldingKey = false;
+                  registerHitJudgment(state.stepElapsed - state.stepDuration, true, true);
+                } else {
+                  break;
+                }
+              } else if (state.stepElapsed >= state.stepDuration) {
+                registerHitJudgment(state.stepElapsed - state.stepDuration, false, true);
+              } else {
+                break;
               }
-            } else if (state.stepElapsed >= state.stepDuration) {
-              registerHitJudgment(state.stepElapsed - state.stepDuration, false);
             }
             return;
           }
@@ -5658,7 +6484,9 @@
           const adjustedElapsed = state.stepElapsed - offsetSec;
 
           if (nextTile.isHoldLand) {
-            if (!state.isHoldingKey && adjustedElapsed > hitWindow * 0.65) {
+            // Allow brief re-press grace at the start of a chained hold (when landing tile also launches a hold)
+            const chainGrace = (pivotTile && pivotTile.isHoldLand) ? Math.max(0.16, hitWindow) : hitWindow * 0.65;
+            if (!state.isHoldingKey && adjustedElapsed > chainGrace) {
               triggerFail('RELEASED HOLD TOO EARLY!');
             } else if (adjustedElapsed > state.stepDuration + hitWindow) {
               triggerFail('HELD TOO LONG!');
@@ -5672,39 +6500,323 @@
       // =========================================================================
       // 13. RENDERING ENGINE
       // =========================================================================
-      function drawTwirlIcon(cx, cy, dir) {
-        const color = dir === 1 ? '#ff4d2d' : '#2de2ff';
+      function drawTwirlIcon(cx, cy, dir, nowSec = 0, newAngleDeg = 180) {
+        // Red swirl if new angle after twirl is < 180°, else Blue swirl; spins in planet direction `dir`
+        const isRed = newAngleDeg < 180;
+        const primary = isRed ? '#ff4d2d' : '#2de2ff';
+        const highlight = isRed ? '#ffb38a' : '#b8f3ff';
         ctx.save();
         ctx.translate(cx, cy);
+        ctx.rotate(nowSec * 2.1 * dir);
         if (dir === -1) ctx.scale(-1, 1);
-        ctx.strokeStyle = color;
-        ctx.fillStyle = color;
-        ctx.lineWidth = 2.1;
-        ctx.lineCap = 'round';
 
-        ctx.beginPath();
-        ctx.arc(0, 0, 7.5, -Math.PI * 0.85, Math.PI * 0.1, false);
-        ctx.stroke();
+        ctx.shadowColor = primary;
+        ctx.shadowBlur = 9;
 
+        // Outer translucent vortex ring
         ctx.beginPath();
-        ctx.arc(0, 0, 7.5, Math.PI * 0.15, Math.PI * 1.1, false);
-        ctx.stroke();
-
-        ctx.beginPath();
-        ctx.moveTo(8.8, 2.2);
-        ctx.lineTo(5.2, 1.2);
-        ctx.lineTo(7.4, 4.8);
-        ctx.closePath();
+        ctx.arc(0, 0, 10.5, 0, Math.PI * 2);
+        ctx.fillStyle = isRed ? 'rgba(255, 77, 45, 0.16)' : 'rgba(45, 226, 255, 0.16)';
         ctx.fill();
 
+        // Two interlocking curved spiral blades with sharp directional arrowheads
+        for (let arm = 0; arm < 2; arm++) {
+          ctx.save();
+          ctx.rotate(arm * Math.PI);
+
+          ctx.beginPath();
+          ctx.moveTo(1.5, -2.5);
+          ctx.bezierCurveTo(6.5, -6.5, 10.5, -1.5, 8.2, 4.8);
+          ctx.strokeStyle = primary;
+          ctx.lineWidth = 2.6;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.moveTo(2.2, -1.8);
+          ctx.bezierCurveTo(5.8, -4.6, 8.8, -1.0, 7.4, 3.6);
+          ctx.strokeStyle = highlight;
+          ctx.lineWidth = 1.1;
+          ctx.stroke();
+
+          // Arrowhead tangent to the spiral tip
+          ctx.fillStyle = primary;
+          ctx.beginPath();
+          ctx.moveTo(6.4, 7.6);
+          ctx.lineTo(10.8, 4.4);
+          ctx.lineTo(5.8, 3.1);
+          ctx.closePath();
+          ctx.fill();
+
+          ctx.restore();
+        }
+
+        // Luminous vortex core
         ctx.beginPath();
-        ctx.moveTo(-8.8, -2.2);
-        ctx.lineTo(-5.2, -1.2);
-        ctx.lineTo(-7.4, -4.8);
-        ctx.closePath();
+        ctx.arc(0, 0, 2.3, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
         ctx.fill();
 
         ctx.restore();
+      }
+
+      function drawSpeedChangeIcon(cx, cy, isFaster) {
+        // Higher BPM = Red Rabbit, Lower BPM = Blue Snail
+        const accent = isFaster ? '#ff3b30' : '#2de2ff';
+        const innerFill = isFaster ? '#3b0e14' : '#0c293d';
+        const iconTint = isFaster ? '#ffd2c2' : '#ccf6ff';
+
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        // Circular badge with glowing rim
+        ctx.shadowColor = accent;
+        ctx.shadowBlur = 10;
+        ctx.beginPath();
+        ctx.arc(0, 0, 11.5, 0, Math.PI * 2);
+        ctx.fillStyle = innerFill;
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = accent;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        if (isFaster) {
+          // Crisp Vector Leaping Rabbit (Speed Up)
+          ctx.fillStyle = iconTint;
+          ctx.strokeStyle = iconTint;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          // Motion speed streaks behind rabbit
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(-8.5, -1.5);
+          ctx.lineTo(-5.2, -1.5);
+          ctx.moveTo(-9.2, 1.8);
+          ctx.lineTo(-5.8, 1.8);
+          ctx.stroke();
+
+          // Sleek rabbit body & head
+          ctx.beginPath();
+          ctx.ellipse(-0.4, 2.2, 4.4, 2.6, -0.22, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(3.8, -0.3, 2.3, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Swept-back rabbit ears
+          ctx.lineWidth = 1.65;
+          ctx.beginPath();
+          ctx.moveTo(3.2, -2.0);
+          ctx.lineTo(-1.2, -6.2);
+          ctx.moveTo(4.2, -1.6);
+          ctx.lineTo(0.4, -5.0);
+          ctx.stroke();
+
+          // Tail puff & front paw
+          ctx.beginPath();
+          ctx.arc(-4.8, 2.6, 1.3, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(3.4, 2.8);
+          ctx.lineTo(6.4, 4.4);
+          ctx.stroke();
+        } else {
+          // Crisp Vector Snail (Slow Down)
+          ctx.fillStyle = iconTint;
+          ctx.strokeStyle = iconTint;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          // Snail foot / body base
+          ctx.beginPath();
+          ctx.moveTo(-6.2, 4.2);
+          ctx.quadraticCurveTo(0, 4.8, 6.2, 3.6);
+          ctx.quadraticCurveTo(7.2, 2.0, 5.4, 1.3);
+          ctx.lineTo(-4.8, 2.2);
+          ctx.quadraticCurveTo(-6.8, 2.8, -6.2, 4.2);
+          ctx.fill();
+
+          // Coiled spiral shell
+          ctx.beginPath();
+          ctx.arc(-0.8, 0.2, 4.1, 0, Math.PI * 2);
+          ctx.fillStyle = accent;
+          ctx.fill();
+          ctx.lineWidth = 1.35;
+          ctx.strokeStyle = innerFill;
+          ctx.beginPath();
+          ctx.arc(-0.8, 0.2, 2.3, 0.2, Math.PI * 1.75);
+          ctx.stroke();
+
+          // Antennae
+          ctx.strokeStyle = iconTint;
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.moveTo(5.2, 1.4);
+          ctx.lineTo(6.6, -2.4);
+          ctx.moveTo(4.1, 1.5);
+          ctx.lineTo(4.6, -2.2);
+          ctx.stroke();
+        }
+
+        ctx.restore();
+      }
+
+      function drawFadeIcon(cx, cy, isFadeOn) {
+        const accent = isFadeOn ? '#a78bfa' : '#94a3b8';
+        const innerFill = isFadeOn ? '#221742' : '#161e2e';
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        ctx.shadowColor = accent;
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(0, 0, 10.5, 0, Math.PI * 2);
+        ctx.fillStyle = innerFill;
+        ctx.fill();
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = accent;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // Three graduated fading bars (ghost trail shutter texture)
+        const bars = [
+          { x: -5.2, h: 9, a: 1.0 },
+          { x: -1.1, h: 7, a: 0.65 },
+          { x: 3.0, h: 5, a: 0.35 }
+        ];
+        ctx.fillStyle = accent;
+        for (const b of bars) {
+          ctx.globalAlpha = b.a;
+          ctx.fillRect(b.x, -b.h * 0.5, 2.3, b.h);
+        }
+        ctx.globalAlpha = 1;
+
+        if (!isFadeOn) {
+          ctx.strokeStyle = '#ff6b6b';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(-6, 6);
+          ctx.lineTo(6, -6);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawPlanetsIcon(cx, cy, count) {
+        const accent = '#c084fc';
+        const innerFill = '#24123b';
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        ctx.shadowColor = accent;
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(0, 0, 10.5, 0, Math.PI * 2);
+        ctx.fillStyle = innerFill;
+        ctx.fill();
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = accent;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // Orbit ring
+        ctx.beginPath();
+        ctx.arc(0, 0, 5.4, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(232, 121, 249, 0.45)';
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+
+        // N mini-planets arranged around the ring
+        const n = Math.max(2, Math.min(4, count || 3));
+        const dotColors = ['#ff4d2d', '#2de2ff', '#a855f7', '#ffd166'];
+        for (let k = 0; k < n; k++) {
+          const ang = -Math.PI / 2 + (k * Math.PI * 2) / n;
+          const px = Math.cos(ang) * 5.2;
+          const py = Math.sin(ang) * 5.2;
+          ctx.beginPath();
+          ctx.arc(px, py, 2.1, 0, Math.PI * 2);
+          ctx.fillStyle = dotColors[k % dotColors.length];
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawZoomIcon(cx, cy, zoomPct) {
+        const accent = '#ffd166';
+        const innerFill = '#29210d';
+        ctx.save();
+        ctx.translate(cx, cy);
+
+        ctx.shadowColor = accent;
+        ctx.shadowBlur = 8;
+        ctx.beginPath();
+        ctx.arc(0, 0, 10.5, 0, Math.PI * 2);
+        ctx.fillStyle = innerFill;
+        ctx.fill();
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = accent;
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        // Magnifying lens + handle
+        ctx.strokeStyle = '#fff3c4';
+        ctx.lineWidth = 1.7;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.arc(-1.2, -1.2, 4.1, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(2.0, 2.0);
+        ctx.lineTo(5.6, 5.6);
+        ctx.stroke();
+
+        // + for Zoom In (>100%), - for Zoom Out (<100%)
+        ctx.lineWidth = 1.4;
+        if (zoomPct > 100) {
+          ctx.beginPath();
+          ctx.moveTo(-3.0, -1.2);
+          ctx.lineTo(0.6, -1.2);
+          ctx.moveTo(-1.2, -3.0);
+          ctx.lineTo(-1.2, 0.6);
+          ctx.stroke();
+        } else if (zoomPct < 100) {
+          ctx.beginPath();
+          ctx.moveTo(-3.0, -1.2);
+          ctx.lineTo(0.6, -1.2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      function drawTileEventBadges(tile, nowSec) {
+        const badges = [];
+        if (tile.speedChange) {
+          const prevTile = state.tiles[tile.index - 1] || state.tiles[0];
+          const isFaster = tile.bpm >= (prevTile ? prevTile.bpm : tile.bpm);
+          badges.push((bx, by) => drawSpeedChangeIcon(bx, by, isFaster));
+        }
+        if (tile.fadeAction === 'ON' || tile.fadeAction === 'OFF') {
+          badges.push((bx, by) => drawFadeIcon(bx, by, tile.fadeAction === 'ON'));
+        }
+        if (tile.index > 0) {
+          const prevTile = state.tiles[tile.index - 1];
+          if (!prevTile || prevTile.planetCount !== tile.planetCount) {
+            badges.push((bx, by) => drawPlanetsIcon(bx, by, tile.planetCount));
+          }
+          if (!prevTile || Math.abs((prevTile.zoomPct || 100) - (tile.zoomPct || 100)) > 0.01) {
+            badges.push((bx, by) => drawZoomIcon(bx, by, tile.zoomPct || 100));
+          }
+        }
+        if (badges.length === 0) return;
+        const spacing = 23;
+        badges.forEach((drawFn, idx) => {
+          const offsetX = (idx - (badges.length - 1) * 0.5) * spacing;
+          drawFn(tile.x + offsetX, tile.y - 24);
+        });
+        void nowSec;
       }
 
       // Draws the Neo Cosmos Hold rainbow pastel path traced by the non-hitting orbiting planet(s)
@@ -5873,13 +6985,13 @@
         const outLenHalf = isLastTile ? TILE_SPACING * 0.42 : TILE_SPACING * 0.5;
         const wHalf = TILE_WIDTH * 0.5;
 
-        // Midspin Tile: 1 tile away from its anchor with a half-length stem and a right-pentagon head (flat side facing stem)
-        if (tile.midspin) {
-          const stemStartOffset = -0.72 * TILE_SPACING;
-          const backFlatOffset = -0.22 * TILE_SPACING; // Exact 0.5 * TILE_SPACING half-length stem
+        // Legacy Midspin stem/head helper definitions preserved without removing existing code
+        if (false && tile.midspin) {
+          const stemStartOffset = -0.50 * TILE_SPACING;
+          const backFlatOffset = -0.22 * TILE_SPACING;
           const shoulderOffset = 0.06 * TILE_SPACING;
           const tipOffset = 0.32 * TILE_SPACING;
-          const stemHalfW = TILE_WIDTH * 0.24;
+          const stemHalfW = wHalf;
 
           const drawStemPath = (ox = 0, oy = 0) => {
             const cx = tile.x + ox;
@@ -5907,31 +7019,34 @@
 
           // 3D depth extrusion for stem & right-pentagon head
           drawStemPath(0, 4);
-          ctx.fillStyle = 'rgba(4, 6, 16, 0.72)';
-          ctx.fill();
           drawRightPentagonPath(0, 4);
+        }
+
+        // Midspin Pentagon Head (meets the host-connected 2/4-length stem at -0.25 * TILE_SPACING)
+        if (tile.midspin) {
+          const backFlatOffset = -0.25 * TILE_SPACING;
+          const shoulderOffset = 0.02 * TILE_SPACING;
+          const tipOffset = 0.28 * TILE_SPACING;
+
+          const drawMidspinPentagonPath = (ox = 0, oy = 0) => {
+            const cx = tile.x + ox;
+            const cy = tile.y + oy;
+            ctx.beginPath();
+            ctx.moveTo(cx + uInX * backFlatOffset + nInX * wHalf, cy + uInY * backFlatOffset + nInY * wHalf);
+            ctx.lineTo(cx + uInX * shoulderOffset + nInX * wHalf, cy + uInY * shoulderOffset + nInY * wHalf);
+            ctx.lineTo(cx + uInX * tipOffset, cy + uInY * tipOffset);
+            ctx.lineTo(cx + uInX * shoulderOffset - nInX * wHalf, cy + uInY * shoulderOffset - nInY * wHalf);
+            ctx.lineTo(cx + uInX * backFlatOffset - nInX * wHalf, cy + uInY * backFlatOffset - nInY * wHalf);
+            ctx.closePath();
+          };
+
+          // 3D depth extrusion for the midspin pentagon
+          drawMidspinPentagonPath(0, 4);
           ctx.fillStyle = 'rgba(4, 6, 16, 0.72)';
           ctx.fill();
 
-          // Stem fill & border
-          drawStemPath(0, 0);
-          ctx.fillStyle = (tile.hit && !isCurrent && state.phase !== 'READY')
-            ? 'rgba(255, 255, 255, 0.14)'
-            : theme.tileFill;
-          ctx.fill();
-          if (litIntensity > 0.01) {
-            ctx.save();
-            ctx.globalAlpha *= litIntensity;
-            ctx.fillStyle = theme.tileActive;
-            ctx.fill();
-            ctx.restore();
-          }
-          ctx.lineWidth = 1.8;
-          ctx.strokeStyle = isPrimarySel ? '#ffd166' : (isEditorSel ? '#7ce8ff' : theme.tileEdge);
-          ctx.stroke();
-
-          // Right-pentagon tile body fill
-          drawRightPentagonPath(0, 0);
+          // Midspin pentagon body fill
+          drawMidspinPentagonPath(0, 0);
           ctx.fillStyle = (tile.hit && !isCurrent && state.phase !== 'READY')
             ? 'rgba(255, 255, 255, 0.14)'
             : theme.tileFill;
@@ -5950,13 +7065,15 @@
           ctx.stroke();
 
           if (tile.twirl) {
-            drawTwirlIcon(tile.x, tile.y, tile.dir);
+            drawTwirlIcon(tile.x, tile.y, tile.dir, nowSec, tile.nextSweepDeg);
           } else {
             ctx.beginPath();
             ctx.arc(tile.x, tile.y, 4, 0, Math.PI * 2);
             ctx.fillStyle = litIntensity > 0.55 ? '#090c1c' : 'rgba(255, 255, 255, 0.72)';
             ctx.fill();
           }
+
+          drawTileEventBadges(tile, nowSec);
 
           if (isPrimarySel) {
             ctx.beginPath();
@@ -6070,6 +7187,21 @@
           ctx.fillStyle = '#ffd166';
           ctx.fill();
         } else if (tile.isHoldLaunch) {
+          // If this Hold Launch tile is ALSO a Hold Land tile from a previous chained hold, draw subtle X ring beneath arrow
+          if (tile.isHoldLand) {
+            ctx.save();
+            ctx.translate(tile.x, tile.y);
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.55)';
+            ctx.lineWidth = 2.4;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(-9, -9);
+            ctx.lineTo(9, 9);
+            ctx.moveTo(9, -9);
+            ctx.lineTo(-9, 9);
+            ctx.stroke();
+            ctx.restore();
+          }
           // Hold Launcher: Arrow pointing in the direction of the landing area (Red if 0 extra rot, Blue if 1+)
           const hRad = (tile.holdAngleDeg * Math.PI) / 180;
           ctx.save();
@@ -6105,7 +7237,7 @@
           ctx.stroke();
           ctx.restore();
         } else if (tile.twirl) {
-          drawTwirlIcon(tile.x, tile.y, tile.dir);
+          drawTwirlIcon(tile.x, tile.y, tile.dir, nowSec, tile.nextSweepDeg);
         } else {
           ctx.beginPath();
           ctx.arc(tile.x, tile.y, 4, 0, Math.PI * 2);
@@ -6113,27 +7245,8 @@
           ctx.fill();
         }
 
-        // Modifier badges
-        ctx.font = 'bold 12px "Outfit", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
-        if (tile.speedChange) {
-          const prevTile = state.tiles[tile.index - 1] || state.tiles[0];
-          const isFaster = tile.bpm >= (prevTile ? prevTile.bpm : tile.bpm);
-          ctx.fillStyle = isFaster ? '#ff4d2d' : '#2de2ff';
-          ctx.fillText(isFaster ? '🐇' : '🐌', tile.x, tile.y - 20);
-        }
-        if (tile.index > 0 && state.editor.steps[tile.index - 1] && state.mode === 'EDITOR') {
-          const stepObj = state.editor.steps[tile.index - 1];
-          if (stepObj.planets !== undefined) {
-            ctx.fillStyle = '#c084fc';
-            ctx.fillText(`🪐${stepObj.planets}`, tile.x, tile.y + 21);
-          }
-          if (stepObj.zoomPct !== undefined) {
-            ctx.fillStyle = '#ffd166';
-            ctx.fillText(`🔍${stepObj.zoomPct}%`, tile.x, tile.y - 24);
-          }
-        }
+        // Render vector event textures above tile (Speed Rabbit/Snail, Fade, Planets, Zoom)
+        drawTileEventBadges(tile, nowSec);
 
         if (isPrimarySel) {
           ctx.beginPath();
@@ -6144,6 +7257,60 @@
           ctx.stroke();
           ctx.setLineDash([]);
         }
+
+        ctx.restore();
+      }
+
+      // Draws the Midspin Stem connected to the host tile (normal width, 2/4 = 0.50 * TILE_SPACING length)
+      function drawMidspinStem(tile, theme) {
+        if (!tile.midspin) return;
+        let alpha = 1;
+        if (state.fadeActive && (state.phase === 'PLAYING' || state.phase === 'COUNTDOWN')) {
+          const dist = tile.index - state.currentTileIndex;
+          if (dist < -2) alpha = 0.08;
+          else if (dist < 0) alpha = 0.35;
+          else if (dist > 7) alpha = 0.08;
+          else if (dist > 4) alpha = 1 - ((dist - 4) / 3) * 0.85;
+        }
+
+        const inRad = (tile.inAngle * Math.PI) / 180;
+        const uInX = Math.cos(inRad);
+        const uInY = Math.sin(inRad);
+        const nInX = -uInY;
+        const nInY = uInX;
+        const wHalf = TILE_WIDTH * 0.5;
+
+        // Starts anchored inside the host tile (-0.75 * TILE_SPACING) and extends 2/4 of a normal tile (0.50 * TILE_SPACING) to -0.25 * TILE_SPACING
+        const stemStartOffset = -0.75 * TILE_SPACING;
+        const stemEndOffset = -0.25 * TILE_SPACING;
+
+        const buildStemRect = (ox = 0, oy = 0) => {
+          const cx = tile.x + ox;
+          const cy = tile.y + oy;
+          ctx.beginPath();
+          ctx.moveTo(cx + uInX * stemStartOffset + nInX * wHalf, cy + uInY * stemStartOffset + nInY * wHalf);
+          ctx.lineTo(cx + uInX * stemEndOffset + nInX * wHalf, cy + uInY * stemEndOffset + nInY * wHalf);
+          ctx.lineTo(cx + uInX * stemEndOffset - nInX * wHalf, cy + uInY * stemEndOffset - nInY * wHalf);
+          ctx.lineTo(cx + uInX * stemStartOffset - nInX * wHalf, cy + uInY * stemStartOffset - nInY * wHalf);
+          ctx.closePath();
+        };
+
+        ctx.save();
+        ctx.globalAlpha *= Math.max(0.06, Math.min(1, alpha));
+
+        buildStemRect(0, 4);
+        ctx.fillStyle = 'rgba(4, 6, 16, 0.72)';
+        ctx.fill();
+
+        buildStemRect(0, 0);
+        ctx.fillStyle = (tile.hit && tile.index !== state.currentTileIndex && state.phase !== 'READY')
+          ? 'rgba(255, 255, 255, 0.14)'
+          : theme.tileFill;
+        ctx.fill();
+
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = theme.tileEdge;
+        ctx.stroke();
 
         ctx.restore();
       }
@@ -6183,26 +7350,53 @@
         ctx.scale(state.camZoom, state.camZoom);
         ctx.translate(-state.camX, -state.camY);
 
-        // Pass 0: Neo Cosmos Rainbow Pastel Hold Paths underneath tiles
-        for (let i = 0; i < state.tiles.length - 1; i++) {
-          const t = state.tiles[i];
-          const nextT = state.tiles[i + 1];
+        // Sort tiles by Layer Z-Order (and tile index within each layer)
+        const sortedTilesByLayer = [...state.tiles].sort((a, b) => {
+          const za = getLayerZIndex(a.layer || 0);
+          const zb = getLayerZIndex(b.layer || 0);
+          if (za !== zb) return za - zb;
+          return a.index - b.index;
+        });
+
+        // Pass 0: Neo Cosmos Rainbow Pastel Hold Paths ordered by layer
+        for (const t of sortedTilesByLayer) {
+          const nextT = state.tiles[t.index + 1];
           if (t && nextT && t.isHoldLaunch && nextT.isHoldLand) {
+            ctx.save();
+            if (!isLayerVisible(t.layer || 0)) ctx.globalAlpha = 0.14;
             drawHoldConnector(t, nextT, theme, nowSec);
+            ctx.restore();
           }
         }
 
-        // Pass 1: Standard & corner tiles
-        for (const tile of state.tiles) {
-          if (!tile.midspin) drawSingleTile(tile, theme, nowSec);
-        }
-        // Pass 2: Midspin chevrons on top of their host tiles
-        for (const tile of state.tiles) {
-          if (tile.midspin) drawSingleTile(tile, theme, nowSec);
+        // Pass 0.5: Host-connected Midspin Stems (normal width, 2/4 length) rendered beneath host tiles
+        for (const tile of sortedTilesByLayer) {
+          if (!tile.midspin) continue;
+          ctx.save();
+          if (!isLayerVisible(tile.layer || 0)) ctx.globalAlpha = 0.14;
+          drawMidspinStem(tile, theme);
+          ctx.restore();
         }
 
-        // Editor ghost direction indicators around selected tile
-        if (state.mode === 'EDITOR' && state.phase === 'READY' && state.editor.inputMode === 'KEYS') {
+        // Pass 1: Standard & corner tiles ordered by layer Z-order
+        for (const tile of sortedTilesByLayer) {
+          if (tile.midspin) continue;
+          ctx.save();
+          if (!isLayerVisible(tile.layer || 0)) ctx.globalAlpha = 0.14;
+          drawSingleTile(tile, theme, nowSec);
+          ctx.restore();
+        }
+        // Pass 2: Midspin pentagons ordered by layer Z-order
+        for (const tile of sortedTilesByLayer) {
+          if (!tile.midspin) continue;
+          ctx.save();
+          if (!isLayerVisible(tile.layer || 0)) ctx.globalAlpha = 0.14;
+          drawSingleTile(tile, theme, nowSec);
+          ctx.restore();
+        }
+
+        // Editor ghost direction indicators around selected tile (active in both Keys & Angle Editor)
+        if (state.mode === 'EDITOR' && state.phase === 'READY') {
           const selTile = state.tiles[state.editor.selectedTileIdx];
           if (selTile) {
             const dirs = getEditorOnCanvasDirectionOptions();
